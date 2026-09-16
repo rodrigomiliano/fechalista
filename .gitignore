@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Local Netlify folder
+.netlify
+
+# Astro
+.astro/
+dist/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

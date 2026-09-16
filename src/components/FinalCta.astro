@@ -1,0 +1,71 @@
+---
+import { WA_ORGANIZADOR } from "../config";
+---
+
+<section class="final-cta">
+  <div class="container final-inner">
+    <p class="eyebrow eyebrow--accent">¿Te falta árbitro?</p>
+    <h2 class="final-title">No canceles la fecha.</h2>
+    <a class="btn btn--light" href={WA_ORGANIZADOR} rel="noopener" target="_blank">
+      Necesito un árbitro
+    </a>
+    <p class="final-links">
+      ¿Sos árbitro? <a href="/registro-arbitro">Sumate a la red →</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background: var(--brand);
+    color: var(--brand-ink);
+    background-image: url("/images/cancha.jpg");
+    background-size: cover;
+    background-position: center;
+    padding-block: clamp(90px, 12vw, 150px);
+    text-align: center;
+    position: relative;
+  }
+
+  .final-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(var(--brand-rgb), 0.72);
+  }
+
+  .final-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .final-cta .eyebrow {
+    justify-content: center;
+  }
+
+  .final-cta .eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .final-title {
+    font-size: clamp(2.4rem, 6vw, 4.6rem);
+    margin-block: 20px 34px;
+  }
+
+  .final-links {
+    margin-top: 22px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .final-links a {
+    font-weight: 700;
+    color: var(--brand-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

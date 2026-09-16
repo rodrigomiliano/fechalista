@@ -1,0 +1,83 @@
+---
+import { WA_REEMPLAZO } from "../config";
+---
+
+<section class="sos" id="sos">
+  <div class="container sos-inner">
+    <div class="sos-card">
+      <p class="eyebrow eyebrow--accent">FechaLista S.O.S.</p>
+      <h2 class="sos-title">¿Se te cayó el árbitro hoy?</h2>
+      <p class="sos-text">
+        Tu árbitro canceló, no responde o surgió un imprevisto. 
+        Contanos cuándo y dónde es el partido. Buscaremos dentro de nuestra red una alternativa disponible.
+      </p>      
+      <a class="btn btn--amber" href={WA_REEMPLAZO} rel="noopener" target="_blank">
+        Necesito un reemplazo
+      </a>
+      <p class="sos-note">
+        La disponibilidad dependerá de la zona, el horario y las características del partido.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sos {
+    background: var(--brand);
+    color: var(--brand-ink);
+    padding-block: clamp(72px, 9vw, 120px);
+    background-image: url("/images/field-night.svg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+
+  .sos::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(var(--brand-rgb), 0.96) 0%, rgba(var(--brand-rgb), 0.78) 55%, rgba(var(--brand-rgb), 0.45) 100%);
+  }
+
+  .sos-inner {
+    position: relative;
+  }
+
+  .sos-card {
+    max-width: 640px;
+  }
+
+  .sos-card .eyebrow {
+    color: var(--danger);
+  }
+
+  .sos-title {
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    margin-top: 18px;
+  }
+
+  .sos-sub {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .sos-text {
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.08rem;
+    max-width: 52ch;
+  }
+
+  .sos-card .btn {
+    margin-top: 30px;
+  }
+
+  .sos-note {
+    margin-top: 20px;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+</style>

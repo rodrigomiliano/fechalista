@@ -1,0 +1,2305 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Registro de Árbitro — FechaLista"
+  description="Creá tu perfil de árbitro en FechaLista. Sumate a la red de árbitros para conectar con torneos, equipos y organizadores."
+>
+  <header class="reg-header">
+    <div class="reg-header-inner container">
+      <a href="/" class="reg-brand" aria-label="FechaLista — inicio">
+        <img
+          class="reg-brand-logo"
+          src="/images/FechaListaLogo.png"
+          alt="FechaLista"
+          width="1600"
+          height="874"
+        />
+      </a>
+      <a class="reg-back" href="/">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="reg-main">
+    <section class="reg-hero">
+      <div class="container">
+        <p class="eyebrow">PARA ÁRBITROS</p>
+        <h1 class="reg-hero-title">Sumate a la red de árbitros de FechaLista.</h1>
+        <p class="reg-hero-lead">
+          Creá tu perfil y empezá a formar parte de una red que conecta árbitros 
+          con torneos, equipos y organizadores que necesitan cubrir partidos.
+        </p>
+        <ul class="reg-benefits">
+          <li>✓ Más oportunidades</li>
+          <li>✓ Convocatorias según tu zona</li>         
+          <li>✓ Convocatorias según tu disponibilidad</li>
+          <li>✓ Construí tu reputación</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="reg-info">
+      <div class="container reg-info-inner">
+        <p class="reg-info-title">Crear tu perfil te llevará unos minutos.</p>
+        <p class="reg-info-text">
+          Te vamos a pedir información sobre vos, tu experiencia, las zonas donde
+          trabajás y tu disponibilidad.
+        </p>
+        <p class="reg-info-note">
+          🔒 Tu información será utilizada para gestionar tu perfil, facilitar 
+          posibles convocatorias y mejorar el funcionamiento de FechaLista. Tus datos 
+          personales no serán mostrados públicamente sin autorización.
+        </p>
+      </div>
+    </section>
+
+    <section class="reg-form-section">
+      <div class="container reg-form-container">
+        <div class="progress-bar" aria-label="Progreso del formulario">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-steps">
+            <button type="button" class="step-btn active" data-step="0">
+              <span class="step-circle">1</span>
+              <span class="step-label">Tus datos</span>
+            </button>
+            <button type="button" class="step-btn" data-step="1">
+              <span class="step-circle">2</span>
+              <span class="step-label">Tu experiencia</span>
+            </button>
+            <button type="button" class="step-btn" data-step="2">
+              <span class="step-circle">3</span>
+              <span class="step-label">Qué y dónde arbitrás</span>
+            </button>
+            <button type="button" class="step-btn" data-step="3">
+              <span class="step-circle">4</span>
+              <span class="step-label">Tu disponibilidad</span>
+            </button>
+            <button type="button" class="step-btn" data-step="4">
+              <span class="step-circle">5</span>
+              <span class="step-label">Tu perfil</span>
+            </button>
+          </div>
+          <div class="progress-mobile" id="progress-mobile">
+            <span id="mobile-step-track">Paso <span id="mobile-step-current">1</span> de 5 — </span><span id="mobile-step-label">Tus datos</span>
+            <div class="progress-bar-mobile">
+              <div class="progress-fill-mobile" id="progress-fill-mobile"></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="registration-form" novalidate autocomplete="off">
+          <div class="field field--honeypot" aria-hidden="true">
+            <label for="honeypot" class="field-label">Dejá este campo vacío</label>
+            <input
+              type="text"
+              id="honeypot"
+              name="honeypot"
+              class="field-input"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- PASO 1 — Tus datos -->
+          <div class="form-step active" data-step="0">
+            <div class="step-header">
+              <h2 class="step-title">Contanos sobre vos.</h2>
+              <p class="step-desc">
+                Necesitamos estos datos para identificarte y poder contactarte.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="apellido" class="field-label">Apellido(s) <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="apellido"
+                name="apellido"
+                required
+                class="field-input"
+                placeholder="Ej: Pérez"
+              />
+            </div>
+
+            <div class="field">
+              <label for="nombre" class="field-label">Nombre(s) <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                class="field-input"
+                placeholder="Ej: Juan"
+              />
+            </div>
+
+            <div class="field">
+              <label for="dni" class="field-label">DNI <span class="required-mark">*</span></label>
+              <input
+                type="text"
+                id="dni"
+                name="dni"
+                required
+                class="field-input"
+                placeholder="Ej: 12345678"
+                maxlength="10"
+              />
+              <p class="field-note">
+                🔒 Tu DNI no será visible públicamente. Lo utilizaremos únicamente 
+                de forma interna para validar los datos del perfil y evitar registros duplicados.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="nacimiento" class="field-label">Fecha de nacimiento <span class="required-mark">*</span></label>
+              <input
+                type="date"
+                id="nacimiento"
+                name="nacimiento"
+                required
+                class="field-input"
+              />
+            </div>
+
+            <div class="field">
+              <label for="whatsapp" class="field-label">WhatsApp <span class="required-mark">*</span></label>
+              <input
+                type="tel"
+                id="whatsapp"
+                name="whatsapp"
+                required
+                class="field-input"
+                placeholder="Ej: 11 2233 4455"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email" class="field-label">Email <span class="required-mark">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="field-input"
+                placeholder="Ej: juan@email.com"
+              />
+            </div>
+
+            <div class="field">
+              <label for="foto" class="field-label">Foto de perfil</label>
+              <input
+                type="file"
+                id="foto"
+                name="foto"
+                accept="image/*"
+                class="field-input field-input--file"
+              />
+              <p class="field-note">
+                📷 Opcional por ahora. Una foto ayuda a que organizadores y equipos
+                puedan reconocer tu perfil.
+              </p>
+            </div>
+          </div>
+
+          <!-- PASO 2 — Tu experiencia -->
+          <div class="form-step" data-step="1">
+            <div class="step-header">
+              <h2 class="step-title">Contanos cómo arbitrás.</h2>
+              <p class="step-desc">
+                Esta información nos ayudará a encontrar convocatorias adecuadas para vos.
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="experiencia" class="field-label">¿Hace cuánto arbitrás? <span class="required-mark">*</span></label>
+              <select id="experiencia" name="experiencia" required class="field-input">
+                <option value="">Seleccioná una opción</option>
+                <option value="menos-1">Menos de 1 año</option>
+                <option value="1-2">1 a 2 años</option>
+                <option value="3-5">3 a 5 años</option>
+                <option value="mas-5">Más de 5 años</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Tenés título o certificación de árbitro? <span class="required-mark">*</span></label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="certificacion" value="si" required />
+                  <span>Sí</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="certificacion" value="no" />
+                  <span>No</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="certificacion" value="formacion" />
+                  <span>Estoy en formación</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field field--conditional" id="certificacion-detalle" style="display: none;">
+              <div class="field">
+                <label for="certificacion-cual" class="field-label">¿Cuál?</label>
+                <input
+                  type="text"
+                  id="certificacion-cual"
+                  name="certificacion_cual"
+                  class="field-input"
+                  placeholder="Ej: Diploma de árbitro AFA"
+                />
+              </div>
+              <div class="field">
+                <label for="certificacion-formacion" class="field-label">¿Dónde te formaste?</label>
+                <input
+                  type="text"
+                  id="certificacion-formacion"
+                  name="certificacion_formacion"
+                  class="field-input"
+                  placeholder="Ej: AFA, Liga local, etc."
+                />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="torneos" class="field-label">
+                ¿Con qué torneos, ligas o competencias trabajaste?
+                <span class="field-optional">Opcional</span>
+              </label>
+              <textarea
+                id="torneos"
+                name="torneos"
+                class="field-input field-textarea"
+                placeholder="Ej: Liga Amateur de Morón, Torneo Betis, etc."
+                rows="3"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="partidos-mes" class="field-label">¿Cuántos partidos arbitrás aproximadamente por mes? <span class="required-mark">*</span></label>
+              <select id="partidos-mes" name="partidos_mes" required class="field-input">
+                <option value="">Seleccioná una opción</option>
+                <option value="1-4">1–4</option>
+                <option value="5-8">5–8</option>
+                <option value="9-15">9–15</option>
+                <option value="mas-15">Más de 15</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PASO 3 — Qué y dónde arbitrás -->
+          <div class="form-step" data-step="2">
+            <div class="step-header">
+              <h2 class="step-title">Decinos qué partidos arbitrás.</h2>
+              <p class="step-desc">
+                Esta información nos ayuda a enviarte las convocatorias correctas.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Qué modalidades arbitrás? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol5" required />
+                  <span>Fútbol 5</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol6" />
+                  <span>Fútbol 6</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol7" />
+                  <span>Fútbol 7</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol8" />
+                  <span>Fútbol 8</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol9" />
+                  <span>Fútbol 9</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="futbol11" />
+                  <span>Fútbol 11</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="modalidades" value="otra" />
+                  <span>Otra modalidad</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Qué categorías arbitrás? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="amateur-m" required />
+                  <span>Amateur masculino</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="amateur-f" />
+                  <span>Amateur femenino</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="infantil" />
+                  <span>Infantil</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="juvenil" />
+                  <span>Juvenil</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="mayores" />
+                  <span>Mayores</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="potrero" />
+                  <span>Potrero</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="lgbt" />
+                  <span>LGBT+ / diversidad</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="categorias" value="otras" />
+                  <span>Otras</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">📍 ¿En qué zonas podés trabajar? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="caba" required />
+                  <span>CABA</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="norte" />
+                  <span>Zona Norte</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="oeste" />
+                  <span>Zona Oeste</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="sur" />
+                  <span>Zona Sur</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="laplata" />
+                  <span>La Plata</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="interior" />
+                  <span>Interior</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="zonas" value="otra" />
+                  <span>Otra</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field field--conditional" id="zonas-interior-detalle" style="display: none;">
+              <label for="zonas-interior" class="field-label">¿En qué ciudad/localidad?</label>
+              <input
+                type="text"
+                id="zonas-interior"
+                name="zonas_interior"
+                class="field-input"
+                placeholder="Ej: Rosario, Córdoba, Mendoza..."
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label">🚗 ¿Cómo te movés normalmente? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="transporte" value="auto" required />
+                  <span>Auto</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="transporte" value="moto" />
+                  <span>Moto</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="transporte" value="publico" />
+                  <span>Transporte público</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="transporte" value="otro" />
+                  <span>Otro</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 4 — Disponibilidad -->
+          <div class="form-step" data-step="3">
+            <div class="step-header">
+              <h2 class="step-title">¿Cuándo podemos contar con vos?</h2>
+              <p class="step-desc">
+                Esto nos ayudará a enviarte convocatorias que se adapten a tu disponibilidad.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Qué días solés tener disponibilidad? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid checkbox-grid--7">
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="lunes" required />
+                  <span>Lunes</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="martes" />
+                  <span>Martes</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="miercoles" />
+                  <span>Miércoles</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="jueves" />
+                  <span>Jueves</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="viernes" />
+                  <span>Viernes</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="sabado" />
+                  <span>Sábado</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="dias" value="domingo" />
+                  <span>Domingo</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿En qué horarios? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="horarios" value="manana" required />
+                  <span>Mañana</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="horarios" value="tarde" />
+                  <span>Tarde</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="horarios" value="noche" />
+                  <span>Noche</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Aceptás convocatorias con poca anticipación? <span class="required-mark">*</span></label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="urgencia" value="mismo-dia" required />
+                  <span>Sí, incluso el mismo día</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="urgencia" value="horas" />
+                  <span>Sí, con algunas horas de anticipación</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="urgencia" value="dia-anterior" />
+                  <span>Sí, con al menos un día</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="urgencia" value="no-urgente" />
+                  <span>No acepto convocatorias urgentes</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="anticipacion" class="field-label">
+                Anticipación mínima habitual
+                <span class="field-optional">Opcional</span>
+              </label>
+              <select id="anticipacion" name="anticipacion" class="field-input">
+                <option value="">Seleccioná una opción</option>
+                <option value="1h">1 hora</option>
+                <option value="3h">3 horas</option>
+                <option value="6h">6 horas</option>
+                <option value="12h">12 horas</option>
+                <option value="24h">24 horas</option>
+                <option value="mas-24h">Más de 24 horas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PASO 5 — Tu perfil -->
+          <div class="form-step" data-step="4">
+            <div class="step-header">
+              <h2 class="step-title">Un poco más sobre vos.</h2>
+              <p class="step-desc">
+                Completá tu perfil para que organizadores y equipos te conozcan mejor.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Contás con indumentaria adecuada para arbitrar? <span class="required-mark">*</span></label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="indumentaria" value="si" required />
+                  <span>Sí</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="indumentaria" value="no" />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Qué elementos de arbitraje tenés? <span class="required-mark">*</span></label>
+              <div class="checkbox-grid">
+                <label class="check-item">
+                  <input type="checkbox" name="elementos" value="silbato" required />
+                  <span>Silbato</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="elementos" value="amarilla" />
+                  <span>Tarjeta amarilla</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="elementos" value="roja" />
+                  <span>Tarjeta roja</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="elementos" value="azul" />
+                  <span>Tarjeta azul</span>
+                </label>
+                <label class="check-item">
+                  <input type="checkbox" name="elementos" value="otro" />
+                  <span>Otro</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="honorarios" class="field-label">
+                ¿Cuánto cobrás habitualmente por partido?
+                <span class="field-optional">Opcional</span>
+              </label>
+              <input
+                type="text"
+                id="honorarios"
+                name="honorarios"
+                class="field-input"
+                placeholder="Ej: $15.000 por partido"
+              />
+              <p class="field-note">
+                El valor puede variar según modalidad, duración, zona y características del partido.
+              </p>
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Aceptás un adicional por urgencia?</label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="adicional" value="si" />
+                  <span>Sí</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="adicional" value="no" />
+                  <span>No</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="adicional" value="depende" />
+                  <span>Depende del partido</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field field--conditional" id="adicional-detalle" style="display: none;">
+              <label for="adicional-monto" class="field-label">
+                ¿Qué adicional considerás razonable?
+                <span class="field-optional">Opcional</span>
+              </label>
+              <input
+                type="text"
+                id="adicional-monto"
+                name="adicional_monto"
+                class="field-input"
+                placeholder="Ej: $2.000 adicionales"
+              />
+            </div>
+
+            <div class="field">
+              <label class="field-label">¿Querés recibir convocatorias urgentes de FechaLista? <span class="required-mark">*</span></label>
+              <div class="radio-group">
+                <label class="radio-item">
+                  <input type="radio" name="urgentes_fechalista" value="si-whatsapp" required />
+                  <span>Sí, por WhatsApp</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="urgentes_fechalista" value="si-otro" />
+                  <span>Sí, por otro medio</span>
+                </label>
+                <label class="radio-item">
+                  <input type="radio" name="urgentes_fechalista" value="no" />
+                  <span>No</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="descripcion" class="field-label">
+                Contanos brevemente sobre vos como árbitro *
+              </label>
+              <textarea
+                id="descripcion"
+                name="descripcion"
+                required
+                class="field-input field-textarea"
+                placeholder="Podés mencionar tu experiencia, modalidades, categorías o cualquier información que consideres importante."
+                rows="4"
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="instagram" class="field-label">
+                Instagram
+                <span class="field-optional">Opcional</span>
+              </label>
+              <input
+                type="text"
+                id="instagram"
+                name="instagram"
+                class="field-input"
+                placeholder="Ej: @tu_usuario"
+              />
+            </div>
+          </div>
+
+          <!-- CONFIRMACIÓN FINAL -->
+          <div class="form-step" data-step="5">
+            <div class="step-header">
+              <h2 class="step-title">Confirmá tu registro.</h2>
+              <p class="step-desc">
+                Revisá que todo esté correcto y confirmá para crear tu perfil.
+              </p>
+            </div>
+
+            <div class="confirmation-summary" id="confirmation-summary">
+              <div class="summary-group">
+                <div class="summary-header">
+                  <h3 class="summary-title">📋 Tus datos</h3>
+                  <button type="button" class="summary-edit" data-step-target="0" aria-label="Editar tus datos">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                  </button>
+                </div>
+                <div class="summary-content" id="summary-datos"></div>
+              </div>
+              <div class="summary-group">
+                <div class="summary-header">
+                  <h3 class="summary-title">⚽ Tu experiencia</h3>
+                  <button type="button" class="summary-edit" data-step-target="1" aria-label="Editar tu experiencia">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                  </button>
+                </div>
+                <div class="summary-content" id="summary-experiencia"></div>
+              </div>
+              <div class="summary-group">
+                <div class="summary-header">
+                  <h3 class="summary-title">📍 Qué y dónde arbitrás</h3>
+                  <button type="button" class="summary-edit" data-step-target="2" aria-label="Editar qué y dónde arbitrás">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                  </button>
+                </div>
+                <div class="summary-content" id="summary-modalidad"></div>
+              </div>
+              <div class="summary-group">
+                <div class="summary-header">
+                  <h3 class="summary-title">📅 Disponibilidad</h3>
+                  <button type="button" class="summary-edit" data-step-target="3" aria-label="Editar disponibilidad">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                  </button>
+                </div>
+                <div class="summary-content" id="summary-disponibilidad"></div>
+              </div>
+              <div class="summary-group">
+                <div class="summary-header">
+                  <h3 class="summary-title">👤 Tu perfil</h3>
+                  <button type="button" class="summary-edit" data-step-target="4" aria-label="Editar tu perfil">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" /></svg>
+                  </button>
+                </div>
+                <div class="summary-content" id="summary-perfil"></div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="check-item check-item--confirm">
+                <input type="checkbox" name="confirm_datos" required />
+                <span>Confirmo que los datos proporcionados son correctos.</span>
+              </label>
+            </div>
+            <div class="field">
+              <label class="check-item check-item--confirm">
+                <input type="checkbox" name="acepto_contacto" required />
+                <span>Acepto ser contactado por FechaLista para recibir información y posibles convocatorias, según lo indicado en la Política de Privacidad.</span>
+              </label>
+            </div>
+            <p class="field-note">
+              Al registrarte, aceptás nuestros
+              <a href="/terminos-y-condiciones" target="_blank" rel="noopener" class="link-underline">Términos y Condiciones</a>
+              y nuestra
+              <a href="/politica-de-privacidad" target="_blank" rel="noopener" class="link-underline">Política de Privacidad</a>.
+            </p>
+          </div>
+
+          <p id="submit-error" class="submit-error" role="alert" hidden></p>
+
+          <!-- NAVEGACIÓN -->
+          <div class="form-nav">
+            <button
+              type="button"
+              class="btn btn--ghost form-btn form-btn--prev"
+              id="btn-prev"
+              style="display: none;"
+            >
+              ← Anterior
+            </button>
+            <button
+              type="button"
+              class="btn btn--amber form-btn form-btn--next"
+              id="btn-next"
+            >
+              Siguiente →
+            </button>
+            <button
+              type="submit"
+              class="btn btn--amber form-btn form-btn--submit"
+              id="btn-submit"
+              style="display: none;"
+            >
+              CREAR MI PERFIL
+            </button>
+          </div>
+        </form>
+
+        <!-- PANTALLA DE ÉXITO -->
+        <div class="success-screen" id="success-screen" style="display: none;">
+          <p class="eyebrow success-eyebrow">REGISTRO COMPLETADO</p>
+          <h2 class="success-title">🎉 ¡Ya sos parte de FechaLista!</h2>
+          <p class="success-lead">
+            Recibimos correctamente tu solicitud para sumarte a nuestra red de árbitros.
+          </p>
+
+          <div class="success-review-box">
+            <p class="success-review-label">📋 Ahora vamos a revisar tu información</p>
+            <p class="success-review-text">
+              Queremos construir una red confiable, por eso revisaremos los datos de cada perfil antes de incorporarlo a las convocatorias.
+            </p>
+            <p class="success-review-text">
+              📱 Si necesitamos confirmar algún dato, nos comunicaremos con vos por WhatsApp.
+            </p>
+          </div>
+
+          <div class="success-steps">
+            <p class="success-steps-title">¿Qué sigue ahora?</p>
+
+            <div class="success-step">
+              <span class="success-step-num">①</span>
+              <div>
+                <strong>Revisamos tu perfil</strong>
+                <p>Verificaremos la información que nos proporcionaste.</p>
+              </div>
+            </div>
+
+            <div class="success-step">
+              <span class="success-step-num">②</span>
+              <div>
+                <strong>Te contactamos</strong>
+                <p>Si necesitamos confirmar algún dato, nos comunicaremos con vos.</p>
+              </div>
+            </div>
+
+            <div class="success-step">
+              <span class="success-step-num">③</span>
+              <div>
+                <strong>Podés recibir convocatorias</strong>
+                <p>Cuando tu perfil esté incorporado a la red, podremos tenerte en cuenta según tu zona, experiencia y disponibilidad.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-dark-banner">
+            <h3 class="success-dark-title">CADA PARTIDO CUENTA</h3>
+            <p class="success-dark-text">
+              Este es solo el comienzo.
+            </p>
+            <p class="success-dark-text">
+              Estamos construyendo una red de árbitros para ayudar a torneos y organizadores cuando necesitan encontrar a la persona adecuada.
+            </p>
+            <p class="success-dark-text">
+              Y vos ya formás parte del primer paso.
+            </p>
+          </div>
+
+          <a href="/" class="btn btn--amber success-btn">VOLVER AL INICIO</a>
+
+          <p class="success-instagram">
+            📲 <a href="https://www.instagram.com/fecha.lista" target="_blank" rel="noopener" class="link-underline">Seguinos en Instagram</a> y acompañanos desde el comienzo.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  /* ---------- Header ---------- */
+  .reg-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reg-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+
+  .reg-brand {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .reg-brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .reg-back {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .reg-back:hover {
+    color: var(--ink);
+  }
+
+  /* ---------- Hero ---------- */
+  .reg-hero {
+    padding-top: clamp(110px, 16vh, 160px);
+    padding-bottom: clamp(40px, 6vw, 72px);
+    text-align: center;
+  }
+
+  .reg-hero .eyebrow {
+    justify-content: center;
+    color: var(--brand);
+  }
+
+  .reg-hero .eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .reg-hero-title {
+    font-size: clamp(1.9rem, 4vw, 3.2rem);
+    max-width: 22ch;
+    margin: 20px auto 0;
+    color: var(--brand);
+  }
+
+  .reg-hero-lead {
+    margin-top: 20px;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    color: var(--muted);
+    max-width: 56ch;
+    margin-inline: auto;
+  }
+
+  .reg-benefits {
+    list-style: none;
+    margin: 28px auto 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    font-weight: 600;
+    color: var(--brand);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Info ---------- */
+  .reg-info {
+    padding-bottom: clamp(24px, 4vw, 48px);
+  }
+
+  .reg-info-inner {
+    max-width: 600px;
+    margin-inline: auto;
+    text-align: center;
+    padding: 28px 32px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+  }
+
+  .reg-info-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--brand);
+  }
+
+  .reg-info-text {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .reg-info-note {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Form Section ---------- */
+  .reg-form-section {
+    padding-bottom: clamp(60px, 10vw, 120px);
+  }
+
+  .reg-form-container {
+    max-width: 680px;
+  }
+
+  /* ---------- Progress ---------- */
+  .progress-bar {
+    margin-bottom: 40px;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    width: 20%;
+    transition: width 0.4s var(--ease);
+  }
+
+  .progress-steps {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .step-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.4;
+    transition: opacity 0.3s ease;
+  }
+
+  .step-btn.active {
+    opacity: 1;
+  }
+
+  .step-btn.completed {
+    opacity: 0.8;
+  }
+
+  .step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+  }
+
+  .step-btn.active .step-circle {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .step-btn.completed .step-circle {
+    background: var(--brand);
+    color: #fff;
+  }
+
+  .step-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .step-btn.active .step-label {
+    color: var(--brand);
+  }
+
+  .progress-mobile {
+    display: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .progress-bar-mobile {
+    height: 4px;
+    background: var(--surface-2);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+  }
+
+  .progress-fill-mobile {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    width: 20%;
+    transition: width 0.4s var(--ease);
+  }
+
+  /* ---------- Form Steps ---------- */
+  .form-step {
+    display: none;
+  }
+
+  .form-step.active {
+    display: block;
+    animation: fadeIn 0.35s var(--ease);
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .step-header {
+    margin-bottom: 36px;
+  }
+
+  .step-title {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--brand);
+  }
+
+  .step-desc {
+    margin-top: 12px;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ---------- Fields ---------- */
+  .field {
+    margin-bottom: 24px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin-bottom: 8px;
+  }
+
+  .field-optional {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .field-input {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.2);
+  }
+
+  .field-input::placeholder {
+    color: #b0b0b0;
+  }
+
+  .field-input--file {
+    padding: 12px;
+    cursor: pointer;
+  }
+
+  .field-input.field-input--error {
+    border-color: #d93036;
+    box-shadow: 0 0 0 3px rgba(217, 48, 54, 0.15);
+  }
+
+  .field:has(.field-input--error) .field-label .required-mark,
+  .field:has(.field--error) .field-label .required-mark {
+    color: #d93036;
+  }
+
+  :global(.field-error-msg) {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #d93036;
+  }
+
+  .field-textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .field-note {
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ---------- Radio & Checkboxes ---------- */
+  .radio-group,
+  .checkbox-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .radio-item,
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+
+  .radio-item:hover,
+  .check-item:hover {
+    border-color: var(--accent);
+    background: #fffcf0;
+  }
+
+  .radio-item input,
+  .check-item input {
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  .radio-item:has(input:checked),
+  .check-item:has(input:checked) {
+    border-color: var(--accent);
+    background: #fffcf0;
+  }
+
+  .radio-group.field--error .radio-item,
+  .checkbox-grid.field--error .check-item {
+    border-color: #d93036;
+  }
+
+  .check-item.field--error {
+    border-color: #d93036;
+  }
+
+  .radio-group.field--error ~ .field-error-msg,
+  .checkbox-grid.field--error ~ .field-error-msg {
+    display: block;
+  }
+
+  .check-item--confirm {
+    background: var(--surface);
+    padding: 16px 20px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .check-item--confirm input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .checkbox-grid--7 {
+    gap: 10px;
+  }
+
+  /* ---------- Confirmation Summary ---------- */
+  .confirmation-summary {
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .summary-group {
+    padding: 20px 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .summary-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin-bottom: 12px;
+  }
+
+  .summary-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .summary-header .summary-title {
+    margin-bottom: 0;
+  }
+
+  .summary-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .summary-edit:hover {
+    border-color: var(--accent);
+    color: var(--brand);
+    background: #fffcf0;
+  }
+
+  .summary-header + .summary-content {
+    margin-top: 12px;
+  }
+
+  .summary-content {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .summary-content:empty::after {
+    content: "No completado";
+    font-style: italic;
+    opacity: 0.6;
+  }
+
+  .summary-item {
+    display: flex;
+    gap: 8px;
+  }
+
+  .summary-label {
+    font-weight: 600;
+    color: var(--ink);
+    min-width: 140px;
+  }
+
+  /* ---------- Navigation ---------- */
+  .form-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .form-btn {
+    padding: 16px 28px;
+    font-size: 0.75rem;
+  }
+
+  .form-btn--submit {
+    width: 100%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.8rem;
+    padding: 18px 32px;
+  }
+
+  .form-btn--submit:hover {
+    background: var(--brand);
+    color: var(--accent);
+  }
+
+  .form-btn--prev {
+    flex-shrink: 0;
+  }
+
+  .link-underline {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 680px) {
+    .progress-steps {
+      display: none;
+    }
+
+    .progress-mobile {
+      display: block;
+    }
+
+    .reg-back {
+      font-size: 0.82rem;
+    }
+
+    .radio-item,
+    .check-item {
+      flex: 1 1 calc(50% - 6px);
+      justify-content: center;
+      text-align: center;
+      font-size: 0.82rem;
+      padding: 10px 12px;
+    }
+
+    .checkbox-grid--7 .check-item {
+      flex: 1 1 calc(33% - 7px);
+    }
+
+    .form-nav {
+      flex-direction: column-reverse;
+    }
+
+    .form-btn--prev {
+      width: 100%;
+    }
+  }
+
+  /* ---------- Success screen ---------- */
+  .success-screen {
+    text-align: center;
+    padding: 40px 0 0;
+  }
+
+  .success-eyebrow {
+    justify-content: center;
+    color: var(--brand);
+  }
+
+  .success-eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  .success-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    color: var(--brand);
+    margin: 20px 0 12px;
+  }
+
+  .success-lead {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 50ch;
+    margin: 0 auto 36px;
+  }
+
+  .success-review-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 28px 24px;
+    text-align: left;
+    margin-bottom: 36px;
+  }
+
+  .success-review-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  .success-review-text {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+
+  .success-review-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .success-steps {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+
+  .success-steps-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+  }
+
+  .success-step {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .success-step:last-child {
+    margin-bottom: 0;
+  }
+
+  .success-step-num {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--brand);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .success-step strong {
+    display: block;
+    font-size: 0.98rem;
+    margin-bottom: 2px;
+  }
+
+  .success-step p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .success-dark-banner {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-radius: var(--radius);
+    padding: clamp(28px, 5vw, 48px) clamp(24px, 4vw, 40px);
+    margin-bottom: 32px;
+  }
+
+  .success-dark-title {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .success-dark-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .success-dark-text:last-child {
+    margin-bottom: 0;
+  }
+
+  .success-btn {
+    margin-bottom: 20px;
+  }
+
+  .success-instagram {
+    font-size: 0.92rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Honeypot ---------- */
+  .field--honeypot {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* ---------- Error de envío ---------- */
+  .submit-error {
+    background: #fdeceb;
+    color: var(--danger);
+    border: 1px solid #f3c1bf;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+</style>
+
+<script>
+  const TOTAL_STEPS = 5;
+  let currentStep = 0;
+
+  const form = document.getElementById("registration-form") as HTMLFormElement;
+  const steps = document.querySelectorAll(".form-step");
+  const stepBtns = document.querySelectorAll(".step-btn");
+  const progressFill = document.getElementById("progress-fill");
+  const progressFillMobile = document.getElementById("progress-fill-mobile");
+  const mobileStepLabel = document.getElementById("mobile-step-label");
+  const mobileStepCurrent = document.getElementById("mobile-step-current");
+  const mobileStepTrack = document.getElementById("mobile-step-track");
+  const btnPrev = document.getElementById("btn-prev") as HTMLButtonElement;
+  const btnNext = document.getElementById("btn-next") as HTMLButtonElement;
+  const btnSubmit = document.getElementById("btn-submit") as HTMLButtonElement;
+  const progressBar = document.querySelector(".progress-bar") as HTMLElement | null;
+  const successScreen = document.getElementById("success-screen");
+
+  const stepLabels = [
+    "Tus datos",
+    "Tu experiencia",
+    "Qué y dónde arbitrás",
+    "Tu disponibilidad",
+    "Tu perfil",
+    "Confirmá tu registro",
+  ];
+
+  const calcAge = (birth: Date): number => {
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+    const monthsDiff = today.getMonth() - birth.getMonth();
+    if (monthsDiff < 0 || (monthsDiff === 0 && today.getDate() < birth.getDate())) {
+      age--;
+    }
+    return age;
+  };
+
+  const inputRules: Record<string, { test: (value: string) => boolean; msg: string | ((value: string) => string) }> = {
+    apellido: {
+      test: (value) => /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]+$/.test(value),
+      msg: "* Solo se permiten letras",
+    },
+    nombre: {
+      test: (value) => /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]+$/.test(value),
+      msg: "* Solo se permiten letras",
+    },
+    dni: {
+      test: (value) => /^\d+$/.test(value),
+      msg: "* Solo se permiten números",
+    },
+    whatsapp: {
+      test: (value) => /^[\d\s]+$/.test(value),
+      msg: "* Solo se permiten números",
+    },
+    email: {
+      test: (value) => value.includes("@"),
+      msg: "* El email debe contener @",
+    },
+    nacimiento: {
+      test: (value) => {
+        const birth = new Date(value + "T00:00:00");
+        if (isNaN(birth.getTime())) return false;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (birth >= today) return false;
+        return calcAge(birth) >= 18;
+      },
+      msg: (value) => {
+        const birth = new Date(value + "T00:00:00");
+        if (isNaN(birth.getTime())) return "* Ingresá una fecha válida";
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        if (birth >= today) return "* La fecha debe ser anterior a hoy";
+        return "* Debes tener 18 años o más";
+      },
+    },
+  };
+
+  function clearFieldError(el: HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement) {
+    const container = (el.closest(".field") as HTMLElement) || el.parentElement;
+    container?.querySelectorAll(".field-error-msg").forEach((n) => n.remove());
+    el.classList.remove("field-input--error");
+  }
+
+  function clearGroupError(group: HTMLElement) {
+    if (!group.classList.contains("field--error")) return;
+    const container = (group.closest(".field") as HTMLElement) || group.parentElement;
+    container?.querySelectorAll(".field-error-msg").forEach((n) => n.remove());
+    group.classList.remove("field--error");
+  }
+
+  function updateUI() {
+    steps.forEach((step, i) => {
+      step.classList.toggle("active", i === currentStep);
+    });
+
+    stepBtns.forEach((btn, i) => {
+      btn.classList.remove("active", "completed");
+      if (i === currentStep) btn.classList.add("active");
+      if (i < currentStep) btn.classList.add("completed");
+    });
+
+    const pct = ((currentStep + 1) / (TOTAL_STEPS + 1)) * 100;
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressFillMobile) progressFillMobile.style.width = `${pct}%`;
+    if (mobileStepLabel) mobileStepLabel.textContent = stepLabels[currentStep];
+    if (mobileStepCurrent) mobileStepCurrent.textContent = String(currentStep + 1);
+    if (mobileStepTrack) mobileStepTrack.style.display = currentStep === TOTAL_STEPS ? "none" : "";
+
+    btnPrev.style.display = currentStep === 0 ? "none" : "inline-flex";
+
+    if (currentStep === TOTAL_STEPS) {
+      btnNext.style.display = "none";
+      btnSubmit.style.display = "inline-flex";
+    } else {
+      btnNext.style.display = "inline-flex";
+      btnSubmit.style.display = "none";
+    }
+  }
+
+  function validateStep(step: number): boolean {
+    const stepEl = steps[step];
+    const required = stepEl.querySelectorAll<HTMLElement>(
+      '[required], input[type="radio"][required]'
+    );
+    let valid = true;
+
+    const radioNames = new Set<string>();
+    const checkboxNames = new Set<string>();
+    const appendError = (field: HTMLElement, after: HTMLElement, message = "* Campo obligatorio") => {
+      if (field.querySelector(".field-error-msg")) return;
+      const msg = document.createElement("p");
+      msg.className = "field-error-msg";
+      msg.textContent = message;
+      after.after(msg);
+    };
+
+    required.forEach((el) => {
+      if (el instanceof HTMLInputElement && el.type === "radio") {
+        if (radioNames.has(el.name)) return;
+        radioNames.add(el.name);
+        const radios = stepEl.querySelectorAll(`input[name="${el.name}"]`);
+        const checked = Array.from(radios).some(
+          (r) => r instanceof HTMLInputElement && r.checked
+        );
+        if (!checked) {
+          valid = false;
+          const container = (el.closest(".field") as HTMLElement) || stepEl;
+          const group = container.querySelector(".radio-group");
+          const note = container.querySelector(".field-note") as HTMLElement | null;
+          if (group) group.classList.add("field--error");
+          appendError(container, (note || group) as HTMLElement);
+        }
+      } else if (el instanceof HTMLInputElement && el.type === "checkbox") {
+        if (checkboxNames.has(el.name)) return;
+        checkboxNames.add(el.name);
+        const boxes = stepEl.querySelectorAll<HTMLInputElement>(`input[name="${el.name}"]`);
+        const checked = Array.from(boxes).some((b) => b.checked);
+        if (!checked) {
+          valid = false;
+          const container = (el.closest(".field") as HTMLElement) || stepEl;
+          const grid = container.querySelector(".checkbox-grid");
+          const note = container.querySelector(".field-note") as HTMLElement | null;
+          if (grid) {
+            grid.classList.add("field--error");
+            appendError(container, (note || grid) as HTMLElement);
+          } else {
+            const checkItem = (el.closest(".check-item") as HTMLElement) || container;
+            checkItem.classList.add("field--error");
+            appendError(checkItem.parentElement || container, checkItem);
+          }
+        }
+      } else if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement) {
+        const container = (el.closest(".field") as HTMLElement) || el.parentElement;
+        const note = container
+          ? (container.querySelector(".field-note") as HTMLElement | null)
+          : null;
+        const afterEl = (note || el) as HTMLElement;
+        const value = el.value.trim();
+        const rule = el instanceof HTMLInputElement ? inputRules[el.name] : undefined;
+
+        if (!value) {
+          valid = false;
+          el.classList.add("field-input--error");
+          appendError(container, afterEl);
+        } else if (rule && !rule.test(value)) {
+          valid = false;
+          el.classList.add("field-input--error");
+          const message = typeof rule.msg === "function" ? rule.msg(value) : rule.msg;
+          appendError(container, afterEl, message);
+        }
+      }
+    });
+
+    if (!valid) {
+      const firstInvalid = stepEl.querySelector(".field-input--error, .field--error");
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    return valid;
+  }
+
+  function clearErrors(step: number) {
+    const stepEl = steps[step];
+    stepEl
+      .querySelectorAll(".field-input--error")
+      .forEach((el) => el.classList.remove("field-input--error"));
+    stepEl
+      .querySelectorAll(".field--error")
+      .forEach((el) => el.classList.remove("field--error"));
+    stepEl
+      .querySelectorAll(".field-error-msg")
+      .forEach((el) => el.remove());
+  }
+
+  function buildSummary() {
+    const fd = new FormData(form);
+
+    const datos = document.getElementById("summary-datos")!;
+    datos.innerHTML = `
+      <div class="summary-item"><span class="summary-label">Apellido(s):</span> ${fd.get("apellido") || "-"}</div>
+      <div class="summary-item"><span class="summary-label">Nombre(s):</span> ${fd.get("nombre") || "-"}</div>
+      <div class="summary-item"><span class="summary-label">DNI:</span> ${fd.get("dni") ? "***" + String(fd.get("dni")).slice(-4) : "-"}</div>
+      <div class="summary-item"><span class="summary-label">WhatsApp:</span> ${fd.get("whatsapp") || "-"}</div>
+      <div class="summary-item"><span class="summary-label">Email:</span> ${fd.get("email") || "-"}</div>
+    `;
+
+    const experiencia = document.getElementById("summary-experiencia")!;
+    const expLabels: Record<string, string> = {
+      "menos-1": "Menos de 1 año",
+      "1-2": "1 a 2 años",
+      "3-5": "3 a 5 años",
+      "mas-5": "Más de 5 años",
+    };
+    const certLabels: Record<string, string> = {
+      si: "Sí",
+      no: "No",
+      formacion: "En formación",
+    };
+    const exp = String(fd.get("experiencia") || "");
+    const cert = String(fd.get("certificacion") || "");
+    experiencia.innerHTML = `
+      <div class="summary-item"><span class="summary-label">Experiencia:</span> ${expLabels[exp] || "-"}</div>
+      <div class="summary-item"><span class="summary-label">Certificación:</span> ${certLabels[cert] || "-"}</div>
+      ${fd.get("certificacion_cual") ? `<div class="summary-item"><span class="summary-label">Título:</span> ${fd.get("certificacion_cual")}</div>` : ""}
+      <div class="summary-item"><span class="summary-label">Partidos/mes:</span> ${fd.get("partidos_mes") || "-"}</div>
+    `;
+
+    const modalidad = document.getElementById("summary-modalidad")!;
+    const mod = fd.getAll("modalidades").join(", ") || "-";
+    const cat = fd.getAll("categorias").join(", ") || "-";
+    const zonas = fd.getAll("zonas").join(", ") || "-";
+    const transp = fd.getAll("transporte").join(", ") || "-";
+    modalidad.innerHTML = `
+      <div class="summary-item"><span class="summary-label">Modalidades:</span> ${mod}</div>
+      <div class="summary-item"><span class="summary-label">Categorías:</span> ${cat}</div>
+      <div class="summary-item"><span class="summary-label">Zonas:</span> ${zonas}</div>
+      ${fd.get("zonas_interior") ? `<div class="summary-item"><span class="summary-label">Ciudad/localidad:</span> ${fd.get("zonas_interior")}</div>` : ""}
+      <div class="summary-item"><span class="summary-label">Transporte:</span> ${transp}</div>
+    `;
+
+    const disponibilidad = document.getElementById("summary-disponibilidad")!;
+    const dias = fd.getAll("dias").join(", ") || "-";
+    const horarios = fd.getAll("horarios").join(", ") || "-";
+    const urgLabels: Record<string, string> = {
+      "mismo-dia": "Sí, mismo día",
+      horas: "Con horas de anticipación",
+      "dia-anterior": "Con al menos un día",
+      "no-urgente": "No acepto urgentes",
+    };
+    disponibilidad.innerHTML = `
+      <div class="summary-item"><span class="summary-label">Días:</span> ${dias}</div>
+      <div class="summary-item"><span class="summary-label">Horarios:</span> ${horarios}</div>
+      <div class="summary-item"><span class="summary-label">Urgencias:</span> ${urgLabels[String(fd.get("urgencia"))] || "-"}</div>
+    `;
+
+    const perfil = document.getElementById("summary-perfil")!;
+    const indLabels: Record<string, string> = { si: "Sí", no: "No" };
+    const elem = fd.getAll("elementos").join(", ") || "-";
+    const urgFechaLabels: Record<string, string> = {
+      "si-whatsapp": "Sí, por WhatsApp",
+      "si-otro": "Sí, por otro medio",
+      no: "No",
+    };
+    perfil.innerHTML = `
+      <div class="summary-item"><span class="summary-label">Indumentaria:</span> ${indLabels[String(fd.get("indumentaria"))] || "-"}</div>
+      <div class="summary-item"><span class="summary-label">Elementos:</span> ${elem}</div>
+      ${fd.get("honorarios") ? `<div class="summary-item"><span class="summary-label">Honorarios:</span> ${fd.get("honorarios")}</div>` : ""}
+      <div class="summary-item"><span class="summary-label">Urgentes FechaLista:</span> ${urgFechaLabels[String(fd.get("urgentes_fechalista"))] || "-"}</div>
+      <div class="summary-item"><span class="summary-label">Descripción:</span> ${fd.get("descripcion") || "-"}</div>
+    `;
+  }
+
+  function initErrorClearing() {
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>(
+      ".field-input"
+    ).forEach((el) => {
+      const handleInput = () => {
+        if (el.classList.contains("field-input--error") || el.closest(".field")?.querySelector(".field-error-msg")) {
+          const value = el.value.trim();
+          const rule = el instanceof HTMLInputElement ? inputRules[el.name] : undefined;
+          if (value && (!rule || rule.test(value))) {
+            clearFieldError(el);
+          }
+        }
+      };
+      el.addEventListener("input", handleInput);
+      el.addEventListener("change", handleInput);
+    });
+
+    form.querySelectorAll<HTMLInputElement>(
+      '.radio-group input[type="radio"], .checkbox-grid input[type="checkbox"], .check-item--confirm input[type="checkbox"]'
+    ).forEach((box) => {
+      box.addEventListener("change", () => {
+        if (box.type === "checkbox" && box.closest(".check-item--confirm")) {
+          const checkItem = box.closest<HTMLElement>(".check-item");
+          if (checkItem && checkItem.classList.contains("field--error") && box.checked) {
+            clearGroupError(checkItem);
+          }
+          return;
+        }
+        const group = box.closest<HTMLElement>(".radio-group, .checkbox-grid");
+        if (!group || !group.classList.contains("field--error")) return;
+        const name = box.name;
+        const checked = Array.from(
+          group.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)
+        ).some((b) => b.checked);
+        if (checked) clearGroupError(group);
+      });
+    });
+  }
+
+  function initInputRestrictions() {
+    const restrict: Record<string, RegExp> = {
+      apellido: /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]*$/,
+      nombre: /^[A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]*$/,
+      dni: /^\d*$/,
+      whatsapp: /^\d*$/,
+    };
+
+    Object.entries(restrict).forEach(([name, pattern]) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+      if (!input) return;
+
+      input.addEventListener("keypress", (e) => {
+        if (pattern.test(String.fromCharCode(e.charCode))) return;
+        e.preventDefault();
+      });
+
+      input.addEventListener("input", () => {
+        const isNameField = input.name === "nombre" || input.name === "apellido";
+        const allowed = isNameField
+          ? input.value.replace(/[^A-Za-záéíóúüñÁÉÍÓÚÜÑ\s]/g, "")
+          : input.value.replace(/\D/g, "");
+        if (input.value !== allowed) input.value = allowed;
+      });
+    });
+
+    const nacimiento = form.querySelector<HTMLInputElement>('input[name="nacimiento"]');
+    if (nacimiento) {
+      nacimiento.removeAttribute("min");
+      const today = new Date();
+      const maxISO = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      nacimiento.max = maxISO;
+      const rejectFuture = () => {
+        const v = nacimiento.value;
+        if (v && v > maxISO) {
+          nacimiento.value = "";
+          nacimiento.setCustomValidity("* No se permiten fechas futuras");
+          const container = nacimiento.closest<HTMLElement>(".field");
+          if (container) {
+            container.querySelectorAll(".field-error-msg").forEach((n) => n.remove());
+            const note = container.querySelector(".field-note") as HTMLElement | null;
+            const after = (note || nacimiento) as HTMLElement;
+            const msg = document.createElement("p");
+            msg.className = "field-error-msg";
+            msg.textContent = "* No se permiten fechas futuras";
+            after.after(msg);
+          }
+        } else {
+          nacimiento.setCustomValidity("");
+          clearFieldError(nacimiento);
+        }
+      };
+      nacimiento.addEventListener("input", rejectFuture);
+      nacimiento.addEventListener("change", rejectFuture);
+    }
+  }
+
+  function initConditionalFields() {
+    const certRadios = document.querySelectorAll('input[name="certificacion"]');
+    const certDetalle = document.getElementById("certificacion-detalle");
+    certRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (certDetalle) {
+          certDetalle.style.display =
+            (radio as HTMLInputElement).value === "si" ? "block" : "none";
+        }
+      });
+    });
+
+    const adicRadios = document.querySelectorAll('input[name="adicional"]');
+    const adicDetalle = document.getElementById("adicional-detalle");
+    adicRadios.forEach((radio) => {
+      radio.addEventListener("change", () => {
+        if (adicDetalle) {
+          adicDetalle.style.display =
+            (radio as HTMLInputElement).value === "si" ? "block" : "none";
+        }
+      });
+    });
+
+    const interiorBoxes = document.querySelectorAll('input[name="zonas"][value="interior"]');
+    const interiorDetalle = document.getElementById("zonas-interior-detalle");
+    interiorBoxes.forEach((box) => {
+      box.addEventListener("change", () => {
+        if (interiorDetalle) {
+          interiorDetalle.style.display = (box as HTMLInputElement).checked ? "block" : "none";
+        }
+      });
+    });
+  }
+
+  function initHoneypot() {
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="honeypot"]');
+    if (!honeypot) return;
+    const clear = () => {
+      honeypot.value = "";
+    };
+    ["pointerdown", "touchstart", "keydown"].forEach((type) => {
+      document.addEventListener(type, clear, { passive: true });
+    });
+    form.addEventListener("focusin", clear);
+    form.addEventListener("submit", clear);
+  }
+
+  const scrollToForm = () => {
+    const progress = document.querySelector<HTMLElement>(".progress-bar");
+    const anchor = progress || form;
+    const top = anchor.getBoundingClientRect().top + window.scrollY - 88;
+    window.scrollTo({ top: Math.max(top, 0), behavior: "smooth" });
+  };
+
+  btnNext.addEventListener("click", () => {
+    clearErrors(currentStep);
+    if (validateStep(currentStep)) {
+      currentStep++;
+      if (currentStep === TOTAL_STEPS) buildSummary();
+      updateUI();
+      scrollToForm();
+    }
+  });
+
+  btnPrev.addEventListener("click", () => {
+    currentStep--;
+    updateUI();
+    scrollToForm();
+  });
+
+  stepBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = parseInt(btn.getAttribute("data-step") || "0", 10);
+      if (target <= currentStep) {
+        currentStep = target;
+        updateUI();
+        scrollToForm();
+      }
+    });
+  });
+
+  form.querySelectorAll<HTMLButtonElement>(".summary-edit").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = parseInt(btn.getAttribute("data-step-target") || "0", 10);
+      if (target < currentStep) {
+        currentStep = target;
+        updateUI();
+        scrollToForm();
+      }
+    });
+  });
+
+  const photoAllowedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const maxPhotoBytes = 25 * 1024 * 1024;
+  const MAX_PHOTO_DIMENSION = 1200;
+  const PHOTO_JPEG_QUALITY = 0.82;
+
+  class PhotoError extends Error {}
+  let isSubmitting = false;
+
+  function showSubmitError(message: string) {
+    const el = document.getElementById("submit-error");
+    if (!el) return;
+    el.textContent = message;
+    el.hidden = false;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function hideSubmitError() {
+    const el = document.getElementById("submit-error");
+    if (el) el.hidden = true;
+  }
+
+  function loadImage(src: string): Promise<HTMLImageElement> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new PhotoError("No pudimos leer la foto. Intentá con otra imagen."));
+      img.src = src;
+    });
+  }
+
+  function blobToBase64(blob: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || "");
+        resolve(result.slice(result.indexOf(",") + 1));
+      };
+      reader.onerror = () => reject(new PhotoError("No pudimos procesar la foto. Intentá con otra imagen."));
+      reader.readAsDataURL(blob);
+    });
+  }
+
+  async function processPhoto(
+    file: File
+  ): Promise<{ name: string; mime: string; base64: string }> {
+    const src = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(src);
+      const scale = Math.min(
+        1,
+        MAX_PHOTO_DIMENSION / Math.max(img.naturalWidth, img.naturalHeight)
+      );
+      const width = Math.max(1, Math.round(img.naturalWidth * scale));
+      const height = Math.max(1, Math.round(img.naturalHeight * scale));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new PhotoError("No pudimos procesar la foto. Intentá con otra imagen.");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
+
+      const blob = await new Promise<Blob>((resolve, reject) => {
+        canvas.toBlob(
+          (b) =>
+            b
+              ? resolve(b)
+              : reject(new PhotoError("No pudimos procesar la foto. Intentá con otra imagen.")),
+          "image/jpeg",
+          PHOTO_JPEG_QUALITY
+        );
+      });
+
+      return {
+        name: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+        mime: "image/jpeg",
+        base64: await blobToBase64(blob),
+      };
+    } finally {
+      URL.revokeObjectURL(src);
+    }
+  }
+
+  async function buildPayload() {
+    const fd = new FormData(form);
+    const str = (n: string) => {
+      const v = fd.get(n);
+      return v ? String(v).trim() : "";
+    };
+    const list = (n: string) => (fd.getAll(n) as FormDataEntryValue[]).map(String);
+
+    const fotoInput = form.querySelector<HTMLInputElement>('input[name="foto"]');
+    const file = fotoInput && fotoInput.files && fotoInput.files.length ? fotoInput.files[0] : null;
+
+    let foto: { name: string; mime: string; base64: string } | null = null;
+    if (file) {
+      try {
+        foto = await processPhoto(file);
+      } catch (err) {
+        throw err instanceof PhotoError
+          ? err
+          : new PhotoError("No pudimos procesar la foto. Intentá con otra imagen.");
+      }
+    }
+
+    return {
+      honeypot: str("honeypot"),
+      acepto_contacto: !!form.querySelector<HTMLInputElement>('input[name="acepto_contacto"]')?.checked,
+      foto,
+      data: {
+        apellido: str("apellido"),
+        nombre: str("nombre"),
+        dni: str("dni"),
+        nacimiento: str("nacimiento"),
+        whatsapp: str("whatsapp"),
+        email: str("email"),
+        experiencia: str("experiencia"),
+        certificacion: str("certificacion"),
+        certificacion_cual: str("certificacion_cual"),
+        certificacion_formacion: str("certificacion_formacion"),
+        torneos: str("torneos"),
+        partidos_mes: str("partidos_mes"),
+        modalidades: list("modalidades"),
+        categorias: list("categorias"),
+        zonas: list("zonas"),
+        zonas_interior: str("zonas_interior"),
+        transporte: list("transporte"),
+        dias: list("dias"),
+        horarios: list("horarios"),
+        urgencia: str("urgencia"),
+        anticipacion: str("anticipacion"),
+        indumentaria: str("indumentaria"),
+        elementos: list("elementos"),
+        honorarios: str("honorarios"),
+        adicional: str("adicional"),
+        adicional_monto: str("adicional_monto"),
+        urgentes_fechalista: str("urgentes_fechalista"),
+        descripcion: str("descripcion"),
+        instagram: str("instagram"),
+      },
+    };
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const honeypot = form.querySelector<HTMLInputElement>('input[name="honeypot"]');
+    if (honeypot) honeypot.value = "";
+    clearErrors(currentStep);
+    if (!validateStep(currentStep)) return;
+    buildSummary();
+    hideSubmitError();
+
+    const fotoInput = form.querySelector<HTMLInputElement>('input[name="foto"]');
+    const file = fotoInput && fotoInput.files && fotoInput.files.length ? fotoInput.files[0] : null;
+    if (file) {
+      if (!photoAllowedTypes.includes(file.type)) {
+        showSubmitError("La foto de perfil debe ser JPG, PNG o WEBP.");
+        return;
+      }
+      if (file.size > maxPhotoBytes) {
+        showSubmitError("La foto de perfil es demasiado grande. Probalo con una de menor resolución.");
+        return;
+      }
+    }
+
+    if (isSubmitting) return;
+    isSubmitting = true;
+
+    const originalText = btnSubmit.textContent;
+    btnSubmit.disabled = true;
+    btnSubmit.textContent = "Enviando...";
+
+    try {
+      const payload = await buildPayload();
+      const res = await fetch("/api/registro", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json().catch(() => null);
+
+      if (res.ok && json && json.ok) {
+        if (progressBar) progressBar.style.display = "none";
+        form.style.display = "none";
+        if (successScreen) successScreen.style.display = "block";
+        if (successScreen) {
+          const successTop = successScreen.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top: Math.max(successTop, 0), behavior: "smooth" });
+        }
+      } else {
+        isSubmitting = false;
+        showSubmitError((json && json.message) || "No pudimos registrar tu perfil. Intentalo de nuevo.");
+      }
+    } catch (err) {
+      isSubmitting = false;
+      showSubmitError(
+        err instanceof PhotoError
+          ? err.message
+          : "No pudimos registrar tu perfil. Revisá tu conexión e intentalo de nuevo."
+      );
+    } finally {
+      btnSubmit.disabled = false;
+      btnSubmit.textContent = originalText;
+    }
+  });
+
+  initInputRestrictions();
+  initErrorClearing();
+  initConditionalFields();
+  initHoneypot();
+  updateUI();
+</script>

@@ -1,0 +1,60 @@
+---
+const dolores = [
+  {
+    icon: "❌",
+    title: "Canceló a último momento",
+    text: "Tenés el partido organizado y te quedaste sin árbitro.",
+  },
+  {
+    icon: "📱",
+    title: "No sabés a quién llamar",
+    text: "Empezás a escribirle a contactos, grupos y conocidos.",
+  },
+  {
+    icon: "⏰",
+    title: "El tiempo corre",
+    text: "Faltan horas para el partido y necesitás una solución.",
+  },
+  {
+    icon: "⚽",
+    title: "La fecha tiene que seguir",
+    text: "FechaLista busca un árbitro disponible que se adapte al partido.",
+  },
+];
+---
+
+<section class="section section--surface" id="dolor">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title">Un árbitro que cancela puede complicar toda una fecha.</h2>
+      <p class="section-lead">
+        No se trata solamente de conseguir un árbitro. Se trata de que la fecha pueda continuar.
+      </p>
+    </div>
+
+    <div class="grid grid--4">
+      {
+        dolores.map((d) => (
+          <article class="card pain-card">
+            <span class="icon icon--lg" aria-hidden="true">{d.icon}</span>
+            <h3 class="card-title">{d.title}</h3>
+            <p>{d.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pain-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pain-card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+</style>

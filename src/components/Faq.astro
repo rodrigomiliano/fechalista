@@ -1,0 +1,81 @@
+---
+const faqs = [
+  {
+    q: "¿Cuánto cuesta conseguir un árbitro?",
+    a: "El valor depende del tipo de partido, zona, duración, experiencia requerida y anticipación. Antes de confirmar te informaremos las condiciones.",
+  },
+  {
+    q: "¿Puedo pedir un árbitro para el mismo día?",
+    a: "Sí. FechaLista busca especialmente resolver reemplazos y convocatorias de último momento. La disponibilidad dependerá de la zona, horario y características del partido.",
+  },
+  {
+    q: "¿Qué tipos de partidos pueden solicitar árbitro?",
+    a: "Fútbol 5, 6, 7, 8, 9 y 11, además de distintas categorías y modalidades.",
+  },
+  {
+    q: "¿Puedo elegir el árbitro?",
+    a: "En el futuro podrás seleccionar entre distintos perfiles. Durante la etapa inicial, FechaLista se encargará de encontrar y coordinar una opción adecuada.",
+  },
+  {
+    q: "¿Cómo sé que el árbitro es confiable?",
+    a: "Trabajamos para construir una red con identidad verificada, información sobre experiencia y un historial de asistencia y reputación.",
+  },
+  {
+    q: "¿Soy árbitro, tengo que aceptar todos los partidos?",
+    a: "No. Vos decidís qué convocatorias aceptar según tu disponibilidad y condiciones.",
+  },
+  {
+    q: "¿Hay que pagar para registrarse como árbitro?",
+    a: "No. Registrarte en FechaLista es gratis.",
+  },
+];
+---
+
+<section class="section" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-head">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2 class="section-title">¿Tenés dudas?</h2>
+    </div>
+
+    <div class="faq-list">
+      {
+        faqs.map((f) => (
+          <details class="faq-item" name="faq">
+            <summary>{f.q}</summary>
+            <div class="faq-body"><p>{f.a}</p></div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .faq-head {
+    position: sticky;
+    top: 110px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (max-width: 920px) {
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .faq-head {
+      position: static;
+    }
+  }
+</style>

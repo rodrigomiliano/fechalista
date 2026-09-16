@@ -1,0 +1,183 @@
+---
+import { WA_ORGANIZADOR } from "../config";
+
+const nav = [
+  { label: "¿Necesitás árbitro?", href: "#sos" },
+  { label: "Soy árbitro", href: "/registro-arbitro" },
+  { label: "Cómo funciona", href: "#como-funciona" },
+];
+---
+
+<header class="header">
+  <div class="header-inner container">
+    <a href="#top" class="brand" aria-label="FechaLista — inicio" id="top">
+      <img
+        class="brand-logo"
+        src="/images/FechaListaLogo.png"
+        alt="FechaLista"
+        width="1600"
+        height="874"
+      />
+    </a>
+
+    <nav class="header-nav" aria-label="Principal">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
+    <a class="btn btn--primary header-cta" href={WA_ORGANIZADOR} rel="noopener" target="_blank">
+      Necesito un árbitro
+    </a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav aria-label="Móvil">
+      {
+        nav.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+    <a class="btn btn--primary" href={WA_ORGANIZADOR} rel="noopener" target="_blank">
+      Necesito un árbitro
+    </a>
+    <a class="btn btn--ghost" href="/registro-arbitro">Soy árbitro</a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .header-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .header-nav a {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .header-nav a:hover {
+    color: var(--ink);
+  }
+
+  .header-cta {
+    padding: 13px 22px;
+    font-size: 0.72rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--bg);
+    cursor: pointer;
+    padding: 10px;
+  }
+
+  .menu-toggle span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .mobile-menu {
+    display: none;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 20px var(--gutter) 28px;
+  }
+
+  .mobile-menu.open {
+    display: block;
+  }
+
+  .mobile-menu nav {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 18px;
+  }
+
+  .mobile-menu nav a {
+    padding: 12px 0;
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .mobile-menu .btn {
+    margin-top: 10px;
+  }
+
+  @media (max-width: 880px) {
+    .header-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+
+  menu?.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      toggle?.setAttribute("aria-expanded", "false");
+    }),
+  );
+</script>

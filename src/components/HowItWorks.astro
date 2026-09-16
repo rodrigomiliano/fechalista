@@ -1,0 +1,105 @@
+---
+const pasos = [
+  {
+    num: "01",
+    icon: "📋",
+    title: "Contanos qué necesitás",
+    text: "Fecha, horario, cancha, modalidad y categoría.",
+  },
+  {
+    num: "02",
+    icon: "🔎",
+    title: "Buscamos el árbitro",
+    text: "Revisamos nuestra red según zona, disponibilidad, experiencia y características del partido.",
+  },
+  {
+    num: "03",
+    icon: "👤",
+    title: "Te presentamos una opción",
+    text: "Te informamos quién es, su experiencia y las condiciones del servicio.",
+  },
+  {
+    num: "04",
+    icon: "⚽",
+    title: "Confirmás y listo",
+    text: "El árbitro recibe la convocatoria y queda confirmada la fecha.",
+  },
+];
+---
+
+<section class="section section--surface" id="como-funciona">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Del pedido a la confirmación en 4 pasos.</p>
+      <h2 class="section-title">Conseguir un árbitro puede ser así de simple.</h2>
+    </div>
+
+    <div class="steps">
+      {
+        pasos.map((paso) => (
+          <article class="card step-card">
+            <div class="step-top">
+              <span class="step-num">{paso.num}</span>
+              <span class="icon icon--lg" aria-hidden="true">{paso.icon}</span>
+            </div>
+            <h3 class="card-title">{paso.title}</h3>
+            <p>{paso.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .step-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .step-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .step-card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .step-card:not(:first-child)::before {
+    content: "→";
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--muted);
+    z-index: 1;
+  }
+
+  @media (max-width: 920px) {
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .step-card:not(:first-child)::before {
+      content: "↓";
+      left: 50%;
+      top: -16px;
+      transform: translateX(-50%);
+    }
+  }
+</style>

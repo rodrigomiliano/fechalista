@@ -1,0 +1,109 @@
+---
+type Tipo = { dot: string; title: string; text: string; hot?: boolean };
+
+const tipos: Tipo[] = [
+  {
+    dot: "#2fbf71",
+    title: "Amateur",
+    text: "Para partidos recreativos y fútbol entre amigos.",
+  },
+  {
+    dot: "#3b82f6",
+    title: "Torneos",
+    text: "Árbitros con experiencia en competencias organizadas.",
+  },
+  {
+    dot: "#a855f7",
+    title: "Juvenil e infantil",
+    text: "Experiencia trabajando con categorías formativas.",
+  },
+  {
+    dot: "#f97316",
+    title: "Femenino",
+    text: "Árbitras y árbitros para fútbol femenino.",
+  },
+  {
+    dot: "#0d0d0f",
+    title: "Competitivo",
+    text: "Para partidos donde necesitás mayor experiencia y exigencia.",
+  },
+  {
+    dot: "var(--danger)",
+    title: "Potrero / Informal",
+    text: "Para partidos donde necesitás alguien que sepa dirigir y manejar el juego.",
+  },
+];
+---
+
+<section class="section" id="tipos-de-partido">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">No todos los partidos son iguales</p>
+      <h2 class="section-title">Cada partido necesita el árbitro adecuado.</h2>
+      <p class="section-lead">
+        No es lo mismo un fútbol 5 entre amigos que una final de un torneo. Por
+        eso buscamos que puedas encontrar un árbitro acorde al partido.
+      </p>
+    </div>
+
+    <div class="grid grid--6">
+      {
+        tipos.map((t) => (
+          <article class:list={["card", "type-card", { "type-card--hot": t.hot }]}>
+            <span class="type-dot" style={`background:${t.dot}`} aria-hidden="true"></span>
+            {
+              t.hot && <span class="type-tag">SOS</span>
+            }
+            <h3 class="card-title">{t.title}</h3>
+            <p>{t.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .type-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .type-card p {
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+
+  .type-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+  }
+
+  .type-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    background: var(--danger);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+  }
+
+  .type-card--hot {
+    border-color: #ffb3b3;
+    background: #fff7f6;
+  }
+
+  .type-card--hot:hover {
+    border-color: var(--danger);
+    box-shadow: 0 18px 40px rgba(229, 43, 43, 0.14);
+  }
+</style>

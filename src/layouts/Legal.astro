@@ -1,0 +1,118 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  pageTitle: string;
+}
+
+const { title, description, pageTitle } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <header class="legal-header">
+    <div class="legal-header-inner container">
+      <a href="/" class="legal-brand" aria-label="FechaLista — inicio">
+        <img
+          class="legal-brand-logo"
+          src="/images/FechaListaLogo.png"
+          alt="FechaLista"
+          width="1600"
+          height="874"
+        />
+      </a>
+      <a class="legal-back" href="/">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="legal-hero">
+      <div class="container">
+        <h1 class="legal-title">{pageTitle}</h1>
+      </div>
+    </div>
+
+    <div class="legal-content container">
+      <slot />
+    </div>
+  </main>
+</Base>
+
+<style>
+  .legal-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .legal-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 76px;
+  }
+
+  .legal-brand {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .legal-brand-logo {
+    height: 40px;
+    width: auto;
+    display: block;
+  }
+
+  .legal-back {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+
+  .legal-back:hover {
+    color: var(--ink);
+  }
+
+  .legal-main {
+    padding-top: 76px;
+  }
+
+  .legal-hero {
+    padding-block: clamp(48px, 8vw, 88px) clamp(32px, 5vw, 56px);
+    text-align: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .legal-title {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    color: var(--brand);
+    max-width: 18ch;
+    margin-inline: auto;
+  }
+
+  .legal-content {
+    max-width: 760px;
+    padding-block: clamp(40px, 6vw, 72px);
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
+  .legal-block {
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 680px) {
+    .legal-back {
+      font-size: 0.82rem;
+    }
+  }
+</style>
