@@ -3,6 +3,8 @@ const ID_PREFIX_ = "FL";
 const MAX_PHOTO_BYTES_ = 5 * 1024 * 1024;
 const ALLOWED_MIMES_ = ["image/jpeg", "image/png", "image/webp"];
 const EXT_BY_MIME_ = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+const ACCION_LISTAR_ARBITROS_ = "listar-arbitros";
+const MAX_IDS_CONSULTA_ = 100;
 
 const LABELS_ = {
   experiencia: { "menos-1": "Menos de 1 año", "1-2": "1 a 2 años", "3-5": "3 a 5 años", "mas-5": "Más de 5 años" },
@@ -63,8 +65,141 @@ const INTERNAL_MAP_ = [
   ["Notas internas", ""],
 ];
 
-function doGet() {
-  return respond_({ ok: false, message: "Usá POST." });
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    const accion = String(params.accion || "");
+
+    if (accion !== ACCION_LISTAR_ARBITROS_) {
+      return respond_({ ok: false, message: "Usá POST." });
+    }
+
+    const props = PropertiesService.getScriptProperties();
+    const token = params.token;
+    if (!token || token !== props.getProperty("APPS_SCRIPT_TOKEN")) {
+      return respond_({ ok: false, message: "Acceso denegado" });
+    }
+
+    // Si llega una lista de IDs, devolvemos solo esas filas (propuestas).
+    // Sin IDs devolvemos todo (panel admin), así el cambio es compatible.
+    const ids = parseIds_(params.ids);
+    const arbitros = ids ? leerArbitrosPorIds_(ids) : leerArbitros_();
+
+    return respond_({ ok: true, headers: leerHeaders_(), arbitros: arbitros });
+  } catch (err) {
+    console.error("listar-arbitros error: " + (err && err.stack ? err.stack : String(err)));
+    return respond_({ ok: false, message: "No pudimos leer los árbitros." });
+  }
+}
+
+function leerHeaders_() {
+  const sheet = obtenerHoja_();
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn() || 1).getValues()[0];
+  return headers.map(function (h) {
+    return h == null ? "" : String(h).trim();
+  });
+}
+
+function leerArbitros_() {
+  const sheet = obtenerHoja_();
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return [];
+
+  const headers = leerHeaders_();
+  const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+  const arbitros = [];
+
+  for (var r = 0; r < values.length; r++) {
+    var fila = values[r];
+    var vacia = true;
+    for (var c = 0; c < fila.length; c++) {
+      if (celdaATexto_(fila[c]) !== "") {
+        vacia = false;
+        break;
+      }
+    }
+    if (vacia) continue;
+
+    var arbitro = {};
+    for (var i = 0; i < headers.length; i++) {
+      var header = headers[i];
+      if (!header) continue;
+      arbitro[header] = celdaATexto_(fila[i]);
+    }
+    arbitros.push(arbitro);
+  }
+
+  return arbitros;
+}
+
+function parseIds_(valor) {
+  if (valor == null) return null;
+  const lista = Array.isArray(valor) ? valor : String(valor).split(",");
+  const vistos = {};
+  const ids = [];
+  for (let i = 0; i < lista.length && ids.length < MAX_IDS_CONSULTA_; i++) {
+    const id = String(lista[i] == null ? "" : lista[i]).trim();
+    if (!id) continue;
+    const clave = id.toLowerCase();
+    if (vistos[clave]) continue;
+    vistos[clave] = true;
+    ids.push(id);
+  }
+  return ids.length ? ids : null;
+}
+
+function leerArbitrosPorIds_(ids) {
+  const sheet = obtenerHoja_();
+  const lastRow = sheet.getLastRow();
+  const lastCol = sheet.getLastColumn();
+  if (lastRow < 2 || lastCol < 1) return [];
+
+  const headers = leerHeaders_();
+  const idCol = headers.indexOf("ID");
+  if (idCol < 0) return [];
+
+  const buscados = {};
+  for (let k = 0; k < ids.length; k++) buscados[String(ids[k]).toLowerCase()] = true;
+
+  const values = sheet.getRange(2, 1, lastRow - 1, lastCol).getValues();
+  const arbitros = [];
+
+  for (let r = 0; r < values.length; r++) {
+    const fila = values[r];
+    const idActual = celdaATexto_(fila[idCol]).toLowerCase();
+    if (!idActual || !buscados[idActual]) continue;
+
+    const arbitro = {};
+    for (let i = 0; i < headers.length; i++) {
+      const header = headers[i];
+      if (!header) continue;
+      arbitro[header] = celdaATexto_(fila[i]);
+    }
+    arbitros.push(arbitro);
+  }
+
+  return arbitros;
+}
+
+function celdaATexto_(value) {
+  if (value == null) return "";
+  if (Object.prototype.toString.call(value) === "[object Date]") {
+    return Utilities.formatDate(value, Session.getScriptTimeZone(), "yyyy-MM-dd");
+  }
+  if (typeof value === "number") {
+    return isFinite(value) ? String(value) : "";
+  }
+  return String(value).trim();
+}
+
+function obtenerHoja_() {
+  const props = PropertiesService.getScriptProperties();
+  const sheet = SpreadsheetApp.openById(props.getProperty("SHEET_ID")).getSheetByName(SHEET_NAME_);
+  if (!sheet) {
+    throw new Error("SHEET_NOT_FOUND");
+  }
+  return sheet;
 }
 
 function doPost(e) {

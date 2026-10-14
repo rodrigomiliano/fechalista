@@ -1,0 +1,2341 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Panel interno — FechaLista"
+  description="Herramienta interna de administración de la red de árbitros de FechaLista."
+>
+  <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+
+  <div class="admin">
+    <header class="admin-top">
+      <div class="admin-top-inner">
+        <div class="admin-marca">
+          <span class="admin-marca-dot" aria-hidden="true"></span>
+          <span class="admin-marca-texto">
+            <strong>FechaLista</strong>
+            <span>Panel interno · 1.5</span>
+          </span>
+        </div>
+        <div class="admin-top-acciones">
+          <span class="admin-origen" data-origen hidden></span>
+          <button type="button" class="btn-mini" data-salir hidden>Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="gate" data-gate hidden>
+        <form class="gate-card" data-gate-form novalidate>
+          <p class="gate-eyebrow">Acceso restringido</p>
+          <h1 class="gate-titulo">Panel de árbitros</h1>
+          <p class="gate-texto">
+            Esta pantalla contiene datos personales de los árbitros registrados. Ingresá la
+            clave de acceso para continuar.
+          </p>
+          <label class="gate-label" for="admin-key">Clave de acceso</label>
+          <input
+            type="password"
+            id="admin-key"
+            class="gate-input"
+            data-clave-input
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+          />
+          <p class="gate-error" data-gate-error role="alert" hidden></p>
+          <button type="submit" class="gate-btn" data-gate-btn>Entrar al panel</button>
+        </form>
+      </section>
+
+      <section class="panel" data-panel hidden>
+        <div class="panel-head">
+          <div>
+            <p class="panel-eyebrow">Red de árbitros</p>
+            <h1 class="panel-titulo">Árbitros registrados</h1>
+          </div>
+          <div class="panel-stats" data-stats></div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-buscar">
+            <svg class="toolbar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input
+              type="search"
+              class="toolbar-input"
+              data-buscar
+              placeholder="Buscar por nombre, DNI, ID, zona o modalidad"
+              autocomplete="off"
+            />
+          </div>
+          <div class="toolbar-filtro">
+            <label class="toolbar-label" for="filtro-estado">Estado</label>
+            <select id="filtro-estado" class="toolbar-select" data-estado></select>
+          </div>
+          <button type="button" class="btn-mini" data-seleccionar aria-pressed="false">
+            Seleccionar
+          </button>
+          <button type="button" class="btn-mini" data-recargar>Actualizar</button>
+        </div>
+
+        <p class="aviso" data-aviso hidden></p>
+
+        <div class="seleccion" data-seleccion hidden>
+          <span class="seleccion-texto" data-seleccion-texto></span>
+          <div class="seleccion-acciones">
+            <button type="button" class="btn-mini" data-limpiar>Limpiar</button>
+            <button type="button" class="btn" data-crear-propuesta disabled>Crear propuesta</button>
+          </div>
+        </div>
+
+        <div class="listado" data-listado>
+          <div class="listado-head" aria-hidden="true">
+            <span></span>
+            <span>Árbitro</span>
+            <span>Estado</span>
+            <span>Zonas</span>
+            <span>Modalidades</span>
+            <span>Experiencia</span>
+            <span class="al-centro">Part. FL</span>
+            <span class="al-centro">Calif.</span>
+            <span></span>
+          </div>
+          <div data-filas></div>
+        </div>
+
+        <div class="vacio" data-vacio hidden>
+          <p class="vacio-titulo" data-vacio-titulo></p>
+          <p class="vacio-texto" data-vacio-texto></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div data-detalle-root></div>
+  <div data-propuesta-root></div>
+
+  <template id="tpl-foto">
+    <span class="foto" data-foto>
+      <img class="foto-img" data-foto-img alt="" loading="lazy" decoding="async" />
+      <span class="foto-fallback" data-foto-fallback>Sin foto</span>
+    </span>
+  </template>
+
+  <template id="tpl-fila">
+    <button type="button" class="fila" data-fila>
+      <span class="fila-foto" data-foto-slot></span>
+      <span class="fila-nombre">
+        <span class="fila-nombre-texto" data-nombre></span>
+        <span class="fila-sub" data-id></span>
+      </span>
+      <span class="celda celda--estado" data-estado-slot></span>
+      <span class="celda celda--chips" data-zonas-slot></span>
+      <span class="celda celda--chips" data-modalidades-slot></span>
+      <span class="celda celda--texto" data-experiencia-slot></span>
+      <span class="celda celda--num" data-partidos-slot data-label="Partidos FL"></span>
+      <span class="celda celda--num" data-calificacion-slot data-label="Calificación"></span>
+      <span class="fila-ver" aria-hidden="true">Ver detalle</span>
+    </button>
+  </template>
+
+  <template id="tpl-detalle">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detalle-titulo">
+      <div class="modal-fondo" data-cerrar></div>
+      <article class="modal-panel">
+        <header class="modal-head">
+          <div class="modal-head-texto">
+            <p class="modal-id" data-id></p>
+            <h2 class="modal-titulo" id="detalle-titulo" data-nombre></h2>
+            <div class="modal-meta" data-meta-slot></div>
+            <a class="modal-perfil" data-perfil-link hidden>
+              Ver perfil profesional
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+          <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar detalle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </header>
+
+        <div class="modal-scroll">
+          <div class="modal-portada">
+            <div class="modal-portada-foto" data-foto-slot></div>
+            <div class="modal-portada-datos">
+              <dl class="metricas" data-metricas-slot></dl>
+              <p class="modal-drive" data-drive-slot></p>
+            </div>
+          </div>
+
+          <label class="privados">
+            <input type="checkbox" data-ver-privados />
+            <span class="privados-caja" aria-hidden="true"></span>
+            <span class="privados-texto">
+              <strong>Mostrar datos privados</strong>
+              <span>DNI, fecha de nacimiento, contacto y notas internas. No forman parte de ningún componente público.</span>
+            </span>
+          </label>
+
+          <div data-body></div>
+        </div>
+      </article>
+    </div>
+  </template>
+
+  <template id="tpl-propuesta">
+    <div class="modal modal--centro" role="dialog" aria-modal="true" aria-labelledby="propuesta-titulo">
+      <div class="modal-fondo" data-cerrar></div>
+      <article class="modal-panel propuesta-panel">
+        <header class="propuesta-head">
+          <div class="propuesta-head-texto">
+            <p class="modal-id">Nueva propuesta</p>
+            <h2 class="modal-titulo" id="propuesta-titulo">Datos del partido</h2>
+          </div>
+          <button type="button" class="modal-cerrar" data-cerrar aria-label="Cerrar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </header>
+
+        <div class="modal-scroll" data-propuesta-paso-datos>
+          <p class="propuesta-arbitros" data-propuesta-seleccion></p>
+
+          <form class="propuesta-form" data-propuesta-form novalidate>
+            <label class="propuesta-campo">
+              <span class="propuesta-label">Torneo <em>opcional</em></span>
+              <input type="text" name="torneo" maxlength="60" placeholder="Ej: Torneo Amistad" />
+            </label>
+
+            <div class="propuesta-fila">
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Fecha</span>
+                <input type="date" name="fecha" required />
+              </label>
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Hora</span>
+                <input type="time" name="hora" required />
+              </label>
+            </div>
+
+            <label class="propuesta-campo">
+              <span class="propuesta-label">Zona / localidad</span>
+              <input type="text" name="zona" maxlength="90" required placeholder="Ej: Devoto, CABA" />
+            </label>
+
+            <label class="propuesta-campo">
+              <span class="propuesta-label">Lugar / dirección <em>opcional</em></span>
+              <input type="text" name="lugar" maxlength="90" placeholder="Ej: Club Atlético Olivos" />
+            </label>
+
+            <div class="propuesta-fila">
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Modalidad</span>
+                <input type="text" name="modalidad" maxlength="70" required placeholder="Ej: Fútbol 7 masculino" />
+              </label>
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Categoría</span>
+                <input type="text" name="categoria" maxlength="70" required placeholder="Ej: Libre / Seniors" />
+              </label>
+            </div>
+
+            <div class="propuesta-fila">
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Cantidad de partidos</span>
+                <input type="number" name="cantidad" min="1" max="50" value="1" required />
+              </label>
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Duración <em>si corresponde</em></span>
+                <input type="text" name="duracion" maxlength="40" placeholder="Ej: 2 x 25 min" />
+              </label>
+            </div>
+
+            <div class="propuesta-fila">
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Honorario ofrecido</span>
+                <input type="text" name="honorario" maxlength="40" placeholder="Ej: $30.000 por partido" />
+              </label>
+              <label class="propuesta-campo">
+                <span class="propuesta-label">Urgencia</span>
+                <select name="urgencia">
+                  <option value="No">No</option>
+                  <option value="Si">Sí</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="propuesta-campo">
+              <span class="propuesta-label">Observaciones <em>opcionales</em></span>
+              <textarea name="observaciones" rows="3" maxlength="300" placeholder="Detalles que el organizador deba saber"></textarea>
+            </label>
+
+            <p class="propuesta-error" data-propuesta-error role="alert" hidden></p>
+
+            <div class="propuesta-acciones">
+              <button type="button" class="btn-mini" data-cerrar>Cancelar</button>
+              <button type="submit" class="btn" data-generar-propuesta>Generar propuesta</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-scroll" data-propuesta-paso-resultado hidden>
+          <div class="propuesta-ok">
+            <p class="propuesta-ok-titulo" aria-hidden="true">✓</p>
+            <h3 class="propuesta-ok-head">Propuesta lista</h3>
+            <p class="propuesta-ok-texto">
+              Este enlace abre la página que verá el organizador. Copialo y mandalo por WhatsApp.
+            </p>
+            <input class="propuesta-url" data-propuesta-url readonly />
+            <div class="propuesta-acciones propuesta-acciones--centro">
+              <button type="button" class="btn" data-copiar-enlace>Copiar enlace</button>
+              <a class="btn btn--linea" data-ver-propuesta href="" target="_blank" rel="noopener">
+                Ver propuesta
+              </a>
+            </div>
+            <p class="propuesta-ok-nota" data-copiado hidden>Enlace copiado.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </template>
+</Base>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .admin {
+    min-height: 100vh;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Topbar ---------- */
+  .admin-top {
+    background: var(--brand);
+    color: var(--brand-ink);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .admin-top-inner {
+    max-width: 1320px;
+    margin-inline: auto;
+    padding: 14px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .admin-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .admin-marca-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .admin-marca-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .admin-marca-texto strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .admin-marca-texto span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .admin-top-acciones {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .admin-origen {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-mini {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-mini:hover {
+    border-color: var(--accent);
+    color: var(--brand);
+  }
+
+  .admin-top .btn-mini {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+
+  .admin-top .btn-mini:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- Gate ---------- */
+  .admin-main {
+    flex: 1;
+  }
+
+  .gate {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 40px var(--gutter);
+  }
+
+  .gate-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+  }
+
+  .gate-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .gate-titulo {
+    font-size: 1.7rem;
+    color: var(--brand);
+    margin-top: 10px;
+  }
+
+  .gate-texto {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .gate-label {
+    display: block;
+    margin-top: 26px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gate-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.2);
+  }
+
+  .gate-error {
+    margin-top: 12px;
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: #fdeceb;
+    border: 1px solid #f3c1bf;
+    border-radius: 10px;
+  }
+
+  .gate-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 20px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease, opacity 0.2s ease;
+  }
+
+  .gate-btn:hover {
+    background: #e8b400;
+  }
+
+  .gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  /* ---------- Panel ---------- */
+  .panel {
+    max-width: 1320px;
+    width: 100%;
+    margin-inline: auto;
+    padding: 36px var(--gutter) 80px;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .panel-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .panel-titulo {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--brand);
+    margin-top: 8px;
+  }
+
+  .panel-stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 16px;
+    min-width: 96px;
+  }
+
+  .stat-num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1.1;
+  }
+
+  .stat-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* ---------- Toolbar ---------- */
+  .toolbar {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .toolbar-buscar {
+    position: relative;
+    flex: 1 1 320px;
+  }
+
+  .toolbar-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  .toolbar-input,
+  .toolbar-select {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .toolbar-input {
+    padding: 12px 16px 12px 40px;
+  }
+
+  .toolbar-input:focus,
+  .toolbar-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.2);
+  }
+
+  .toolbar-filtro {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toolbar-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .toolbar-select {
+    padding: 12px 14px;
+    min-width: 168px;
+    cursor: pointer;
+  }
+
+  .aviso {
+    margin-top: 20px;
+    padding: 13px 16px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    background: #fff8e1;
+    border: 1px solid #f0dda3;
+    color: #7a5b00;
+  }
+
+  .aviso--error {
+    background: #fdeceb;
+    border-color: #f3c1bf;
+    color: var(--danger);
+  }
+
+  /* ---------- Listado ---------- */
+  .listado {
+    margin-top: 20px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .listado-head,
+  .fila {
+    display: grid;
+    grid-template-columns: 52px minmax(170px, 1.5fr) 116px minmax(130px, 1.1fr) minmax(130px, 1.1fr) minmax(110px, 0.9fr) 78px 74px 84px;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .listado-head {
+    padding: 12px 20px;
+    background: var(--brand);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .al-centro {
+    text-align: center;
+  }
+
+  .fila {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-top: 1px solid var(--line);
+    background: none;
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .fila:hover {
+    background: #fffcf0;
+  }
+
+  .fila:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .fila-nombre {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fila-nombre-texto {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fila-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .celda {
+    min-width: 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+
+  .celda--chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .celda--num {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .celda--texto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .fila-ver {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--brand);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    text-align: right;
+  }
+
+  .fila:hover .fila-ver {
+    opacity: 1;
+  }
+
+  .celda--vacia {
+    color: #b8b8bd;
+  }
+
+  /* ---------- Chips / badges ---------- */
+  .chip {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--brand);
+    background: var(--surface-2);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .chip--mas {
+    background: transparent;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .badge--pendiente {
+    background: #fff3d1;
+    color: #7a5b00;
+  }
+
+  .badge--activo {
+    background: #e2f5e6;
+    color: #1c6b2c;
+  }
+
+  .badge--suspendido {
+    background: #fdeceb;
+    color: var(--danger);
+  }
+
+  .badge--neutro {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  /* ---------- Foto ---------- */
+  .foto {
+    position: relative;
+    display: block;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface-2);
+    flex-shrink: 0;
+  }
+
+  .foto--grande {
+    width: 108px;
+    height: 108px;
+    border-radius: var(--radius-sm);
+  }
+
+  .foto-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .foto-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #9a9aa1;
+    text-align: center;
+    padding: 4px;
+  }
+
+  /* ---------- Vacío / carga ---------- */
+  .vacio {
+    margin-top: 20px;
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .vacio-titulo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .vacio-texto {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .cargando {
+    padding: 56px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Modal detalle ---------- */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .modal-fondo {
+    position: absolute;
+    inset: 0;
+    background: rgba(13, 35, 64, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    animation: entra 0.28s var(--ease);
+  }
+
+  @keyframes entra {
+    from {
+      transform: translateX(24px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .modal-id {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modal-titulo {
+    font-size: 1.4rem;
+    color: var(--brand);
+    margin-top: 6px;
+  }
+
+  .modal-meta {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .modal-perfil {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    padding: 7px 14px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--brand);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  .modal-perfil:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  .modal-perfil svg {
+    transition: transform 0.2s var(--ease);
+  }
+
+  .modal-perfil:hover svg {
+    transform: translateX(2px);
+  }
+
+  .modal-cerrar {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .modal-cerrar:hover {
+    border-color: var(--accent);
+    color: var(--brand);
+  }
+
+  .modal-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 26px 40px;
+  }
+
+  .modal-portada {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .modal-portada-foto {
+    flex-shrink: 0;
+  }
+
+  .modal-portada-datos {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .metricas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 10px;
+    margin: 0;
+  }
+
+  .metrica {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+  }
+
+  .metrica dt {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .metrica dd {
+    margin: 3px 0 0;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .modal-drive {
+    margin-top: 12px;
+    font-size: 0.8rem;
+  }
+
+  .modal-drive a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .privados {
+    margin-top: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+  }
+
+  .privados input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .privados-caja {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--bg);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .privados input:checked + .privados-caja {
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+
+  .privados input:checked + .privados-caja::after {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .privados input:focus-visible + .privados-caja {
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.35);
+  }
+
+  .privados-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .privados-texto strong {
+    font-size: 0.88rem;
+    color: var(--brand);
+  }
+
+  .privados-texto span {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .detalle-seccion {
+    margin-top: 30px;
+  }
+
+  .detalle-seccion-titulo {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .detalle-grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px 24px;
+    margin-top: 16px;
+  }
+
+  .detalle-item {
+    min-width: 0;
+  }
+
+  .detalle-item--ancho {
+    grid-column: 1 / -1;
+  }
+
+  .detalle-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .pill-privado {
+    padding: 1px 7px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a5b00;
+    background: #fff3d1;
+    border-radius: 999px;
+  }
+
+  .detalle-valor {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.92rem;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  .detalle-valor a {
+    color: var(--brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .detalle-largo {
+    margin-top: 5px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: var(--ink);
+    white-space: pre-wrap;
+  }
+
+  .detalle-mask {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.95rem;
+    letter-spacing: 0.24em;
+    color: #b8b8bd;
+    user-select: none;
+  }
+
+  .detalle-vacio {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.9rem;
+    color: #b8b8bd;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .chips .chip {
+    font-size: 0.75rem;
+    padding: 3px 10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .listado-head {
+      display: none;
+    }
+
+    .fila {
+      grid-template-columns: 52px 1fr auto;
+      grid-template-areas:
+        "foto nombre     nombre"
+        "foto estado     estado"
+        "foto zonas      zonas"
+        "foto modal      modal"
+        "foto exp        exp"
+        "foto partidos   calif"
+        "foto ver        ver";
+      row-gap: 9px;
+      column-gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .fila-foto {
+      grid-area: foto;
+    }
+
+    .fila-nombre {
+      grid-area: nombre;
+    }
+
+    .celda--estado {
+      grid-area: estado;
+    }
+
+    [data-zonas-slot] {
+      grid-area: zonas;
+    }
+
+    [data-modalidades-slot] {
+      grid-area: modal;
+    }
+
+    [data-experiencia-slot] {
+      grid-area: exp;
+    }
+
+    [data-partidos-slot] {
+      grid-area: partidos;
+    }
+
+    [data-calificacion-slot] {
+      grid-area: calif;
+    }
+
+    .fila-ver {
+      grid-area: ver;
+      opacity: 1;
+    }
+
+    .celda--num {
+      text-align: left;
+      font-size: 0.8rem;
+    }
+
+    .celda--num::before {
+      content: attr(data-label) " ";
+      color: var(--muted);
+      font-weight: 400;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .modal-panel {
+      max-width: 100%;
+    }
+
+    .modal-head,
+    .modal-scroll {
+      padding-inline: 18px;
+    }
+
+    .modal-portada {
+      flex-direction: column;
+    }
+  }
+
+  /* ---------- Selección ---------- */
+  .fila--seleccionar {
+    position: relative;
+  }
+
+  .fila--seleccionar::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    left: 9px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--brand);
+    background: var(--bg);
+    box-shadow: 0 1px 3px rgba(13, 35, 64, 0.22);
+  }
+
+  .fila--seleccionada {
+    background: #fff9dd;
+  }
+
+  .fila:hover.fila--seleccionada,
+  .fila--seleccionada:hover {
+    background: #fff6cf;
+  }
+
+  .fila--seleccionada::before {
+    content: "✓";
+    display: grid;
+    place-items: center;
+    border-color: var(--brand);
+    background: var(--brand);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .seleccion {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--brand);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+  }
+
+  .seleccion-texto {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .seleccion-acciones {
+    display: flex;
+    gap: 10px;
+  }
+
+  .seleccion .btn-mini {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+  }
+
+  .seleccion .btn-mini:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- Botón primario ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: var(--accent);
+    color: var(--accent-ink);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #e8b400;
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn--linea {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    color: var(--brand);
+  }
+
+  .btn--linea:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+
+  /* ---------- Modal propuesta ---------- */
+  .modal--centro {
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modal--centro .modal-panel {
+    border-radius: var(--radius);
+    height: min(760px, calc(100vh - 48px));
+  }
+
+  .propuesta-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px 26px;
+    border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .propuesta-arbitros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .propuesta-arbitros strong {
+    color: var(--brand);
+  }
+
+  .propuesta-form {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .propuesta-fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .propuesta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .propuesta-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .propuesta-label em {
+    font-style: normal;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .propuesta-campo input,
+  .propuesta-campo select,
+  .propuesta-campo textarea {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .propuesta-campo textarea {
+    resize: vertical;
+  }
+
+  .propuesta-campo input:focus,
+  .propuesta-campo select:focus,
+  .propuesta-campo textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.2);
+  }
+
+  .propuesta-error {
+    margin: 0;
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: #fdeceb;
+    border: 1px solid #f3c1bf;
+    border-radius: 10px;
+  }
+
+  .propuesta-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+  }
+
+  .propuesta-acciones--centro {
+    justify-content: center;
+  }
+
+  .propuesta-ok {
+    text-align: center;
+    padding: 26px 6px 10px;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .propuesta-ok-titulo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #e2f5e6;
+    color: #1c6b2c;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  .propuesta-ok-head {
+    margin-top: 16px;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--brand);
+  }
+
+  .propuesta-ok-texto {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .propuesta-url {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--brand);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    outline: none;
+    word-break: break-all;
+  }
+
+  .propuesta-url:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .propuesta-ok .propuesta-acciones {
+    margin-top: 18px;
+  }
+
+  .propuesta-ok-nota {
+    margin-top: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #1c6b2c;
+  }
+
+  @media (max-width: 560px) {
+    .propuesta-fila {
+      grid-template-columns: 1fr;
+    }
+
+    .propuesta-head .modal-titulo {
+      font-size: 1.15rem;
+    }
+  }
+</style>
+
+<script>
+  import {
+    CAMPOS,
+    SECCIONES,
+    listaDe,
+    valorDe,
+    type Arbitro,
+    type Campo,
+    type RespuestaAdmin,
+  } from "../lib/admin/campos";
+
+  const CLAVE_STORAGE = "fechalista.admin.clave";
+  const PRIVADOS_STORAGE = "fechalista.admin.privados";
+  const MAX_CHIPS = 2;
+  const MAX_PROPUESTA = 15;
+
+  const gate = document.querySelector<HTMLElement>("[data-gate]")!;
+  const gateForm = document.querySelector<HTMLFormElement>("[data-gate-form]")!;
+  const gateError = document.querySelector<HTMLElement>("[data-gate-error]")!;
+  const gateBtn = document.querySelector<HTMLButtonElement>("[data-gate-btn]")!;
+  const claveInput = document.querySelector<HTMLInputElement>("[data-clave-input]")!;
+
+  const panel = document.querySelector<HTMLElement>("[data-panel]")!;
+  const stats = document.querySelector<HTMLElement>("[data-stats]")!;
+  const aviso = document.querySelector<HTMLElement>("[data-aviso]")!;
+  const buscar = document.querySelector<HTMLInputElement>("[data-buscar]")!;
+  const filtroEstado = document.querySelector<HTMLSelectElement>("[data-estado]")!;
+  const recargar = document.querySelector<HTMLButtonElement>("[data-recargar]")!;
+  const salir = document.querySelector<HTMLButtonElement>("[data-salir]")!;
+  const origen = document.querySelector<HTMLElement>("[data-origen]")!;
+  const filas = document.querySelector<HTMLElement>("[data-filas]")!;
+  const vacio = document.querySelector<HTMLElement>("[data-vacio]")!;
+  const detalleRoot = document.querySelector<HTMLElement>("[data-detalle-root]")!;
+  const propuestaRoot = document.querySelector<HTMLElement>("[data-propuesta-root]")!;
+  const seleccionarBtn = document.querySelector<HTMLButtonElement>("[data-seleccionar]")!;
+  const seleccionBar = document.querySelector<HTMLElement>("[data-seleccion]")!;
+  const seleccionTexto = document.querySelector<HTMLElement>("[data-seleccion-texto]")!;
+  const limpiarBtn = document.querySelector<HTMLButtonElement>("[data-limpiar]")!;
+  const crearBtn = document.querySelector<HTMLButtonElement>("[data-crear-propuesta]")!;
+
+  const tplFoto = document.getElementById("tpl-foto") as HTMLTemplateElement;
+  const tplFila = document.getElementById("tpl-fila") as HTMLTemplateElement;
+  const tplDetalle = document.getElementById("tpl-detalle") as HTMLTemplateElement;
+  const tplPropuesta = document.getElementById("tpl-propuesta") as HTMLTemplateElement;
+
+  let arbitros: Arbitro[] = [];
+  let verPrivados = sessionStorage.getItem(PRIVADOS_STORAGE) === "1";
+  let arbitroAbierto: Arbitro | null = null;
+  let ultimoFoco: HTMLElement | null = null;
+  let propuestaAbierto = false;
+  let modoSeleccion = false;
+  let seleccion = new Set<string>();
+
+  const esc = (valor: unknown): string =>
+    String(valor ?? "").replace(
+      /[&<>"']/g,
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!,
+    );
+
+  const dato = <T extends Element = HTMLElement>(raiz: ParentNode, sel: string) =>
+    raiz.querySelector<T>(sel);
+
+  function claseEstado(estado: string): string {
+    const normal = (estado || "").trim().toLowerCase();
+    if (!normal) return "badge--neutro";
+    if (normal.includes("pend")) return "badge--pendiente";
+    if (normal.includes("aprob") || normal.includes("activ") || normal.includes("confirm")) {
+      return "badge--activo";
+    }
+    const negativo = ["rechaz", "suspend", "cancel", "inactiv", "baja"];
+    if (negativo.some((p) => normal.includes(p))) return "badge--suspendido";
+    return "badge--neutro";
+  }
+
+  function mostrarAviso(texto: string, esError = false): void {
+    aviso.textContent = texto;
+    aviso.classList.toggle("aviso--error", esError);
+    aviso.hidden = !texto;
+  }
+
+  function pintarFoto(slot: HTMLElement, arbitro: Arbitro, grande: boolean): void {
+    slot.textContent = "";
+    const nodo = tplFoto.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    nodo.classList.toggle("foto--grande", grande);
+
+    const img = dato<HTMLImageElement>(nodo, "[data-foto-img]")!;
+    const fallback = dato(nodo, "[data-foto-fallback]")!;
+
+    if (arbitro.fotoUrl) {
+      img.alt = `Foto de ${arbitro.nombreCompleto}`;
+      img.addEventListener(
+        "error",
+        () => {
+          img.hidden = true;
+          fallback.hidden = false;
+        },
+        { once: true },
+      );
+      img.src = arbitro.fotoUrl;
+      img.hidden = false;
+      fallback.hidden = true;
+    } else {
+      img.hidden = true;
+      fallback.hidden = false;
+    }
+
+    slot.appendChild(nodo);
+  }
+
+  function chipsHTML(valores: string[], max = MAX_CHIPS): string {
+    if (valores.length === 0) return `<span class="celda--vacia">—</span>`;
+    const visibles = valores
+      .slice(0, max)
+      .map((v) => `<span class="chip">${esc(v)}</span>`)
+      .join("");
+    const resto = valores.length - max;
+    const extra = resto > 0 ? `<span class="chip chip--mas">+${resto}</span>` : "";
+    return visibles + extra;
+  }
+
+  function textoOCelda(valor: string): string {
+    return valor
+      ? `<span>${esc(valor)}</span>`
+      : `<span class="celda--vacia">—</span>`;
+  }
+
+  function metricasHTML(arbitro: Arbitro): string {
+    const items: { label: string; valor: string }[] = [
+      { label: "Partidos FL", valor: arbitro.partidosFechaLista },
+      { label: "Asistencias", valor: arbitro.asistencias },
+      { label: "Cancelaciones", valor: arbitro.cancelaciones },
+      { label: "No asist.", valor: arbitro.noAsistencias },
+      { label: "Urgencias", valor: arbitro.urgencias },
+      { label: "Calificación", valor: arbitro.calificacion },
+    ];
+
+    return items
+      .map(
+        (m) => `<div class="metrica">
+          <dt>${esc(m.label)}</dt>
+          <dd>${m.valor ? esc(m.valor) : "—"}</dd>
+        </div>`,
+      )
+      .join("");
+  }
+
+  function valorEnlace(campo: Campo, valor: string): string {
+    if (campo.key === "whatsapp") {
+      const digitos = valor.replace(/\D/g, "");
+      return digitos
+        ? `<a href="https://wa.me/${esc(digitos)}" target="_blank" rel="noopener">${esc(valor)}</a>`
+        : esc(valor);
+    }
+    if (campo.key === "email") {
+      return `<a href="mailto:${esc(valor)}">${esc(valor)}</a>`;
+    }
+    if (campo.key === "instagram") {
+      const usuario = valor.replace(/^@/, "").trim();
+      return usuario
+        ? `<a href="https://instagram.com/${esc(usuario)}" target="_blank" rel="noopener">${esc(valor)}</a>`
+        : esc(valor);
+    }
+    return esc(valor);
+  }
+
+  function itemHTML(campo: Campo, arbitro: Arbitro): string {
+    const lista = campo.tipo === "lista" ? listaDe(arbitro, campo) : [];
+    const texto = campo.tipo === "lista" ? "" : valorDe(arbitro, campo);
+    const vacio = campo.tipo === "lista" ? lista.length === 0 : !texto;
+
+    let contenido: string;
+    if (vacio) {
+      contenido = `<span class="detalle-vacio">—</span>`;
+    } else if (campo.privado && !verPrivados) {
+      contenido = `<span class="detalle-mask">••••••••</span>`;
+    } else if (campo.tipo === "lista") {
+      contenido = `<span class="chips">${lista
+        .map((v) => `<span class="chip">${esc(v)}</span>`)
+        .join("")}</span>`;
+    } else if (campo.tipo === "largo") {
+      contenido = `<p class="detalle-largo">${esc(texto)}</p>`;
+    } else {
+      contenido = `<span class="detalle-valor">${valorEnlace(campo, texto)}</span>`;
+    }
+
+    const ancho = campo.tipo === "largo" ? " detalle-item--ancho" : "";
+    const privado = campo.privado ? " detalle-item--privado" : "";
+    const pill = campo.privado ? `<span class="pill-privado">Privado</span>` : "";
+
+    return `<div class="detalle-item${ancho}${privado}">
+      <span class="detalle-label">${esc(campo.label)}${pill}</span>
+      ${contenido}
+    </div>`;
+  }
+
+  function cuerpoDetalleHTML(arbitro: Arbitro): string {
+    return SECCIONES.map((seccion) => {
+      const campos = CAMPOS.filter((campo) => campo.seccion === seccion.id);
+      const items = campos.map((campo) => itemHTML(campo, arbitro)).join("");
+      if (!items) return "";
+      return `<section class="detalle-seccion">
+        <h3 class="detalle-seccion-titulo">${esc(seccion.titulo)}</h3>
+        <div class="detalle-grilla">${items}</div>
+      </section>`;
+    }).join("");
+  }
+
+  function abrirDetalle(arbitro: Arbitro, disparador: HTMLElement): void {
+    arbitroAbierto = arbitro;
+    ultimoFoco = disparador;
+
+    const nodo = tplDetalle.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    dato(nodo, "[data-id]")!.textContent = arbitro.id || "Sin ID";
+    dato(nodo, "[data-nombre]")!.textContent = arbitro.nombreCompleto || "Sin nombre";
+
+    const meta = dato(nodo, "[data-meta-slot]")!;
+    meta.innerHTML =
+      `<span class="badge ${claseEstado(arbitro.estado)}">${esc(arbitro.estado || "Sin estado")}</span>` +
+      (arbitro.fechaRegistro
+        ? `<span>Registrado el ${esc(arbitro.fechaRegistro)}</span>`
+        : "");
+
+    const perfilLink = nodo.querySelector<HTMLAnchorElement>("[data-perfil-link]")!;
+    if (arbitro.id) {
+      perfilLink.href = `/admin/arbitros/${encodeURIComponent(arbitro.id)}`;
+      perfilLink.hidden = false;
+    } else {
+      perfilLink.hidden = true;
+    }
+
+    pintarFoto(dato(nodo, "[data-foto-slot]")!, arbitro, true);
+    dato(nodo, "[data-metricas-slot]")!.innerHTML = metricasHTML(arbitro);
+
+    const drive = dato(nodo, "[data-drive-slot]")!;
+    drive.innerHTML = arbitro.fotoDriveUrl
+      ? `<a href="${esc(arbitro.fotoDriveUrl)}" target="_blank" rel="noopener">Abrir la foto original en Drive</a>`
+      : "";
+
+    const toggle = nodo.querySelector<HTMLInputElement>("[data-ver-privados]")!;
+    toggle.checked = verPrivados;
+
+    const cuerpo = nodo.querySelector<HTMLElement>("[data-body]")!;
+    const repintar = () => {
+      if (arbitroAbierto) cuerpo.innerHTML = cuerpoDetalleHTML(arbitroAbierto);
+    };
+    repintar();
+
+    toggle.addEventListener("change", () => {
+      verPrivados = toggle.checked;
+      sessionStorage.setItem(PRIVADOS_STORAGE, verPrivados ? "1" : "0");
+      repintar();
+    });
+
+    nodo.querySelectorAll<HTMLElement>("[data-cerrar]").forEach((b) =>
+      b.addEventListener("click", cerrarDetalle),
+    );
+
+    detalleRoot.textContent = "";
+    detalleRoot.appendChild(nodo);
+    document.body.style.overflow = "hidden";
+    nodo.querySelector<HTMLButtonElement>(".modal-cerrar")?.focus();
+  }
+
+  function cerrarDetalle(): void {
+    detalleRoot.textContent = "";
+    document.body.style.overflow = "";
+    arbitroAbierto = null;
+    ultimoFoco?.focus();
+    ultimoFoco = null;
+  }
+
+  function filtrar(): Arbitro[] {
+    const q = buscar.value.trim().toLowerCase();
+    const estado = filtroEstado.value;
+    return arbitros.filter((a) => {
+      if (estado && (a.estado || "") !== estado) return false;
+      if (!q) return true;
+      return a.busqueda.includes(q);
+    });
+  }
+
+  function pintarLista(): void {
+    const resultados = filtrar();
+    const sinDatos = arbitros.length === 0;
+
+    filas.textContent = "";
+
+    if (resultados.length === 0) {
+      vacio.hidden = false;
+      dato(vacio, "[data-vacio-titulo]")!.textContent = sinDatos
+        ? "Todavía no hay árbitros registrados"
+        : "No hay árbitros que coincidan";
+      dato(vacio, "[data-vacio-texto]")!.textContent = sinDatos
+        ? "Cuando alguien complete el formulario de registro, va a aparecer acá."
+        : "Probá con otro término de búsqueda o quitá el filtro de estado.";
+      return;
+    }
+    vacio.hidden = true;
+
+    const frag = document.createDocumentFragment();
+
+    for (const arbitro of resultados) {
+      const nodo = tplFila.content.firstElementChild!.cloneNode(true) as HTMLElement;
+      pintarFoto(nodo.querySelector<HTMLElement>("[data-foto-slot]")!, arbitro, false);
+
+      dato(nodo, "[data-nombre]")!.textContent = arbitro.nombreCompleto || "Sin nombre";
+      dato(nodo, "[data-id]")!.textContent = arbitro.id || "—";
+
+      const estado = nodo.querySelector<HTMLElement>("[data-estado-slot]")!;
+      estado.innerHTML = arbitro.estado
+        ? `<span class="badge ${claseEstado(arbitro.estado)}">${esc(arbitro.estado)}</span>`
+        : `<span class="celda--vacia">—</span>`;
+
+      nodo.querySelector<HTMLElement>("[data-zonas-slot]")!.innerHTML = chipsHTML(arbitro.zonasList);
+      nodo.querySelector<HTMLElement>("[data-modalidades-slot]")!.innerHTML = chipsHTML(
+        arbitro.modalidadesList,
+      );
+      nodo.querySelector<HTMLElement>("[data-experiencia-slot]")!.innerHTML = textoOCelda(
+        arbitro.experiencia,
+      );
+      nodo.querySelector<HTMLElement>("[data-partidos-slot]")!.innerHTML = textoOCelda(
+        arbitro.partidosFechaLista,
+      );
+      nodo.querySelector<HTMLElement>("[data-calificacion-slot]")!.innerHTML = textoOCelda(
+        arbitro.calificacion,
+      );
+
+      nodo.classList.toggle("fila--seleccionar", modoSeleccion);
+      if (seleccion.has(arbitro.id)) nodo.classList.add("fila--seleccionada");
+
+      nodo.addEventListener("click", () => {
+        if (modoSeleccion) {
+          alternarSeleccion(arbitro, nodo);
+          return;
+        }
+        abrirDetalle(arbitro, nodo);
+      });
+      frag.appendChild(nodo);
+    }
+
+    filas.appendChild(frag);
+  }
+
+  /* ---------- Selección para propuestas ---------- */
+
+  function pintarSeleccion(): void {
+    const n = seleccion.size;
+    seleccionBar.hidden = n === 0;
+    seleccionTexto.textContent =
+      n === 0
+        ? "Ningún árbitro seleccionado"
+        : n === 1
+          ? "1 árbitro seleccionado"
+          : `${n} árbitros seleccionados`;
+    crearBtn.disabled = n === 0;
+    pintarLista();
+  }
+
+  function alternarSeleccion(arbitro: Arbitro, nodo: HTMLElement): void {
+    if (seleccion.has(arbitro.id)) {
+      seleccion.delete(arbitro.id);
+    } else {
+      if (seleccion.size >= MAX_PROPUESTA) {
+        mostrarAviso(`Una propuesta admite hasta ${MAX_PROPUESTA} árbitros.`);
+        return;
+      }
+      seleccion.add(arbitro.id);
+    }
+    nodo.classList.toggle("fila--seleccionada", seleccion.has(arbitro.id));
+    pintarSeleccion();
+  }
+
+  function cerrarPropuesta(): void {
+    propuestaRoot.textContent = "";
+    document.body.style.overflow = "";
+    propuestaAbierto = false;
+    ultimoFoco?.focus();
+    ultimoFoco = null;
+  }
+
+  async function copiarEnlace(url: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(url);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function abrirPropuesta(): void {
+    if (seleccion.size === 0) return;
+
+    const ids = [...seleccion];
+    const elegidos = ids
+      .map((id) => arbitros.find((a) => a.id === id))
+      .filter((a): a is Arbitro => Boolean(a));
+
+    const nodo = tplPropuesta.content.firstElementChild!.cloneNode(true) as HTMLElement;
+    ultimoFoco = crearBtn;
+
+    const chips = elegidos
+      .map((a) => `<span class="chip">${esc(a.nombreCompleto)} · ${esc(a.id)}</span>`)
+      .join("");
+    dato(nodo, "[data-propuesta-seleccion]")!.innerHTML =
+      `<strong>${elegidos.length} árbitros seleccionados:</strong> ${chips}`;
+
+    const pasoDatos = nodo.querySelector<HTMLElement>("[data-propuesta-paso-datos]")!;
+    const pasoResultado = nodo.querySelector<HTMLElement>("[data-propuesta-paso-resultado]")!;
+    const form = nodo.querySelector<HTMLFormElement>("[data-propuesta-form]")!;
+    const errorEl = nodo.querySelector<HTMLElement>("[data-propuesta-error]")!;
+    const generarBtn = nodo.querySelector<HTMLButtonElement>("[data-generar-propuesta]")!;
+    const urlInput = nodo.querySelector<HTMLInputElement>("[data-propuesta-url]")!;
+    const verEnlace = nodo.querySelector<HTMLAnchorElement>("[data-ver-propuesta]")!;
+    const copiarBtn = nodo.querySelector<HTMLButtonElement>("[data-copiar-enlace]")!;
+    const copiado = nodo.querySelector<HTMLElement>("[data-copiado]")!;
+
+    nodo.querySelectorAll<HTMLElement>("[data-cerrar]").forEach((b) =>
+      b.addEventListener("click", cerrarPropuesta),
+    );
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+
+      const valorCampo = (nombre: string): string => {
+        const el = form.elements.namedItem(nombre);
+        if (
+          el instanceof HTMLInputElement ||
+          el instanceof HTMLTextAreaElement ||
+          el instanceof HTMLSelectElement
+        ) {
+          return el.value.trim();
+        }
+        return "";
+      };
+
+      const partido = {
+        torneo: valorCampo("torneo"),
+        fecha: valorCampo("fecha"),
+        hora: valorCampo("hora"),
+        zona: valorCampo("zona"),
+        lugar: valorCampo("lugar"),
+        modalidad: valorCampo("modalidad"),
+        categoria: valorCampo("categoria"),
+        cantidad: valorCampo("cantidad"),
+        duracion: valorCampo("duracion"),
+        honorario: valorCampo("honorario"),
+        urgencia: valorCampo("urgencia") === "Si",
+        observaciones: valorCampo("observaciones"),
+      };
+
+      if (!partido.fecha || !partido.hora || !partido.zona || !partido.modalidad || !partido.categoria || !partido.cantidad) {
+        errorEl.textContent = "Completá los campos obligatorios: fecha, hora, zona, modalidad, categoría y cantidad.";
+        errorEl.hidden = false;
+        return;
+      }
+
+      generarBtn.disabled = true;
+      generarBtn.textContent = "Generando…";
+
+      try {
+        const clave = sessionStorage.getItem(CLAVE_STORAGE) || "";
+        const resp = await fetch("/api/admin-propuestas", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-admin-key": clave,
+          },
+          body: JSON.stringify({ partido, ids }),
+        });
+
+        if (resp.status === 401) {
+          sessionStorage.removeItem(CLAVE_STORAGE);
+          cerrarPropuesta();
+          mostrarGate("La clave no es correcta. Intentá de nuevo.");
+          return;
+        }
+
+        const data = await resp.json().catch(() => null);
+
+        if (!resp.ok || !data || data.ok !== true) {
+          throw new Error(
+            (data && typeof data.message === "string" && data.message) ||
+              "No pudimos generar la propuesta.",
+          );
+        }
+
+        const url = String((data as { url: string }).url);
+        urlInput.value = url;
+        verEnlace.href = url;
+        copiado.textContent = (await copiarEnlace(url))
+          ? "Enlace copiado."
+          : "Seleccioná el enlace y copialo con Ctrl+C.";
+        copiado.hidden = false;
+
+        pasoDatos.hidden = true;
+        pasoResultado.hidden = false;
+        copiarBtn.focus();
+      } catch (err) {
+        generarBtn.disabled = false;
+        generarBtn.textContent = "Generar propuesta";
+        errorEl.textContent = err instanceof Error ? err.message : "No pudimos generar la propuesta.";
+        errorEl.hidden = false;
+      }
+    });
+
+    copiarBtn.addEventListener("click", async () => {
+      const ok = await copiarEnlace(urlInput.value);
+      if (ok) {
+        copiado.textContent = "Enlace copiado.";
+      } else {
+        urlInput.focus();
+        urlInput.select();
+        copiado.textContent = "Seleccioná el enlace y copialo con Ctrl+C.";
+      }
+      copiado.hidden = false;
+      window.setTimeout(() => {
+        copiado.hidden = true;
+      }, 2500);
+    });
+
+    propuestaRoot.textContent = "";
+    propuestaRoot.appendChild(nodo);
+    propuestaAbierto = true;
+    document.body.style.overflow = "hidden";
+    nodo.querySelector<HTMLInputElement>('input[name="fecha"]')?.focus();
+  }
+
+  function pintarStats(): void {
+    const conFoto = arbitros.filter((a) => a.fotoUrl).length;
+    const items = [
+      { num: String(arbitros.length), label: "Árbitros" },
+      { num: String(arbitros.filter((a) => (a.estado || "").toUpperCase().includes("PEND")).length), label: "Pendientes" },
+      { num: String(conFoto), label: "Con foto" },
+    ];
+
+    stats.innerHTML = items
+      .map(
+        (s) => `<div class="stat">
+          <span class="stat-num">${s.num}</span>
+          <span class="stat-label">${esc(s.label)}</span>
+        </div>`,
+      )
+      .join("");
+  }
+
+  function pintarFiltroEstado(estados: string[]): void {
+    const previo = filtroEstado.value;
+    filtroEstado.innerHTML =
+      `<option value="">Todos los estados</option>` +
+      estados
+        .map((e) => `<option value="${esc(e)}">${esc(e)}</option>`)
+        .join("");
+    if (estados.includes(previo)) filtroEstado.value = previo;
+  }
+
+  function pintarPanel(data: RespuestaAdmin): void {
+    arbitros = data.arbitros;
+    pintarStats();
+    pintarFiltroEstado(data.estados);
+    pintarLista();
+
+    const hora = new Date(data.generadoEn);
+    origen.textContent = `Actualizado ${hora.toLocaleTimeString("es-AR", {
+      hour: "2-digit",
+      minute: "2-digit",
+    })}`;
+    origen.hidden = false;
+
+    if (data.columnasNoMapeadas.length > 0) {
+      mostrarAviso(
+        `Columnas de la hoja sin mapear en el panel: ${data.columnasNoMapeadas.join(", ")}.`,
+      );
+    } else {
+      mostrarAviso("");
+    }
+  }
+
+  function mostrarPanel(): void {
+    gate.hidden = true;
+    panel.hidden = false;
+    salir.hidden = false;
+  }
+
+  async function cargar(): Promise<void> {
+    const clave = sessionStorage.getItem(CLAVE_STORAGE) || "";
+    if (!clave) {
+      mostrarGate();
+      return;
+    }
+
+    mostrarPanel();
+    mostrarAviso("");
+    filas.innerHTML = `<p class="cargando">Cargando árbitros…</p>`;
+
+    try {
+      const resp = await fetch("/api/admin-arbitros", {
+        method: "GET",
+        headers: { "x-admin-key": clave },
+      });
+
+      if (resp.status === 401) {
+        sessionStorage.removeItem(CLAVE_STORAGE);
+        mostrarGate("La clave no es correcta. Intentá de nuevo.");
+        return;
+      }
+
+      const data = await resp.json().catch(() => null);
+
+      if (!resp.ok || !data || data.ok !== true) {
+        throw new Error(
+          (data && typeof data.message === "string" && data.message) ||
+            "No pudimos cargar los árbitros.",
+        );
+      }
+
+      pintarPanel(data as RespuestaAdmin);
+    } catch (err) {
+      filas.textContent = "";
+      mostrarAviso(
+        err instanceof Error ? err.message : "No pudimos cargar los árbitros.",
+        true,
+      );
+    }
+  }
+
+  function mostrarGate(mensaje?: string): void {
+    panel.hidden = true;
+    gate.hidden = false;
+    salir.hidden = true;
+    origen.hidden = true;
+    gateError.textContent = mensaje || "";
+    gateError.hidden = !mensaje;
+    claveInput.value = "";
+    claveInput.focus();
+  }
+
+  gateForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const clave = claveInput.value.trim();
+    if (!clave) return;
+
+    gateBtn.disabled = true;
+    gateBtn.textContent = "Verificando…";
+    gateError.hidden = true;
+
+    try {
+      const resp = await fetch("/api/admin-arbitros", {
+        method: "GET",
+        headers: { "x-admin-key": clave },
+      });
+
+      if (resp.status === 401) {
+        gateError.textContent = "La clave no es correcta.";
+        gateError.hidden = false;
+        claveInput.select();
+        return;
+      }
+
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data || data.ok !== true) {
+        gateError.textContent =
+          (data && typeof data.message === "string" && data.message) ||
+          "No pudimos cargar los árbitros.";
+        gateError.hidden = false;
+        return;
+      }
+
+      sessionStorage.setItem(CLAVE_STORAGE, clave);
+      mostrarPanel();
+      pintarPanel(data as RespuestaAdmin);
+    } catch {
+      gateError.textContent = "No pudimos comunicarnos con el servidor. Intentá de nuevo.";
+      gateError.hidden = false;
+    } finally {
+      gateBtn.disabled = false;
+      gateBtn.textContent = "Entrar al panel";
+    }
+  });
+
+  buscar.addEventListener("input", pintarLista);
+  filtroEstado.addEventListener("change", pintarLista);
+  recargar.addEventListener("click", () => void cargar());
+  seleccionarBtn.addEventListener("click", () => {
+    modoSeleccion = !modoSeleccion;
+    seleccionarBtn.setAttribute("aria-pressed", String(modoSeleccion));
+    seleccionarBtn.textContent = modoSeleccion ? "Terminar selección" : "Seleccionar";
+    pintarLista();
+  });
+  limpiarBtn.addEventListener("click", () => {
+    seleccion.clear();
+    pintarLista();
+    pintarSeleccion();
+  });
+  crearBtn.addEventListener("click", abrirPropuesta);
+  salir.addEventListener("click", () => {
+    sessionStorage.removeItem(CLAVE_STORAGE);
+    sessionStorage.removeItem(PRIVADOS_STORAGE);
+    modoSeleccion = false;
+    seleccion.clear();
+    cerrarPropuesta();
+    cerrarDetalle();
+    mostrarGate();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (propuestaAbierto) {
+      cerrarPropuesta();
+      return;
+    }
+    if (arbitroAbierto) cerrarDetalle();
+  });
+
+  void cargar();
+</script>

@@ -1,0 +1,301 @@
+---
+const hitos = [
+  {
+    value: "80",
+    unit: "min",
+    label: "faltaban para el comienzo del torneo",
+    urgent: true,
+  },
+  {
+    value: "20",
+    unit: "min",
+    label: "para encontrar un árbitro disponible",
+  },
+  {
+    check: true,
+    label: "La jornada pudo realizarse",
+  },
+] as const;
+---
+
+<section
+  class="section real-case"
+  id="caso-real"
+  aria-labelledby="caso-real-title"
+  data-real-case
+>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Un caso real de FechaLista</p>
+      <h2 class="section-title" id="caso-real-title">
+        Una urgencia real. Una solución real.
+      </h2>
+    </div>
+
+    <div class="real-panel">
+      <div class="real-timeline">
+        {
+          hitos.map((hito, i) => (
+            <>
+              {i > 0 && (
+                <span class="real-arrow" aria-hidden="true" data-reveal>
+                  ↓
+                </span>
+              )}
+              <article
+                class:list={[
+                  "real-hito",
+                  {
+                    "real-hito--ok": "check" in hito,
+                    "real-hito--urgent": "urgent" in hito,
+                  },
+                ]}
+                data-reveal
+              >
+                {"check" in hito ? (
+                  <span class="real-check" aria-hidden="true">
+                    ✓
+                  </span>
+                ) : (
+                  <p class="real-value">
+                    {hito.value}
+                    <span class="real-unit">{hito.unit}</span>
+                  </p>
+                )}
+                <p class="real-label">{hito.label}</p>
+              </article>
+            </>
+          ))
+        }
+      </div>
+
+      <div class="real-copy" data-reveal>
+        <p>
+          Faltaban apenas 80 minutos para que comenzara un torneo y el
+          organizador necesitaba un árbitro.
+        </p>
+        <p>
+          Recibimos el pedido, activamos nuestra red y en 20 minutos
+          conseguimos un árbitro disponible.
+        </p>
+        <p>
+          El árbitro llegó a tiempo y la jornada pudo realizarse normalmente.
+        </p>
+      </div>
+
+      <p class="real-close" data-reveal>
+        Cuando aparece una urgencia, tener a quién recurrir puede hacer la
+        diferencia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .real-case {
+    background: var(--bg);
+  }
+
+  .real-panel {
+    background: var(--brand);
+    color: var(--brand-ink);
+    border-radius: 28px;
+    padding: clamp(36px, 5.5vw, 64px);
+  }
+
+  .real-timeline {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: clamp(12px, 2vw, 20px);
+    align-items: start;
+  }
+
+  .real-hito {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .real-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.08em;
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+  }
+
+  /* Mismo rojo de la franja FechaLista S.O.S. */
+  .real-hito--urgent .real-value {
+    color: var(--danger);
+  }
+
+  .real-unit {
+    font-size: 0.36em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .real-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+    max-width: 18ch;
+  }
+
+  .real-arrow {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--accent);
+    padding-top: clamp(10px, 1.5vw, 18px);
+  }
+
+  .real-check {
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .real-copy {
+    margin-top: clamp(32px, 4vw, 44px);
+    padding-top: clamp(24px, 3vw, 32px);
+    border-top: 1px solid var(--dark-line);
+    display: grid;
+    gap: 14px;
+    max-width: 68ch;
+  }
+
+  .real-copy p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .real-close {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--dark-line);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.98rem;
+    max-width: 48ch;
+  }
+
+  .real-close::before {
+    content: "“";
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 0;
+    margin-right: 2px;
+    vertical-align: -0.25em;
+  }
+
+  /* Entrada progresiva: solo se aplica si el script activa .is-animating.
+     Sin JS o con reduced-motion, el contenido queda visible por defecto. */
+  .real-case.is-animating [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .real-case.is-animating [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .real-timeline [data-reveal]:nth-child(1) {
+    --delay: 0s;
+  }
+
+  .real-timeline [data-reveal]:nth-child(2) {
+    --delay: 0.1s;
+  }
+
+  .real-timeline [data-reveal]:nth-child(3) {
+    --delay: 0.2s;
+  }
+
+  .real-timeline [data-reveal]:nth-child(4) {
+    --delay: 0.3s;
+  }
+
+  .real-timeline [data-reveal]:nth-child(5) {
+    --delay: 0.4s;
+  }
+
+  .real-copy {
+    --delay: 0.5s;
+  }
+
+  .real-close {
+    --delay: 0.62s;
+  }
+
+  @media (max-width: 920px) {
+    .real-timeline {
+      grid-template-columns: 1fr;
+      justify-items: start;
+    }
+
+    .real-arrow {
+      padding-top: 0;
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-real-case]");
+
+  if (section) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const run = () => {
+      if (reduceMotion.matches) return;
+
+      const targets = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-reveal]"),
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.disconnect();
+
+            section.classList.add("is-animating");
+            void section.offsetWidth;
+
+            requestAnimationFrame(() => {
+              targets.forEach((el) => el.classList.add("is-visible"));
+            });
+            return;
+          }
+        },
+        { threshold: 0.25 },
+      );
+
+      observer.observe(section);
+    };
+
+    run();
+  }
+</script>

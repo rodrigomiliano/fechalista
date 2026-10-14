@@ -37,7 +37,10 @@ import { WA_ORGANIZADOR } from "../config";
       />
       <div class="hero-badge">
         <span class="hero-badge-dot" aria-hidden="true"></span>
-        En FechaLista estamos construyendo una nueva red de árbitros para toda Argentina.
+        <span class="hero-badge-text">
+          <strong class="hero-badge-title">Una red que ya está funcionando.</strong>
+          Más de 100 árbitros registrados y 8 torneos ya trabajaron con FechaLista.
+        </span>
       </div>
     </div>
   </div>
@@ -119,8 +122,9 @@ import { WA_ORGANIZADOR } from "../config";
     position: absolute;
     bottom: 18px;
     left: 18px;
+    right: 18px;
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     background: rgba(10, 10, 12, 0.82);
     color: #fff;
@@ -129,6 +133,16 @@ import { WA_ORGANIZADOR } from "../config";
     padding: 12px 16px;
     border-radius: 999px;
     backdrop-filter: blur(8px);
+  }
+
+  .hero-badge-text {
+    display: block;
+    line-height: 1.45;
+  }
+
+  .hero-badge-title {
+    display: block;
+    color: var(--accent);
   }
 
   .hero-actions .btn--ghost {

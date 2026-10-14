@@ -7,3 +7,52 @@
   from = "/api/*"
   to = "/.netlify/functions/:splat"
   status = 200
+
+# /admin/arbitros/FL-001 -> la página estática /admin/arbitro, que lee el ID de la ruta.
+[[redirects]]
+  from = "/admin/arbitros/*"
+  to = "/admin/arbitro"
+  status = 200
+
+# /propuesta/{token} -> la página estática /propuesta, que lee el token de la ruta.
+[[redirects]]
+  from = "/propuesta/*"
+  to = "/propuesta"
+  status = 200
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/api/admin-arbitros"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/propuesta*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/api/propuesta"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "DENY"

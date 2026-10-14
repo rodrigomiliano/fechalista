@@ -1,0 +1,193 @@
+---
+const resenas = [
+  {
+    texto: "Llevo muy bien la jornada sin problemas.",
+    formato: "Fútbol 5",
+    zona: "Chacarita",
+  },
+  {
+    texto: "Puntualidad, buena charla con los equipos y buena presencia.",
+    formato: "Fútbol 7",
+    zona: "Ramos Mejía",
+  },
+  {
+    texto: "Muy buen trabajo. Es super educado y atento.",
+    formato: "Fútbol 5",
+    zona: "Parque Patricios",
+  },
+];
+
+const ESTRELLAS = 5;
+---
+
+<section
+  class="section section--surface reviews"
+  id="resenas"
+  aria-labelledby="resenas-title"
+  data-reviews
+>
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Reseñas de organizadores</p>
+      <h2 class="section-title" id="resenas-title">
+        ¿Qué dicen los organizadores?
+      </h2>
+      <p class="section-lead">
+        Experiencias reales de torneos que ya trabajaron con FechaLista.
+      </p>
+    </div>
+
+    <div class="grid grid--3 reviews-grid">
+      {
+        resenas.map((r) => (
+          <article class="card review-card" data-reveal>
+            <span class="review-quote" aria-hidden="true">“</span>
+
+            <p
+              class="review-stars"
+              role="img"
+              aria-label="Calificación: 5 de 5 estrellas"
+            >
+              <span aria-hidden="true">{"★".repeat(ESTRELLAS)}</span>
+            </p>
+
+            <blockquote class="review-text">{r.texto}</blockquote>
+
+            <footer class="review-meta">
+              <span class="review-format">{r.formato}</span>
+              <span class="review-zone">{r.zona}</span>
+            </footer>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews-grid .review-card:nth-child(1) {
+    --delay: 0s;
+  }
+
+  .reviews-grid .review-card:nth-child(2) {
+    --delay: 0.12s;
+  }
+
+  .reviews-grid .review-card:nth-child(3) {
+    --delay: 0.24s;
+  }
+
+  .review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .review-quote {
+    font-family: var(--font-display);
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 0.5;
+    color: var(--brand);
+  }
+
+  .review-stars {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    color: var(--accent);
+  }
+
+  .review-text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    color: var(--brand);
+  }
+
+  .review-meta {
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .review-format {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  .review-zone {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  /* Entrada progresiva: solo se aplica si el script activa .is-animating.
+     Sin JS o con reduced-motion, el contenido queda visible por defecto. */
+  .reviews.is-animating [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.55s var(--ease),
+      transform 0.55s var(--ease);
+    transition-delay: var(--delay, 0s);
+  }
+
+  .reviews.is-animating [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-reviews]");
+
+  if (section) {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const run = () => {
+      if (reduceMotion.matches) return;
+
+      const targets = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-reveal]"),
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            observer.disconnect();
+
+            section.classList.add("is-animating");
+            void section.offsetWidth;
+
+            requestAnimationFrame(() => {
+              targets.forEach((el) => el.classList.add("is-visible"));
+            });
+            return;
+          }
+        },
+        { threshold: 0.25 },
+      );
+
+      observer.observe(section);
+    };
+
+    run();
+  }
+</script>

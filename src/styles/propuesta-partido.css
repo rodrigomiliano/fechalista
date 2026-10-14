@@ -1,0 +1,172 @@
+/* ------------------------------------------------------------------ *
+ * Datos del torneo dentro de /propuesta.
+ *
+ * Va aparte del <style> scoped de la página a propósito: ese HTML se
+ * inyecta con innerHTML desde el script del componente, y el scoping de
+ * Astro (.clase[data-astro-cid-xxx]) nunca coincide con nodos que no
+ * nacieron en la plantilla. Solo la página /propuesta importa este
+ * archivo, así que no entra al bundle público.
+ *
+ * Reutiliza los tokens de :root y el lenguaje visual de tarjeta-perfil.css
+ * para que el bloque se lea como la misma familia que los cards de árbitros.
+ * ------------------------------------------------------------------ */
+
+.propuesta-partido {
+  margin-top: 28px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 4px rgba(13, 35, 64, 0.04), 0 10px 24px rgba(13, 35, 64, 0.07);
+  overflow: hidden;
+}
+
+.propuesta-partido-head {
+  padding: 15px clamp(20px, 4vw, 28px);
+  background: var(--brand);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+}
+
+.propuesta-partido-titulo {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.propuesta-partido-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.propuesta-torneo {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+}
+
+.propuesta-urgencia {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7a5b00;
+  background: var(--accent);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+/* ---------- Filas de datos ---------- */
+
+.propuesta-filas {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.propuesta-fila {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 13px clamp(20px, 4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+
+.propuesta-fila:last-child {
+  border-bottom: none;
+}
+
+.propuesta-fila-ico {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 10px;
+  color: var(--brand);
+  background: var(--surface);
+}
+
+.propuesta-fila-ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+.propuesta-fila-label {
+  flex: 0 0 104px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.propuesta-fila-valor {
+  min-width: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Observaciones ---------- */
+
+.propuesta-nota {
+  display: flex;
+  gap: 12px;
+  margin: 0 clamp(20px, 4vw, 28px) 20px;
+  padding: 15px 17px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.propuesta-nota-body {
+  min-width: 0;
+}
+
+.propuesta-nota-texto {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 560px) {
+  .propuesta-fila {
+    align-items: center;
+    gap: 12px;
+    padding: 12px clamp(20px, 4vw, 28px);
+  }
+
+  /* En mobile el ícono ya identifica el campo, así que la etiqueta se oculta
+     a la vista pero sigue announcing a lectores de pantalla. */
+  .propuesta-fila > .propuesta-fila-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

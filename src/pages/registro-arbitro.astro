@@ -188,19 +188,51 @@ import Base from "../layouts/Base.astro";
               />
             </div>
 
-            <div class="field">
+            <div class="field" data-photo-field>
               <label for="foto" class="field-label">Foto de perfil</label>
-              <input
-                type="file"
-                id="foto"
-                name="foto"
-                accept="image/*"
-                class="field-input field-input--file"
-              />
+              <div class="file-control">
+                <input
+                  type="file"
+                  id="foto"
+                  name="foto"
+                  accept="image/jpeg,image/png,image/webp"
+                  class="field-input field-input--file"
+                />
+                <button
+                  type="button"
+                  class="file-clear"
+                  data-photo-remove
+                  aria-label="Quitar la foto de perfil"
+                  title="Quitar la foto"
+                  hidden
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                  </svg>
+                </button>
+              </div>
               <p class="field-note">
                 📷 Opcional por ahora. Una foto ayuda a que organizadores y equipos
-                puedan reconocer tu perfil.
+                puedan reconocer tu perfil. JPG, PNG o WEBP.
               </p>
+              <div class="photo-preview-wrap" data-photo-wrap hidden>
+                <img class="photo-preview" data-photo-preview alt="Vista previa de la foto de perfil" />
+              </div>
+              <p class="photo-preview-info" data-photo-info hidden></p>
             </div>
           </div>
 
@@ -1192,6 +1224,68 @@ import Base from "../layouts/Base.astro";
     box-shadow: 0 0 0 3px rgba(217, 48, 54, 0.15);
   }
 
+  /* ---------- Vista previa de la foto ---------- */
+
+  .file-control {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .file-control .field-input--file {
+    flex: 1;
+  }
+
+  .file-clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--muted);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease),
+      background 0.2s var(--ease);
+  }
+
+  .file-clear[hidden] {
+    display: none !important;
+  }
+
+  .file-clear:hover {
+    color: #d93036;
+    border-color: #d93036;
+  }
+
+  .file-clear:focus-visible {
+    outline: 2px solid #d93036;
+    outline-offset: 2px;
+  }
+
+  .photo-preview-wrap {
+    margin-top: 14px;
+  }
+
+  .photo-preview-wrap[hidden] {
+    display: none !important;
+  }
+
+  .photo-preview {
+    display: block;
+    width: 132px;
+    height: 132px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
   .field:has(.field-input--error) .field-label .required-mark,
   .field:has(.field--error) .field-label .required-mark {
     color: #d93036;
@@ -2053,6 +2147,12 @@ import Base from "../layouts/Base.astro";
 
   btnNext.addEventListener("click", () => {
     clearErrors(currentStep);
+    // No se avanza con una foto a medio procesar: el error se vería recién al
+    // final, que es justo lo que esta validación busca evitar.
+    if (fotoPendiente) {
+      mostrarFotoError("La foto todavía se está procesando. Esperá un instante.");
+      return;
+    }
     if (validateStep(currentStep)) {
       currentStep++;
       if (currentStep === TOTAL_STEPS) buildSummary();
@@ -2060,6 +2160,11 @@ import Base from "../layouts/Base.astro";
       scrollToForm();
     }
   });
+
+  form.querySelector<HTMLInputElement>('input[name="foto"]')
+    ?.addEventListener("change", () => {
+      void manejarFotoElegida();
+    });
 
   btnPrev.addEventListener("click", () => {
     currentStep--;
@@ -2096,6 +2201,159 @@ import Base from "../layouts/Base.astro";
 
   class PhotoError extends Error {}
   let isSubmitting = false;
+
+  // Foto ya procesada en el paso 1. Se guarda para no reprocesar al enviar y,
+  // sobre todo, para que un archivo inválido nunca llegue a la etapa final.
+  let fotoAceptada: { name: string; mime: string; base64: string } | null = null;
+  let fotoPendiente = false;
+
+  const fotoField = form.querySelector<HTMLElement>("[data-photo-field]");
+  const fotoPreview = form.querySelector<HTMLImageElement>("[data-photo-preview]");
+  const fotoPreviewWrap = form.querySelector<HTMLElement>("[data-photo-wrap]");
+  const fotoInfo = form.querySelector<HTMLElement>("[data-photo-info]");
+  const fotoRemoveBtn = form.querySelector<HTMLButtonElement>("[data-photo-remove]");
+
+  function limpiarFotoUI() {
+    if (fotoField) {
+      const input = fotoField.querySelector<HTMLInputElement>('input[name="foto"]');
+      if (input) input.classList.remove("field-input--error");
+      fotoField.querySelector(".field-error-msg")?.remove();
+    }
+    if (fotoPreview) {
+      fotoPreview.removeAttribute("src");
+    }
+    if (fotoPreviewWrap) {
+      fotoPreviewWrap.hidden = true;
+    }
+    if (fotoRemoveBtn) {
+      fotoRemoveBtn.hidden = true;
+    }
+    if (fotoInfo) {
+      fotoInfo.hidden = true;
+      fotoInfo.textContent = "";
+    }
+  }
+
+  function mostrarFotoError(message: string) {
+    if (!fotoField) return;
+    const input = fotoField.querySelector<HTMLInputElement>('input[name="foto"]');
+    if (input) input.classList.add("field-input--error");
+
+    const yaHayError = fotoField.querySelector(".field-error-msg");
+    if (yaHayError) {
+      yaHayError.textContent = message;
+      return;
+    }
+
+    const msg = document.createElement("p");
+    msg.className = "field-error-msg";
+    msg.textContent = message;
+    fotoField.appendChild(msg);
+  }
+
+  function mostrarFotoOk(base64: string) {
+    if (fotoPreview) {
+      fotoPreview.src = `data:image/jpeg;base64,${base64}`;
+    }
+    if (fotoPreviewWrap) {
+      fotoPreviewWrap.hidden = false;
+    }
+    if (fotoRemoveBtn) {
+      fotoRemoveBtn.hidden = false;
+    }
+    if (fotoInfo) {
+      // La miniatura ya confirma que la foto entró. El texto solo agrega
+      // contexto, sin detalles técnicos que no le sirven al usuario.
+      fotoInfo.textContent = "Foto cargada correctamente.";
+      fotoInfo.hidden = false;
+    }
+  }
+
+  /*
+    Vacia el input de archivo y vuelve al estado "sin foto".
+
+    Sin esto, un archivo inválido elegido por error queda seleccionado en el
+    input: buildPayload() lo ve, no encuentra fotoAceptada y bloquea el envío
+    con "elegí otra imagen". Es decir, quien solo quería registrarse sin foto
+    quedaba obligado a subir una sí o sí. Vaciar el input devuelve el campo a
+    su estado opcional y válido.
+  */
+  function quitarFoto() {
+    const input = form.querySelector<HTMLInputElement>('input[name="foto"]');
+    if (input) {
+      input.value = "";
+    }
+    fotoAceptada = null;
+    fotoPendiente = false;
+    limpiarFotoUI();
+  }
+
+  fotoRemoveBtn?.addEventListener("click", () => {
+    quitarFoto();
+    form.querySelector<HTMLInputElement>('input[name="foto"]')?.focus();
+  });
+
+  /*
+    Valida y procesa la foto en cuanto el usuario la elige, dentro del paso 1.
+    Antes esto solo pasaba al enviar, en el paso de confirmación: un HEIC o una
+    imagen que el navegador no puede decodificar recém fallaban ahí, después de
+    que el usuario completara todo el formulario.
+  */
+  async function manejarFotoElegida() {
+    const input = form.querySelector<HTMLInputElement>('input[name="foto"]');
+    const file = input && input.files && input.files.length ? input.files[0] : null;
+
+    limpiarFotoUI();
+    fotoAceptada = null;
+
+    // Sin foto es válido: el campo es opcional.
+    if (!file) return;
+
+    /*
+      Los rechazos vacían el input de inmediato. Si el archivo inválido
+      siguiera seleccionado, buildPayload() lo vería, no hallaría fotoAceptada
+      y frenaría el envío: el usuario que solo quería registrarse sin foto
+      quedaría obligado a subir una. Vaciarlo devuelve el campo a su estado
+      opcional y deja el error purely informativo.
+    */
+    const rechazar = (message: string) => {
+      if (input) input.value = "";
+      fotoPendiente = false;
+      mostrarFotoError(message);
+    };
+
+    if (!photoAllowedTypes.includes(file.type)) {
+      rechazar(
+        "Esa imagen no es JPG, PNG ni WEBP. Si tu teléfono la guarda en HEIC, elegila como JPG desde la galería o compartila desde Fotos."
+      );
+      return;
+    }
+
+    if (file.size > maxPhotoBytes) {
+      rechazar("La foto es demasiado grande. Probá con una de menor resolución.");
+      return;
+    }
+
+    if (fotoInfo) {
+      fotoInfo.textContent = "Procesando la foto...";
+      fotoInfo.hidden = false;
+    }
+    fotoPendiente = true;
+
+    try {
+      const procesada = await processPhoto(file);
+      fotoPendiente = false;
+      fotoAceptada = procesada;
+
+      mostrarFotoOk(procesada.base64);
+    } catch (err) {
+      rechazar(
+        err instanceof PhotoError
+          ? err.message
+          : "No pudimos procesar la foto. Probá con otra imagen."
+      );
+    }
+  }
 
   function showSubmitError(message: string) {
     const el = document.getElementById("submit-error");
@@ -2185,14 +2443,18 @@ import Base from "../layouts/Base.astro";
     const fotoInput = form.querySelector<HTMLInputElement>('input[name="foto"]');
     const file = fotoInput && fotoInput.files && fotoInput.files.length ? fotoInput.files[0] : null;
 
+    // Si se eligió un archivo, manejarFotoElegida() ya lo validó y procesó en el
+    // paso 1. Se reutiliza ese resultado: reprocesar acá volvería a fallar sin
+    // avisar antes de enviar.
     let foto: { name: string; mime: string; base64: string } | null = null;
     if (file) {
-      try {
-        foto = await processPhoto(file);
-      } catch (err) {
-        throw err instanceof PhotoError
-          ? err
-          : new PhotoError("No pudimos procesar la foto. Intentá con otra imagen.");
+      if (fotoPendiente) {
+        throw new PhotoError("La foto todavía se está procesando. Esperá un instante e intentá de nuevo.");
+      }
+      if (fotoAceptada) {
+        foto = fotoAceptada;
+      } else {
+        throw new PhotoError("La foto elegida no es válida. Volvé al paso 1 y elegí otra imagen.");
       }
     }
 
@@ -2243,17 +2505,14 @@ import Base from "../layouts/Base.astro";
     buildSummary();
     hideSubmitError();
 
-    const fotoInput = form.querySelector<HTMLInputElement>('input[name="foto"]');
+    // La foto se validó y procesó al elegirla, en el paso 1. Solo se bloquea el
+// envío si el procesamiento todavía está corriendo: cualquier otro problema se
+// señaló abajo del campo, donde el usuario puede corregirlo.
+const fotoInput = form.querySelector<HTMLInputElement>('input[name="foto"]');
     const file = fotoInput && fotoInput.files && fotoInput.files.length ? fotoInput.files[0] : null;
-    if (file) {
-      if (!photoAllowedTypes.includes(file.type)) {
-        showSubmitError("La foto de perfil debe ser JPG, PNG o WEBP.");
-        return;
-      }
-      if (file.size > maxPhotoBytes) {
-        showSubmitError("La foto de perfil es demasiado grande. Probalo con una de menor resolución.");
-        return;
-      }
+    if (file && fotoPendiente) {
+      showSubmitError("La foto todavía se está procesando. Esperá un instante e intentá de nuevo.");
+      return;
     }
 
     if (isSubmitting) return;

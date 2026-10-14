@@ -1,1 +1,2 @@
 /api/*  /.netlify/functions/:splat  200
+/propuesta/*  /propuesta  200

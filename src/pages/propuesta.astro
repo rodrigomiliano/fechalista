@@ -1,0 +1,451 @@
+---
+import Base from "../layouts/Base.astro";
+import "../styles/tarjeta-perfil.css";
+import "../styles/propuesta-partido.css";
+---
+
+<Base
+  title="Opciones de árbitros — FechaLista"
+  description="Propuesta de árbitros profesionales de FechaLista para tu partido."
+>
+  <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+
+  <div class="propuesta">
+    <header class="propuesta-top">
+      <div class="propuesta-top-inner">
+        <span class="propuesta-marca">
+          <img
+            class="propuesta-logo"
+            src="/images/fechalista-logo.png"
+            alt="FechaLista"
+            width="293"
+            height="357"
+            decoding="async"
+          />
+        </span>
+        <span class="propuesta-pill">Propuesta</span>
+      </div>
+    </header>
+
+    <main class="propuesta-main">
+      <div class="propuesta-cargando" data-cargando role="status">Cargando la propuesta…</div>
+
+      <section class="propuesta-vacio" data-error hidden>
+        <p class="propuesta-vacio-titulo" data-error-titulo></p>
+        <p class="propuesta-vacio-texto" data-error-texto></p>
+      </section>
+
+      <div data-contenido hidden>
+        <header class="propuesta-hero">
+          <p class="propuesta-eyebrow">Propuesta FechaLista</p>
+          <h1 class="propuesta-titulo">Opciones de árbitros para tu partido</h1>
+          <p class="propuesta-sub">
+            Seleccionamos estos perfiles para tu fecha. Mirá sus datos y decinos con
+            cuál de ellos querés contar.
+          </p>
+        </header>
+
+        <section class="propuesta-partido" data-partido-slot></section>
+
+        <section class="propuesta-cards" data-cards-slot></section>
+
+        <section class="propuesta-cta" data-cta-slot hidden>
+          <div class="propuesta-cta-inner">
+            <h2 class="propuesta-cta-titulo">¿Te interesa alguno?</h2>
+            <p class="propuesta-cta-texto">
+              Escribinos por WhatsApp y coordinamos los árbitros para tu fecha.
+            </p>
+            <a class="propuesta-whatsapp" data-whatsapp hidden target="_blank" rel="noopener">
+              Hablar con FechaLista por WhatsApp
+            </a>
+          </div>
+        </section>
+
+        <footer class="propuesta-footer">
+          FechaLista — red de árbitros profesionales
+        </footer>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .propuesta {
+    min-height: 100vh;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Topbar ---------- */
+  .propuesta-top {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  .propuesta-top-inner {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 14px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .propuesta-marca {
+    display: flex;
+    align-items: center;
+    padding: 6px 9px;
+    background: var(--bg);
+    border-radius: 12px;
+  }
+
+  .propuesta-logo {
+    display: block;
+    width: auto;
+    height: 34px;
+  }
+
+  .propuesta-pill {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  /* ---------- Main ---------- */
+  .propuesta-main {
+    flex: 1;
+    width: 100%;
+    max-width: 880px;
+    margin-inline: auto;
+    padding: clamp(28px, 5vw, 52px) var(--gutter) 64px;
+  }
+
+  .propuesta-cargando {
+    padding: 72px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Estado de error ---------- */
+  .propuesta-vacio {
+    background: var(--bg);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 56px 24px;
+    text-align: center;
+  }
+
+  .propuesta-vacio-titulo {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .propuesta-vacio-texto {
+    margin: 10px auto 0;
+    max-width: 46ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ---------- Hero ---------- */
+  .propuesta-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .propuesta-titulo {
+    margin-top: 8px;
+    font-size: clamp(1.45rem, 4vw, 2rem);
+    line-height: 1.15;
+    color: var(--brand);
+  }
+
+  .propuesta-sub {
+    margin-top: 10px;
+    max-width: 56ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Los datos del torneo se estilizan en src/styles/propuesta-partido.css:
+     su HTML se inyecta con innerHTML y el scoping de Astro no lo alcanza. */
+
+  /* ---------- Cards ---------- */
+  .propuesta-cards {
+    margin-top: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ---------- CTA WhatsApp ---------- */
+  .propuesta-cta {
+    margin-top: 26px;
+  }
+
+  .propuesta-cta-inner {
+    background: var(--brand);
+    border-radius: var(--radius);
+    padding: 30px 24px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .propuesta-cta-titulo {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .propuesta-cta-texto {
+    margin: 8px auto 0;
+    max-width: 46ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .propuesta-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 14px 24px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .propuesta-whatsapp:hover {
+    background: #e8b400;
+  }
+
+  /* ---------- Footer ---------- */
+  .propuesta-footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import { perfilPublicoDe, type RefereeDatosPublicos } from "../lib/arbitros/perfil";
+  import { conectarFotosTarjeta, escHtml, htmlTarjetaPerfil } from "../lib/arbitros/tarjeta";
+  import type { RespuestaPropuestaPublica, PartidoInfo } from "../lib/propuestas/tipos";
+
+  const cargando = document.querySelector<HTMLElement>("[data-cargando]")!;
+  const error = document.querySelector<HTMLElement>("[data-error]")!;
+  const errorTitulo = document.querySelector<HTMLElement>("[data-error-titulo]")!;
+  const errorTexto = document.querySelector<HTMLElement>("[data-error-texto]")!;
+  const contenido = document.querySelector<HTMLElement>("[data-contenido]")!;
+  const partidoSlot = document.querySelector<HTMLElement>("[data-partido-slot]")!;
+  const cardsSlot = document.querySelector<HTMLElement>("[data-cards-slot]")!;
+  const whatsapp = document.querySelector<HTMLAnchorElement>("[data-whatsapp]")!;
+  const cta = document.querySelector<HTMLElement>("[data-cta-slot]")!;
+
+  function tokenDeLaUrl(): string {
+    try {
+      const url = new URL(window.location.href);
+      const porQuery = (url.searchParams.get("token") || "").trim();
+      if (porQuery) return porQuery;
+
+      const hash = url.hash || "";
+      const mHash = hash.match(/[?&]token=([^&]+)/);
+      if (mHash && mHash[1]) return decodeURIComponent(mHash[1]);
+
+      if (hash.includes(".") && !hash.startsWith("#")) return decodeURIComponent(hash);
+      if (hash.startsWith("#") && hash.length > 1) {
+        const h = hash.slice(1);
+        if (h.startsWith("token=")) return decodeURIComponent(h.replace("token=", ""));
+        if (h.includes(".")) return decodeURIComponent(h);
+      }
+    } catch {}
+
+    const segmentos = window.location.pathname.split("/").filter(Boolean);
+    const ultimo = segmentos[segmentos.length - 1] || "";
+    if (!ultimo || ultimo === "propuesta") {
+      const full = window.location.href;
+      const m = full.match(/propuesta\/([^?#]+)(?:[?#]|$)/);
+      if (m && m[1]) {
+        try {
+          return decodeURIComponent(m[1]);
+        } catch {
+          return m[1];
+        }
+      }
+      return "";
+    }
+    try {
+      return decodeURIComponent(ultimo);
+    } catch {
+      return ultimo;
+    }
+  }
+
+  function mostrarError(titulo: string, texto: string): void {
+    cargando.hidden = true;
+    errorTitulo.textContent = titulo;
+    errorTexto.textContent = texto;
+    error.hidden = false;
+  }
+
+  function formatearFecha(iso: string): string {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return iso;
+    return `${m[3]}/${m[2]}/${m[1]}`;
+  }
+
+  function cantidadTexto(cantidad: string): string {
+    const n = Number(cantidad);
+    if (Number.isInteger(n) && n > 0) return n === 1 ? "1 partido" : `${n} partidos`;
+    return String(cantidad || "").trim();
+  }
+
+  const ICONO = {
+    fecha:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>',
+    hora: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    lugar:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    cantidad:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
+    duracion:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 14V8"/><circle cx="12" cy="15" r="7"/><path d="M5 5l2 2"/></svg>',
+    honorario:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>',
+    observaciones:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+  } as const;
+
+  function icoHTML(nombre: keyof typeof ICONO): string {
+    return `<span class="propuesta-fila-ico" aria-hidden="true">${ICONO[nombre]}</span>`;
+  }
+
+  function filaHTML(icono: keyof typeof ICONO, etiqueta: string, valor: string): string {
+    if (!valor) return "";
+    return `<li class="propuesta-fila">
+      ${icoHTML(icono)}
+      <span class="propuesta-fila-label">${escHtml(etiqueta)}</span>
+      <span class="propuesta-fila-valor">${escHtml(valor)}</span>
+    </li>`;
+  }
+
+  function notaHTML(etiqueta: string, valor: string): string {
+    const texto = String(valor ?? "").trim();
+    if (!texto) return "";
+    return `<div class="propuesta-nota">
+      ${icoHTML("observaciones")}
+      <span class="propuesta-nota-body">
+        <span class="propuesta-fila-label">${escHtml(etiqueta)}</span>
+        <p class="propuesta-nota-texto">${escHtml(texto)}</p>
+      </span>
+    </div>`;
+  }
+
+  function partidoHTML(partido: PartidoInfo): string {
+    const filas = [
+      filaHTML("fecha", "Fecha", formatearFecha(partido.fecha)),
+      filaHTML("hora", "Hora", partido.hora),
+      filaHTML("lugar", "Lugar", partido.lugar),
+      filaHTML("cantidad", "Partidos", cantidadTexto(partido.cantidad)),
+      filaHTML("duracion", "Duración", partido.duracion),
+      filaHTML("honorario", "Honorario", partido.honorario),
+    ].join("");
+
+    return `<div class="propuesta-partido-head">
+      <p class="propuesta-partido-titulo">Datos del partido</p>
+      <div class="propuesta-partido-tags">
+        ${partido.torneo ? `<span class="propuesta-torneo">${escHtml(partido.torneo)}</span>` : ""}
+        ${partido.urgencia ? `<span class="propuesta-urgencia">Urgente</span>` : ""}
+      </div>
+    </div>
+    ${filas ? `<ul class="propuesta-filas">${filas}</ul>` : ""}
+    ${notaHTML("Observaciones", partido.observaciones)}`;
+  }
+
+  async function cargar(): Promise<void> {
+    const token = tokenDeLaUrl();
+    if (!token) {
+      mostrarError(
+        "Ese enlace no tiene datos",
+        "La dirección no incluye el código de una propuesta.",
+      );
+      return;
+    }
+
+    try {
+      const resp = await fetch(`/api/propuesta?token=${encodeURIComponent(token)}`);
+
+      if (resp.status === 404) {
+        mostrarError(
+          "Ese enlace no es válido",
+          "El código de la propuesta no existe o fue modificado. Pedile la dirección correcta a FechaLista.",
+        );
+        return;
+      }
+
+      const data = await resp.json().catch(() => null);
+
+      if (!resp.ok || !data || data.ok !== true) {
+        throw new Error(
+          (data && typeof data.message === "string" && data.message) ||
+            "No pudimos cargar la propuesta.",
+        );
+      }
+
+      const respuesta = data as RespuestaPropuestaPublica;
+
+      cargando.hidden = true;
+      partidoSlot.innerHTML = partidoHTML(respuesta.partido);
+
+      cardsSlot.innerHTML = respuesta.arbitros
+        .map((arbitro: RefereeDatosPublicos) => {
+          const perfil = perfilPublicoDe(arbitro);
+          return htmlTarjetaPerfil(perfil, { variante: "propuesta" });
+        })
+        .join("");
+
+      conectarFotosTarjeta(cardsSlot);
+
+      if (respuesta.whatsappUrl) {
+        whatsapp.href = respuesta.whatsappUrl;
+        whatsapp.hidden = false;
+        cta.hidden = false;
+      }
+
+      contenido.hidden = false;
+    } catch {
+      mostrarError(
+        "No pudimos cargar la propuesta",
+        "Hubo un problema de conexión. Intentá abrir el enlace nuevamente.",
+      );
+    }
+  }
+
+  void cargar();
+</script>

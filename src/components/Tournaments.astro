@@ -1,0 +1,175 @@
+---
+const torneos = [
+  { nombre: "La Organizaciòn", logo: "/images/torneos/la-organizacion.png" },
+  { nombre: "Liga Castrol", logo: "/images/torneos/liga-castrol.png" },
+  { nombre: "Exa Torneos", logo: "/images/torneos/exa.png" },
+  { nombre: "Bonsai Futbol", logo: "/images/torneos/bonsai-futbol.png" },
+  { nombre: "Copa de las Estrellas", logo: "/images/torneos/copa-de-las-estrellas.png" },
+  { nombre: "Super League", logo: "/images/torneos/super-league.png" },
+  { nombre: "La Tropa Torneos", logo: "/images/torneos/la-tropa.png" },
+  { nombre: "Ciao Futsal", logo: "/images/torneos/ciao-futsal.png" },
+];
+---
+
+<section class="torneos" aria-labelledby="torneos-title">
+  <div class="container">
+    <div class="torneos-head">
+      <p class="eyebrow">Torneos que confían en la red</p>
+      <h2 class="torneos-title" id="torneos-title">Ya trabajamos con estos torneos</h2>
+      <p class="torneos-lead">
+        Organizadores que ya confiaron en nuestra red de árbitros.
+      </p>
+    </div>
+  </div>
+
+  <div class="torneos-marquee">
+    <ul class="torneos-track">
+      {
+        torneos.map((t) => (
+          <li class="torneos-item">
+            {t.logo ? (
+              <img class="torneos-logo" src={t.logo} alt={t.nombre} loading="lazy" />
+            ) : (
+              <span class="torneos-placeholder">{t.nombre}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+
+    {/* Copia para el loop infinito. aria-hidden evita que un lector de
+        pantalla lea los nombres dos veces. */}
+    <ul class="torneos-track" aria-hidden="true">
+      {
+        torneos.map((t) => (
+          <li class="torneos-item">
+            {t.logo ? (
+              <img class="torneos-logo" src={t.logo} alt="" loading="lazy" />
+            ) : (
+              <span class="torneos-placeholder">{t.nombre}</span>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .torneos {
+    background: var(--bg);
+    padding-block: clamp(64px, 8vw, 104px);
+    overflow: hidden;
+  }
+
+  .torneos-head {
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+
+  .torneos-title {
+    margin-top: 20px;
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    max-width: 24ch;
+    color: var(--brand);
+  }
+
+  .torneos-lead {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 56ch;
+  }
+
+  .torneos-marquee {
+    --gap: clamp(14px, 1.8vw, 24px);
+    --card: clamp(128px, 15vw, 184px);
+    --speed: 46s;
+    display: flex;
+    flex-wrap: nowrap;
+    /* max-content: el ancho del elemento debe ser el del contenido (las dos
+       tandas), no el del viewport. Si fuera 100%, translateX(-50%) se
+       resolvería contra el ancho visible y el loop no cerraría. */
+    width: max-content;
+    animation: torneos-scroll var(--speed) linear infinite;
+  }
+
+  .torneos-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: var(--gap);
+    padding-right: var(--gap);
+  }
+
+  .torneos-item {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: var(--card);
+    height: var(--card);
+    padding: clamp(12px, 1.6vw, 20px);
+    background: var(--bg);
+    border: 1px solid rgba(13, 35, 64, 0.08);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.25s var(--ease);
+  }
+
+  .torneos-item:hover {
+    border-color: rgba(13, 35, 64, 0.22);
+  }
+
+  /* El logo se estira hasta ocupar la card. contain evita que un logo
+     angosto o muy apaisado se deforme o se recorte. */
+  .torneos-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .torneos-placeholder {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* Cada .torneos-track mide una tanda completa (incluye su padding-right), y
+     hay dos tanda idénticas una al lado de la otra. Desplazar -50% del ancho
+     total del contenedor equivale exactamente a una tanda, así que al
+     reiniciar el ciclo el elemento entrante queda en el mismo lugar: no hay
+     salto visible. */
+  @keyframes torneos-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .torneos-marquee {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .torneos-track {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Sin movimiento no hace falta la copia del loop. */
+    .torneos-track[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>

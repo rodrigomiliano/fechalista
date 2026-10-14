@@ -1,0 +1,624 @@
+/* ------------------------------------------------------------------ *
+ * Card profesional de árbitro.
+ *
+ * Solo lo importa la página que lo usa, así que no entra al bundle
+ * del sitio público. Reutiliza los tokens de :root; no define colores
+ * nuevos salvo los mismos acentos que ya usa el panel interno.
+ *
+ * Todas las clases empiezan con `rpc-`.
+ * ------------------------------------------------------------------ */
+
+.rpc {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ---------- Portada ---------- */
+
+.rpc-portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 40px clamp(20px, 4vw, 44px) 36px;
+}
+
+.rpc-foto {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--brand);
+  flex-shrink: 0;
+}
+
+.rpc-iniciales {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  user-select: none;
+}
+
+.rpc-foto-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rpc-nombre {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--brand);
+}
+
+.rpc-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.rpc-estrellas {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.rpc-estrella {
+  color: var(--accent);
+}
+
+.rpc-estrella--vacia {
+  color: var(--surface-2);
+}
+
+.rpc-rating-numero {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.rpc-rating-escala {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.rpc-rating--vacio .rpc-rating-texto {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+.rpc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.rpc-meta-sep {
+  color: var(--line);
+}
+
+.rpc-meta--vacio {
+  font-style: italic;
+}
+
+/* ---------- Datos con íconos ---------- */
+
+.rpc-datos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rpc-dato {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+
+.rpc-dato-ico {
+  display: inline-grid;
+  place-items: center;
+  color: var(--brand);
+  flex-shrink: 0;
+}
+
+.rpc-dato-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rpc-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rpc .chip {
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--brand);
+  background: var(--surface-2);
+  border-radius: 999px;
+}
+
+/* ---------- Instagram ---------- */
+
+.rpc-insta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.rpc-insta:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.rpc-insta-user {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.rpc-experiencia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 0;
+  max-width: 520px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rpc-experiencia-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.rpc-experiencia-valor {
+  color: var(--ink);
+}
+
+/* ---------- Historial ---------- */
+
+.rpc-historial {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+.rpc-historial .rpc-eyebrow {
+  margin-bottom: 18px;
+}
+
+.rpc-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.rpc-tile {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.rpc-tile-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.rpc-tile-valor {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rpc-tile--vacio {
+  color: rgba(255, 255, 255, 0.32);
+}
+
+.rpc-historial-urgencias {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.rpc-historial-nota {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- Bloques de texto ---------- */
+
+.rpc-bloque {
+  padding: 28px clamp(20px, 4vw, 44px);
+  border-top: 1px solid var(--line);
+}
+
+.rpc-historial + .rpc-bloque {
+  border-top: none;
+}
+
+.rpc-eyebrow {
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+}
+
+.rpc-texto {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 62ch;
+}
+
+.rpc-texto--largo {
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+
+.rpc-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rpc-lista-item {
+  position: relative;
+  padding-left: 18px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.rpc-lista-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- Última reseña ---------- */
+
+.rpc-resena {
+  margin: 0;
+  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.rpc-resena-texto {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.rpc-resena-fuente {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Variante propuesta ---------- */
+
+.rpc--propuesta {
+  border-color: var(--line);
+  box-shadow: 0 2px 4px rgba(13, 35, 64, 0.04), 0 10px 24px rgba(13, 35, 64, 0.07);
+}
+
+/* Encabezado horizontal: la foto ocupa la izquierda y la identidad
+   (nombre, puntaje, edad, Instagram) todo el espacio a su derecha. */
+.rpc--propuesta .rpc-portada {
+  align-items: stretch;
+  text-align: left;
+  gap: 15px;
+  padding: 22px clamp(18px, 3.4vw, 30px) 19px;
+}
+
+.rpc-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.rpc--propuesta .rpc-foto {
+  width: 96px;
+  height: 96px;
+}
+
+.rpc--propuesta .rpc-iniciales {
+  font-size: 1.9rem;
+}
+
+.rpc-head-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rpc-head-linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+
+/* Instagram + experiencia comparten fila, pegados a la derecha. */
+.rpc-head-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.rpc--propuesta .rpc-nombre {
+  font-size: clamp(1.28rem, 3vw, 1.5rem);
+  line-height: 1.1;
+}
+
+.rpc--propuesta .rpc-rating {
+  margin: 0;
+}
+
+.rpc--propuesta .rpc-estrellas {
+  gap: 1px;
+  font-size: 0.9rem;
+}
+
+.rpc--propuesta .rpc-rating-numero {
+  font-size: 0.95rem;
+}
+
+.rpc--propuesta .rpc-rating--vacio .rpc-rating-texto {
+  padding: 3px 10px;
+  font-size: 0.66rem;
+}
+
+.rpc--propuesta .rpc-meta {
+  justify-content: flex-start;
+  gap: 7px;
+  font-size: 0.88rem;
+}
+
+.rpc--propuesta .rpc-insta {
+  margin-top: 0;
+  padding: 5px 12px;
+  gap: 7px;
+  font-size: 0.76rem;
+}
+
+/* Movilidad suelta bajo el encabezado. */
+.rpc-movilidad {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.rpc--propuesta .rpc-experiencia {
+  justify-content: flex-start;
+  max-width: none;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Bloques: etiqueta a la izquierda y contenido a la derecha, para usar
+   el ancho de la tarjeta en lugar de apilar título sobre texto.
+   La etiqueta toma la tipografía de la línea de meta (0.88rem / 500 / muted). */
+.rpc--propuesta .rpc-bloque:not(.rpc-historial) {
+  display: grid;
+  grid-template-columns: minmax(132px, 168px) minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 26px;
+  padding: 18px clamp(18px, 3.4vw, 30px);
+}
+
+.rpc--propuesta .rpc-eyebrow {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rpc--propuesta .rpc-eyebrow::before {
+  display: none;
+}
+
+.rpc--propuesta .rpc-texto {
+  max-width: none;
+  font-size: 0.94rem;
+}
+
+.rpc--propuesta .rpc-historial {
+  border-top: none;
+  padding: 18px clamp(18px, 3.4vw, 30px);
+}
+
+.rpc--propuesta .rpc-historial .eyebrow {
+  margin-bottom: 14px;
+}
+
+.rpc--propuesta .rpc-tile {
+  padding: 11px 8px;
+}
+
+.rpc--propuesta .rpc-tile-valor {
+  margin-top: 11px;
+}
+
+.rpc--propuesta .rpc-tile-label {
+  font-size: 0.6rem;
+}
+
+.rpc--propuesta .rpc-tile-valor {
+  font-size: 1.28rem;
+}
+
+.rpc--propuesta .rpc-historial-nota {
+  margin-top: 12px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 640px) {
+  .rpc--propuesta .rpc-bloque:not(.rpc-historial) {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 720px) {
+  .rpc-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .rpc-foto {
+    width: 96px;
+    height: 96px;
+  }
+
+  .rpc-iniciales {
+    font-size: 2rem;
+  }
+
+  .rpc-portada {
+    padding: 28px 20px 26px;
+    gap: 12px;
+  }
+
+  .rpc-bloque {
+    padding: 22px 20px;
+  }
+
+  .rpc-tile-valor {
+    font-size: 1.3rem;
+  }
+
+  .rpc-dato {
+    align-items: flex-start;
+  }
+
+  .rpc-dato-ico {
+    margin-top: 0.15rem;
+  }
+
+  .rpc-dato-label {
+    width: 100%;
+  }
+
+  .rpc-head {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .rpc--propuesta .rpc-portada {
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .rpc--propuesta .rpc-foto {
+    width: 76px;
+    height: 76px;
+  }
+
+  .rpc--propuesta .rpc-iniciales {
+    font-size: 1.5rem;
+  }
+
+  .rpc--propuesta .rpc-bloque {
+    padding: 18px;
+  }
+}

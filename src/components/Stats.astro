@@ -1,0 +1,224 @@
+---
+const arbitros = 100;
+const torneos = 8;
+const minutos = 20;
+
+const zonas = [
+  "CABA",
+  "Zona Norte",
+  "Zona Oeste",
+  "Zona Sur",
+  "La Plata",
+  "Costa",
+];
+---
+
+<section
+  class="stats"
+  aria-labelledby="stats-title"
+  data-stats-contador
+  data-arbitros={arbitros}
+  data-torneos={torneos}
+  data-minutos={minutos}
+>
+  <div class="container">
+    <h2 class="sr-only" id="stats-title">FechaLista en números</h2>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <p class="stat-value">
+          <span class="stat-plus" aria-hidden="true">+</span><span
+            data-counter="arbitros">0</span>
+        </p>
+        <p class="stat-label">árbitros registrados</p>
+      </div>
+
+      <div class="stat">
+        <p class="stat-value">
+          <span data-counter="torneos">0</span>
+        </p>
+        <p class="stat-label">torneos cubiertos</p>
+      </div>
+
+      <div class="stat">
+        <p class="stat-value">
+          <span data-counter="minutos">0</span><span class="stat-unit">min</span>
+        </p>
+        <p class="stat-label">para conseguir un reemplazo</p>
+      </div>
+    </div>
+
+    <p class="stats-zones">
+      <span class="sr-only">Zonas donde operamos:</span>
+      {zonas.join(" · ")} y más
+    </p>
+
+    <p class="sr-only">
+      Más de {arbitros} árbitros registrados, {torneos} torneos cubiertos y
+      {minutos} minutos para conseguir un reemplazo.
+    </p>
+  </div>
+</section>
+
+<style>
+  .stats {
+    background: var(--brand);
+    color: var(--brand-ink);
+    padding-block: clamp(48px, 7vw, 84px);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 48px);
+  }
+
+  .stat + .stat {
+    border-left: 1px solid var(--dark-line);
+    padding-left: clamp(24px, 4vw, 48px);
+  }
+
+  .stat-value {
+    display: flex;
+    align-items: baseline;
+    gap: 0.08em;
+    font-family: var(--font-display);
+    font-size: clamp(2.9rem, 8vw, 5.4rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat-plus {
+    display: inline-block;
+  }
+
+  .stat-unit {
+    font-size: 0.36em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .stat-label {
+    margin-top: 14px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: #fff;
+    max-width: 18ch;
+  }
+
+  .stats-zones {
+    margin-top: clamp(32px, 4.5vw, 52px);
+    padding-top: 20px;
+    border-top: 1px solid var(--dark-line);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 780px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .stat + .stat {
+      border-left: 0;
+      padding-left: 0;
+      padding-top: 26px;
+      border-top: 1px solid var(--dark-line);
+    }
+  }
+</style>
+
+<script>
+  const section = document.querySelector<HTMLElement>("[data-stats-contador]");
+
+  if (section) {
+    const targets: Record<string, number> = {
+      arbitros: Number(section.dataset.arbitros ?? "0"),
+      torneos: Number(section.dataset.torneos ?? "0"),
+      minutos: Number(section.dataset.minutos ?? "0"),
+    };
+
+    const duration = 1800;
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let played = false;
+
+    const run = () => {
+      if (played) return;
+      played = true;
+
+      const counters = Array.from(
+        section.querySelectorAll<HTMLElement>("[data-counter]"),
+      );
+
+      const showFinal = () => {
+        counters.forEach((el) => {
+          const value = targets[el.dataset.counter ?? ""] ?? 0;
+          el.textContent = String(value);
+        });
+      };
+
+      if (reduceMotion.matches) {
+        showFinal();
+        return;
+      }
+
+      const start = performance.now();
+
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = easeOut(progress);
+
+        counters.forEach((el) => {
+          const value = targets[el.dataset.counter ?? ""] ?? 0;
+          el.textContent = String(Math.round(eased * value));
+        });
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+          return;
+        }
+
+        showFinal();
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.disconnect();
+          run();
+          return;
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(section);
+  }
+</script>

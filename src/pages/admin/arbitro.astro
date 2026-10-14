@@ -1,0 +1,820 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../styles/tarjeta-perfil.css";
+---
+
+<Base
+  title="Perfil del árbitro — Panel interno FechaLista"
+  description="Vista profesional de un árbitro de la red de FechaLista."
+>
+  <meta slot="head" name="robots" content="noindex, nofollow, noarchive" />
+
+  <div class="perfil">
+    <header class="perfil-top">
+      <div class="perfil-top-inner">
+        <a class="perfil-marca" href="/admin">
+          <span class="perfil-marca-dot" aria-hidden="true"></span>
+          <span class="perfil-marca-texto">
+            <strong>FechaLista</strong>
+            <span>Panel interno · 1.5</span>
+          </span>
+        </a>
+        <div class="perfil-top-acciones">
+          <a class="perfil-btn" href="/admin" data-volver>Volver al listado</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="perfil-main">
+      <section class="gate" data-gate hidden>
+        <form class="gate-card" data-gate-form novalidate>
+          <p class="gate-eyebrow">Acceso restringido</p>
+          <h1 class="gate-titulo">Perfil del árbitro</h1>
+          <p class="gate-texto">
+            Esta pantalla contiene datos personales de los árbitros registrados. Ingresá la
+            clave de acceso para continuar.
+          </p>
+          <label class="gate-label" for="admin-key">Clave de acceso</label>
+          <input
+            type="password"
+            id="admin-key"
+            class="gate-input"
+            data-clave-input
+            autocomplete="current-password"
+            placeholder="••••••••••••"
+          />
+          <p class="gate-error" data-gate-error role="alert" hidden></p>
+          <button type="submit" class="gate-btn" data-gate-btn>Entrar al panel</button>
+        </form>
+      </section>
+
+      <div class="perfil-wrap" data-panel hidden>
+        <p class="aviso" data-aviso role="alert" hidden></p>
+
+        <div class="cargando" data-cargando>
+          <div class="cargando-card" aria-hidden="true">
+            <span class="cargando-foto"></span>
+            <span class="cargando-linea cargando-linea--ancha"></span>
+            <span class="cargando-linea"></span>
+            <span class="cargando-bloque"></span>
+          </div>
+          <p class="cargando-texto" role="status">Cargando el perfil…</p>
+        </div>
+
+        <div class="vacio" data-vacio hidden>
+          <p class="vacio-titulo" data-vacio-titulo></p>
+          <p class="vacio-texto" data-vacio-texto></p>
+        </div>
+
+        <div data-tarjeta hidden>
+          <div class="acciones">
+            <a class="btn-mini" href="/admin">Volver al listado</a>
+            <button type="button" class="btn-mini" data-copiar>Copiar información</button>
+          </div>
+
+          <div data-tarjeta-slot></div>
+
+          <section class="internos" data-internos>
+            <div class="internos-head">
+              <p class="internos-eyebrow">
+                <span class="pill-privado">Privado</span>
+                Datos internos
+              </p>
+              <p class="internos-nota">
+                Esta sección es exclusiva del panel. Ninguno de estos datos forma parte del
+                card profesional que verá un organizador.
+              </p>
+            </div>
+            <dl class="internos-grilla" data-internos-slot></dl>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</Base>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .perfil {
+    min-height: 100vh;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Topbar ---------- */
+  .perfil-top {
+    background: var(--brand);
+    color: var(--brand-ink);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+
+  .perfil-top-inner {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: 14px var(--gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .perfil-marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .perfil-marca-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .perfil-marca-texto {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  .perfil-marca-texto strong {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .perfil-marca-texto span {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .perfil-top-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .perfil-btn,
+  .btn-mini {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .perfil-btn:hover,
+  .btn-mini:hover {
+    border-color: var(--accent);
+    color: var(--brand);
+  }
+
+  .perfil-top .perfil-btn {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.28);
+    color: #fff;
+  }
+
+  .perfil-top .perfil-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .perfil-main {
+    flex: 1;
+  }
+
+  .perfil-wrap {
+    max-width: 880px;
+    margin-inline: auto;
+    padding: clamp(24px, 4vw, 44px) var(--gutter) 72px;
+  }
+
+  /* ---------- Gate ---------- */
+  .gate {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 40px var(--gutter);
+  }
+
+  .gate-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+  }
+
+  .gate-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+
+  .gate-titulo {
+    font-size: 1.7rem;
+    color: var(--brand);
+    margin-top: 10px;
+  }
+
+  .gate-texto {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .gate-label {
+    display: block;
+    margin-top: 26px;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .gate-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .gate-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.2);
+  }
+
+  .gate-error {
+    margin-top: 12px;
+    padding: 11px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--danger);
+    background: #fdeceb;
+    border: 1px solid #f3c1bf;
+    border-radius: 10px;
+  }
+
+  .gate-btn {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 20px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  .gate-btn:hover:not(:disabled) {
+    background: #e8b400;
+  }
+
+  .gate-btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  /* ---------- Aviso / vacío / carga ---------- */
+  .aviso {
+    margin-bottom: 20px;
+    padding: 13px 16px;
+    font-size: 0.87rem;
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    background: #fff8e1;
+    border: 1px solid #f0dda3;
+    color: #7a5b00;
+  }
+
+  .aviso--error {
+    background: #fdeceb;
+    border-color: #f3c1bf;
+    color: var(--danger);
+  }
+
+  .vacio {
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--bg);
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .vacio-titulo {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--brand);
+  }
+
+  .vacio-texto {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .cargando {
+    display: grid;
+    place-items: center;
+    gap: 16px;
+  }
+
+  .cargando-texto {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .cargando-card {
+    width: 100%;
+    max-width: 520px;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+  }
+
+  .cargando-foto {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--radius-sm);
+  }
+
+  .cargando-linea {
+    width: 160px;
+    height: 12px;
+    border-radius: 6px;
+  }
+
+  .cargando-linea--ancha {
+    width: 240px;
+    height: 20px;
+  }
+
+  .cargando-bloque {
+    width: 100%;
+    height: 84px;
+    border-radius: var(--radius-sm);
+    margin-top: 10px;
+  }
+
+  .cargando-foto,
+  .cargando-linea,
+  .cargando-bloque {
+    background: linear-gradient(
+      90deg,
+      var(--surface) 0%,
+      var(--surface-2) 50%,
+      var(--surface) 100%
+    );
+    background-size: 200% 100%;
+    animation: pulso 1.4s ease-in-out infinite;
+  }
+
+  @keyframes pulso {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cargando-foto,
+    .cargando-linea,
+    .cargando-bloque {
+      animation: none;
+    }
+  }
+
+  /* ---------- Acciones ---------- */
+  .acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  /* ---------- Datos internos (solo admin) ---------- */
+  .internos {
+    margin-top: 24px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px clamp(20px, 3vw, 28px);
+  }
+
+  .internos-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pill-privado {
+    padding: 1px 7px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7a5b00;
+    background: #fff3d1;
+    border-radius: 999px;
+  }
+
+  .internos-nota {
+    margin-top: 10px;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .internos-grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0 0;
+  }
+
+  .interno-item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+  }
+
+  .interno-item--ancho {
+    grid-column: 1 / -1;
+  }
+
+  .interno-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .interno-valor {
+    margin: 4px 0 0;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .interno-valor--vacio {
+    color: #b8b8bd;
+    font-weight: 500;
+  }
+
+  .interno-valor--largo {
+    white-space: pre-wrap;
+    font-weight: 500;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .interno-valor a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+
+  .badge--pendiente {
+    background: #fff3d1;
+    color: #7a5b00;
+  }
+
+  .badge--activo {
+    background: #e2f5e6;
+    color: #1c6b2c;
+  }
+
+  .badge--suspendido {
+    background: #fdeceb;
+    color: var(--danger);
+  }
+
+  .badge--neutro {
+    background: var(--surface-2);
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  import type { Arbitro, RespuestaAdmin } from "../../lib/admin/campos";
+  import { datosInternosDe, perfilPublicoDesdeArbitro, resumenCopiable } from "../../lib/arbitros/perfil";
+  import { conectarFotosTarjeta, escHtml, htmlTarjetaPerfil } from "../../lib/arbitros/tarjeta";
+
+  const CLAVE_STORAGE = "fechalista.admin.clave";
+  const ERROR_CARGAR = "No pudimos cargar el perfil. Intentá de nuevo.";
+
+  const gate = document.querySelector<HTMLElement>("[data-gate]")!;
+  const gateForm = document.querySelector<HTMLFormElement>("[data-gate-form]")!;
+  const gateError = document.querySelector<HTMLElement>("[data-gate-error]")!;
+  const gateBtn = document.querySelector<HTMLButtonElement>("[data-gate-btn]")!;
+  const claveInput = document.querySelector<HTMLInputElement>("[data-clave-input]")!;
+
+  const panel = document.querySelector<HTMLElement>("[data-panel]")!;
+  const aviso = document.querySelector<HTMLElement>("[data-aviso]")!;
+  const cargando = document.querySelector<HTMLElement>("[data-cargando]")!;
+  const vacio = document.querySelector<HTMLElement>("[data-vacio]")!;
+  const vacioTitulo = document.querySelector<HTMLElement>("[data-vacio-titulo]")!;
+  const vacioTexto = document.querySelector<HTMLElement>("[data-vacio-texto]")!;
+  const tarjeta = document.querySelector<HTMLElement>("[data-tarjeta]")!;
+  const tarjetaSlot = document.querySelector<HTMLElement>("[data-tarjeta-slot]")!;
+  const internosSlot = document.querySelector<HTMLElement>("[data-internos-slot]")!;
+  const copiarBtn = document.querySelector<HTMLButtonElement>("[data-copiar]")!;
+
+  /** /admin/arbitros/FL-001 -> FL-001. También tolera ?arbitro= y /admin/arbitro/FL-001. */
+  function arbitroIdDeLaUrl(): string {
+    const params = new URLSearchParams(window.location.search);
+    const porQuery = (params.get("arbitro") || params.get("id") || "").trim();
+    if (porQuery) return decodeURIComponent(porQuery);
+
+    const segmentos = window.location.pathname.split("/").filter(Boolean);
+    const ultimo = segmentos[segmentos.length - 1] || "";
+    if (!ultimo || ultimo === "arbitro" || ultimo === "arbitros") return "";
+    return decodeURIComponent(ultimo);
+  }
+
+  const arbitroId = arbitroIdDeLaUrl();
+  let arbitroActual: Arbitro | null = null;
+
+  function claseEstado(estado: string): string {
+    const normal = (estado || "").trim().toLowerCase();
+    if (!normal) return "badge--neutro";
+    if (normal.includes("pend")) return "badge--pendiente";
+    if (normal.includes("aprob") || normal.includes("activ") || normal.includes("confirm")) {
+      return "badge--activo";
+    }
+    const negativo = ["rechaz", "suspend", "cancel", "inactiv", "baja"];
+    if (negativo.some((p) => normal.includes(p))) return "badge--suspendido";
+    return "badge--neutro";
+  }
+
+  function mostrarAviso(texto: string, esError = false): void {
+    aviso.textContent = texto;
+    aviso.classList.toggle("aviso--error", esError);
+    aviso.hidden = !texto;
+  }
+
+  function mostrarVacio(titulo: string, texto: string): void {
+    vacioTitulo.textContent = titulo;
+    vacioTexto.textContent = texto;
+    cargando.hidden = true;
+    tarjeta.hidden = true;
+    vacio.hidden = false;
+  }
+
+  function itemInternoHTML(etiqueta: string, valor: string, tipo: "texto" | "largo" = "texto"): string {
+    const ancho = tipo === "largo" ? " interno-item--ancho" : "";
+    if (!valor) {
+      return `<div class="interno-item${ancho}">
+        <dt class="interno-label">${escHtml(etiqueta)}</dt>
+        <dd class="interno-valor interno-valor--vacio">—</dd>
+      </div>`;
+    }
+    const clase = tipo === "largo" ? " interno-valor--largo" : "";
+    return `<div class="interno-item${ancho}">
+      <dt class="interno-label">${escHtml(etiqueta)}</dt>
+      <dd class="interno-valor${clase}">${valor}</dd>
+    </div>`;
+  }
+
+  function internosHTML(arbitro: Arbitro): string {
+    const datos = datosInternosDe(arbitro);
+
+    const estado = datos.estado
+      ? `<span class="badge ${claseEstado(datos.estado)}">${escHtml(datos.estado)}</span>`
+      : "";
+    const registro = datos.fechaRegistro ? escHtml(datos.fechaRegistro) : "";
+    const whatsapp = datos.urlWhatsapp
+      ? `<a href="${escHtml(datos.urlWhatsapp)}" target="_blank" rel="noopener">${escHtml(datos.whatsapp)}</a>`
+      : escHtml(datos.whatsapp);
+    const email = datos.email ? `<a href="mailto:${escHtml(datos.email)}">${escHtml(datos.email)}</a>` : escHtml(datos.email);
+    const drive = datos.fotoDriveUrl
+      ? `<a href="${escHtml(datos.fotoDriveUrl)}" target="_blank" rel="noopener">Abrir la foto original en Drive</a>`
+      : "";
+
+    return [
+      itemInternoHTML("Estado", estado),
+      itemInternoHTML("Fecha de registro", registro),
+      itemInternoHTML("DNI", escHtml(datos.dni)),
+      itemInternoHTML("Fecha de nacimiento", escHtml(datos.fechaNacimiento)),
+      itemInternoHTML("WhatsApp", whatsapp),
+      itemInternoHTML("Email", email),
+      itemInternoHTML("Foto en Drive", drive),
+      itemInternoHTML("Notas internas", escHtml(datos.notasInternas), "largo"),
+    ].join("");
+  }
+
+  function pintarPerfil(arbitro: Arbitro): void {
+    arbitroActual = arbitro;
+
+    // El card público solo recibe PerfilPublico. Los datos privados
+    // nunca llegan a htmlTarjetaPerfil.
+    const perfil = perfilPublicoDesdeArbitro(arbitro);
+
+    tarjetaSlot.innerHTML = htmlTarjetaPerfil(perfil, { variante: "admin" });
+    conectarFotosTarjeta(tarjetaSlot);
+    internosSlot.innerHTML = internosHTML(arbitro);
+
+    cargando.hidden = true;
+    vacio.hidden = true;
+    tarjeta.hidden = false;
+  }
+
+  function mostrarGate(mensaje?: string): void {
+    panel.hidden = true;
+    gate.hidden = false;
+    gateError.textContent = mensaje || "";
+    gateError.hidden = !mensaje;
+    claveInput.value = "";
+    claveInput.focus();
+  }
+
+  function mostrarPanel(): void {
+    gate.hidden = true;
+    panel.hidden = false;
+  }
+
+  async function cargar(): Promise<void> {
+    const clave = sessionStorage.getItem(CLAVE_STORAGE) || "";
+    if (!clave) {
+      mostrarGate();
+      return;
+    }
+
+    mostrarPanel();
+    mostrarAviso("");
+    cargando.hidden = false;
+    tarjeta.hidden = true;
+    vacio.hidden = true;
+
+    if (!arbitroId) {
+      mostrarVacio(
+        "No encontramos ese árbitro",
+        "La dirección no incluye un ID. Volvé al listado y elegí un árbitro.",
+      );
+      return;
+    }
+
+    try {
+      const resp = await fetch("/api/admin-arbitros", {
+        method: "GET",
+        headers: { "x-admin-key": clave },
+      });
+
+      if (resp.status === 401) {
+        sessionStorage.removeItem(CLAVE_STORAGE);
+        mostrarGate("La clave no es correcta. Intentá de nuevo.");
+        return;
+      }
+
+      const data = await resp.json().catch(() => null);
+
+      if (!resp.ok || !data || data.ok !== true) {
+        throw new Error(
+          (data && typeof data.message === "string" && data.message) || ERROR_CARGAR,
+        );
+      }
+
+      const arbitros = (data as RespuestaAdmin).arbitros || [];
+      const buscado = arbitroId.toLowerCase();
+      const arbitro =
+        arbitros.find((a) => a.id.trim().toLowerCase() === buscado) ||
+        arbitros.find((a) => a.id.toLowerCase().includes(buscado)) ||
+        null;
+
+      if (!arbitro) {
+        mostrarVacio(
+          "No encontramos ese árbitro",
+          `No hay ningún registro con el ID “${arbitroId}” en la red de FechaLista.`,
+        );
+        return;
+      }
+
+      pintarPerfil(arbitro);
+    } catch {
+      cargando.hidden = true;
+      tarjeta.hidden = true;
+      vacio.hidden = true;
+      mostrarAviso(ERROR_CARGAR, true);
+    }
+  }
+
+  gateForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const clave = claveInput.value.trim();
+    if (!clave) return;
+
+    gateBtn.disabled = true;
+    gateBtn.textContent = "Verificando…";
+    gateError.hidden = true;
+
+    try {
+      const resp = await fetch("/api/admin-arbitros", {
+        method: "GET",
+        headers: { "x-admin-key": clave },
+      });
+
+      if (resp.status === 401) {
+        gateError.textContent = "La clave no es correcta.";
+        gateError.hidden = false;
+        claveInput.select();
+        return;
+      }
+
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok || !data || data.ok !== true) {
+        gateError.textContent =
+          (data && typeof data.message === "string" && data.message) ||
+          "No pudimos cargar los árbitros.";
+        gateError.hidden = false;
+        return;
+      }
+
+      sessionStorage.setItem(CLAVE_STORAGE, clave);
+      await cargar();
+    } catch {
+      gateError.textContent = "No pudimos comunicarnos con el servidor. Intentá de nuevo.";
+      gateError.hidden = false;
+    } finally {
+      gateBtn.disabled = false;
+      gateBtn.textContent = "Entrar al panel";
+    }
+  });
+
+  copiarBtn.addEventListener("click", async () => {
+    if (!arbitroActual) return;
+    const texto = resumenCopiable(perfilPublicoDesdeArbitro(arbitroActual));
+    const original = copiarBtn.textContent;
+    try {
+      await navigator.clipboard.writeText(texto);
+      copiarBtn.textContent = "Copiado";
+    } catch {
+      copiarBtn.textContent = "No se pudo copiar";
+    }
+    window.setTimeout(() => {
+      copiarBtn.textContent = original;
+    }, 2000);
+  });
+
+  void cargar();
+</script>
