@@ -40,7 +40,7 @@ export function buildAppsScriptUrl(accion, params) {
   return url;
 }
 
-async function pedirUnaVez(url, metodo, timeoutMs) {
+async function pedirUnaVez(url, metodo, timeoutMs, body) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -48,6 +48,12 @@ async function pedirUnaVez(url, metodo, timeoutMs) {
       method: metodo,
       headers: { "Content-Type": "application/json" },
       redirect: "follow",
+      body:
+        body == null
+          ? undefined
+          : typeof body === "string"
+            ? body
+            : JSON.stringify(body),
       signal: controller.signal,
     });
   } finally {
@@ -55,7 +61,7 @@ async function pedirUnaVez(url, metodo, timeoutMs) {
   }
 }
 
-export async function callAppsScript(accion, { metodo = "GET", params, timeoutMs, reintentos } = {}) {
+export async function callAppsScript(accion, { metodo = "GET", params, body, timeoutMs, reintentos } = {}) {
   const url = buildAppsScriptUrl(accion, params).toString();
   const timeout = timeoutMs ?? numeroEnv("APPS_SCRIPT_TIMEOUT_MS", TIMEOUT_POR_INTENTO_MS);
   const presupuesto = numeroEnv("APPS_SCRIPT_PRESUPUESTO_MS", PRESUPUESTO_TOTAL_MS);
@@ -71,7 +77,7 @@ export async function callAppsScript(accion, { metodo = "GET", params, timeoutMs
     let resp;
     try {
       const intentoTimeout = Math.min(timeout, restante > 0 ? restante : timeout);
-      resp = await pedirUnaVez(url, metodo, intentoTimeout);
+      resp = await pedirUnaVez(url, metodo, intentoTimeout, body);
     } catch (err) {
       if (err && err.name === "AbortError") {
         ultimoError = new AppsScriptError(

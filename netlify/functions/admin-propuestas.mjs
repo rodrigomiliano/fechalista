@@ -1,9 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 
+import { callAppsScript, AppsScriptError } from "./_lib/appsscript.mjs";
 import {
-  firmarDocumento,
-  documentoPropuesta,
-  secretoPropuestas,
   urlPropuesta,
   validarIds,
   validarYNormalizarPartido,
@@ -60,14 +58,6 @@ export default async function handler(request) {
     return json(401, { ok: false, message: "Clave de acceso incorrecta." });
   }
 
-  if (!secretoPropuestas()) {
-    console.error("PROP_TOKEN_SECRET no está configurada en el entorno de la función.");
-    return json(503, {
-      ok: false,
-      message: "La firma de propuestas no está configurada (PROP_TOKEN_SECRET).",
-    });
-  }
-
   let cuerpo;
   try {
     cuerpo = await request.json();
@@ -86,10 +76,24 @@ export default async function handler(request) {
   }
 
   try {
-    const token = firmarDocumento(documentoPropuesta(partido, ids));
-    return json(200, { ok: true, url: urlPropuesta(token) });
+    // La propuesta se persiste en la solapa PROPUESTAS; Apps Script genera
+    // el código corto que identifica el enlace.
+    const data = await callAppsScript("guardar-propuesta", {
+      metodo: "POST",
+      body: { accion: "guardar-propuesta", partido, ids },
+    });
+
+    const codigo = String((data && data.codigo) || "").trim();
+    if (!codigo) {
+      throw new Error("La fuente de datos no devolvió el código de la propuesta.");
+    }
+    return json(200, { ok: true, url: urlPropuesta(codigo) });
   } catch (err) {
-    console.error("admin-propuestas: no se pudo firmar la propuesta", err);
+    if (err instanceof AppsScriptError) {
+      console.error("admin-propuestas:", err.message, "status:", err.status);
+      return json(err.status, { ok: false, message: err.message });
+    }
+    console.error("admin-propuestas: no se pudo guardar la propuesta", err);
     return json(500, { ok: false, message: "No pudimos generar la propuesta." });
   }
 }

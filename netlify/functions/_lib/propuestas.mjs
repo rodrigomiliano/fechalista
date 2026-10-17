@@ -1,12 +1,10 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
-
 /* ------------------------------------------------------------------ *
  * Propuestas: helpers compartidos entre admin-propuestas.mjs
- * (creación/firma) y propuesta.mjs (resolución/máscara).
+ * (creación) y propuesta.mjs (resolución/máscara).
  *
- * La propuesta NO se guarda en ningún lado: el token ES la propuesta.
- * Contiene el partido + los IDs de árbitros firmados con HMAC-SHA256
- * usando un secreto que vive solo en el entorno de las funciones.
+ * La propuesta se guarda en la solapa PROPUESTAS de Google Sheets y su
+ * enlace lleva solo un código corto (/propuesta/:codigo). Apps Script es
+ * el dueño del código (lo genera y garantiza que no se repita).
  *
  * Los datos de los árbitros se leen SIEMPRE en vivo de Google Sheets al
  * resolver, y la máscara `enmascararArbitros` es la única lista blanca de
@@ -14,10 +12,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  * se convierte en `edad` antes de responder.
  * ------------------------------------------------------------------ */
 
-const SECRET_ENV = "PROP_TOKEN_SECRET";
 const WHATSAPP_ENV = "FECHA_LISTA_WHATSAPP";
 const SITIO_POR_DEFECTO = "https://fechalista.netlify.app";
-const VERSION_DOCUMENTO = 1;
 
 export const MIN_ARBITROS = 1;
 export const MAX_ARBITROS = 15;
@@ -38,10 +34,6 @@ export const LIMITES_CAMPO = {
   observaciones: 300,
 };
 
-export function secretoPropuestas() {
-  return String(process.env[SECRET_ENV] || "");
-}
-
 export function whatsappFechaLista() {
   return (process.env[WHATSAPP_ENV] || "").replace(/\D/g, "");
 }
@@ -50,12 +42,21 @@ export function urlSitio() {
   return String(process.env.URL || "").trim() || SITIO_POR_DEFECTO;
 }
 
-export function urlPropuesta(token) {
-  return `${urlSitio().replace(/\/$/, "")}/propuesta/${token}`;
+export function urlPropuesta(codigo) {
+  return `${urlSitio().replace(/\/$/, "")}/propuesta/${codigo}`;
+}
+
+/**
+ * Formato del código corto generado por Apps Script. Se valida acá para
+ * descartar de entrada cualquier enlace mal formado o cortado antes de
+ * consultar la fuente de datos.
+ */
+export function codigoValido(valor) {
+  return /^[A-Za-z0-9]{6,32}$/.test(String(valor == null ? "" : valor).trim());
 }
 
 /* ------------------------------------------------------------------ */
-/* Token                                                               */
+/* Validación de entrada                                               */
 /* ------------------------------------------------------------------ */
 
 function texto(valor, maximo) {
@@ -157,72 +158,6 @@ export function validarIds(raw) {
     return { error: `Una propuesta admite hasta ${MAX_ARBITROS} árbitros.` };
   }
   return { ids };
-}
-
-export function documentoPropuesta(partido, ids) {
-  return { v: VERSION_DOCUMENTO, t: partido, a: ids };
-}
-
-export function firmarDocumento(doc) {
-  const payload = Buffer.from(JSON.stringify(doc), "utf8");
-  const firma = createHmac("sha256", secretoPropuestas())
-    .update(payload)
-    .digest("base64url");
-  return `${payload.toString("base64url")}.${firma}`;
-}
-
-/**
- * Verifica la firma y devuelve el documento decodificado, o `null` si el
- * token no es válido o fue alterado. Compara las firmas en tiempo
- * constante.
- */
-export function verificarToken(token) {
-  const secreto = secretoPropuestas();
-  if (!secreto || typeof token !== "string") return null;
-
-  const punto = token.lastIndexOf(".");
-  if (punto <= 0 || punto === token.length - 1) return null;
-
-  const payloadB64 = token.slice(0, punto);
-  const firmaRecibida = token.slice(punto + 1);
-
-  let payload;
-  try {
-    payload = Buffer.from(payloadB64, "base64url");
-  } catch {
-    return null;
-  }
-  if (payload.length === 0) return null;
-
-  // Firma sobre los bytes exactos: exigimos que el base64url sea canónico.
-  // Sin esto, agregar caracteres al final del payload no cambia los bytes
-  // decodificados y un token adulterado pasaría la verificación.
-  if (payload.toString("base64url") !== payloadB64) return null;
-
-  const firmaEsperada = createHmac("sha256", secreto).update(payload).digest("base64url");
-  if (firmaRecibida.length !== firmaEsperada.length) return null;
-
-  const a = Buffer.from(firmaRecibida, "latin1");
-  const b = Buffer.from(firmaEsperada, "latin1");
-  if (!timingSafeEqual(a, b)) return null;
-
-  let doc;
-  try {
-    doc = JSON.parse(payload.toString("utf8"));
-  } catch {
-    return null;
-  }
-
-  if (
-    !doc ||
-    doc.v !== VERSION_DOCUMENTO ||
-    !doc.t ||
-    typeof doc.t !== "object" ||
-    !Array.isArray(doc.a)
-  ) {
-    return null;
-  }
-  return doc;
 }
 
 /* ------------------------------------------------------------------ */

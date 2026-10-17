@@ -1,13 +1,12 @@
 import { callAppsScript, AppsScriptError } from "./_lib/appsscript.mjs";
 import { arbitrosDesdeRespuesta } from "./_lib/arbitros.mjs";
 import {
+  codigoValido,
   enmascararArbitros,
-  secretoPropuestas,
-  verificarToken,
   whatsappFechaLista,
 } from "./_lib/propuestas.mjs";
 
-const ACCION = "listar-arbitros";
+const ACCION = "leer-propuesta";
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -25,32 +24,23 @@ export default async function handler(request) {
     return json(405, { ok: false, message: "Método no permitido." });
   }
 
-  if (!secretoPropuestas()) {
-    console.error("PROP_TOKEN_SECRET no está configurada en el entorno de la función.");
-    return json(503, {
-      ok: false,
-      message: "La verificación de propuestas no está configurada.",
-    });
-  }
-
   const url = new URL(request.url);
-  const token = (url.searchParams.get("token") || "").trim();
-  if (!token) {
+  const codigo = (url.searchParams.get("token") || "").trim();
+  if (!codigo) {
     return json(400, { ok: false, message: "Falta el código de la propuesta." });
   }
 
-  const doc = verificarToken(token);
-  if (!doc) {
-    // Respuesta única para tokens inválidos o alterados: no revelamos si
-    // la firma, la estructura o el contenido es lo que falló.
+  // Código corto generado por Apps Script. Si no tiene el formato esperado,
+  // el enlace está cortado o mal armado: no consultamos la fuente de datos.
+  if (!codigoValido(codigo)) {
     return json(404, { ok: false, message: "Ese enlace no es válido." });
   }
 
   let data;
   try {
-    // Solo pedimos los árbitros elegidos: Apps Script filtra en el origen y
-    // evita transferir/normalizar toda la base en cada apertura del enlace.
-    data = await callAppsScript(ACCION, { params: { ids: doc.a.join(",") } });
+    // Apps Script resuelve el código y devuelve en una sola llamada el
+    // partido + los árbitros elegidos.
+    data = await callAppsScript(ACCION, { params: { codigo } });
   } catch (err) {
     if (err instanceof AppsScriptError) {
       console.error("propuesta:", err.message, "status:", err.status);
@@ -60,10 +50,15 @@ export default async function handler(request) {
     return json(502, { ok: false, message: "No pudimos cargar los perfiles." });
   }
 
+  if (!data || data.encontrada !== true) {
+    return json(404, { ok: false, message: "Ese enlace no es válido." });
+  }
+
   const arbitros = arbitrosDesdeRespuesta(data);
   const porId = new Map(arbitros.map((a) => [a.id, a]));
+  const ids = Array.isArray(data.ids) ? data.ids : [];
 
-  const elegidos = doc.a
+  const elegidos = ids
     .map((id) => porId.get(id))
     .filter(Boolean);
 
@@ -71,11 +66,14 @@ export default async function handler(request) {
   // árbitros siempre se leen en vivo desde Google Sheets.
   const publicos = enmascararArbitros(elegidos);
 
+  const partido =
+    data.partido && typeof data.partido === "object" ? data.partido : {};
+
   const digitos = whatsappFechaLista();
 
   return json(200, {
     ok: true,
-    partido: doc.t,
+    partido,
     arbitros: publicos,
     whatsappUrl: digitos ? `https://wa.me/${digitos}` : null,
   });
