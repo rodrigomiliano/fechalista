@@ -1,4 +1,4 @@
-﻿const SHEET_NAME_ = "ARBITROS";
+const SHEET_NAME_ = "ARBITROS";
 const SHEET_PROPUESTAS_ = "PROPUESTAS";
 const ID_PREFIX_ = "FL";
 const MAX_PHOTO_BYTES_ = 5 * 1024 * 1024;
@@ -9,36 +9,36 @@ const ACCION_GUARDAR_PROPUESTA_ = "guardar-propuesta";
 const ACCION_LEER_PROPUESTA_ = "leer-propuesta";
 const MAX_IDS_CONSULTA_ = 100;
 
-// CÃ³digo corto que identifica una propuesta guardada en la solapa PROPUESTAS.
+// Código corto que identifica una propuesta guardada en la solapa PROPUESTAS.
 const LARGO_CODIGO_ = 10;
 const ALFABETO_CODIGO_ = "abcdefghijklmnopqrstuvwxyz0123456789";
 
-// Encabezados (y alias tolerantes a tildes/mayÃºsculas) de la solapa PROPUESTAS.
+// Encabezados (y alias tolerantes a tildes/mayúsculas) de la solapa PROPUESTAS.
 const COLUMNAS_PROPUESTA_ = {
-  codigo: ["Codigo", "CÃ³digo", "Code"],
+  codigo: ["Codigo", "Código", "Code"],
   creada: ["Creada", "Creada el", "Fecha creacion", "Fecha de creacion"],
   fecha: ["Fecha partido", "Fecha del partido"],
   partido: ["Partido", "Partido (JSON)", "Partido JSON", "Datos del partido"],
-  arbitros: ["Arbitros", "Ãrbitros", "Arbitros (IDs)", "IDs"],
+  arbitros: ["Arbitros", "Árbitros", "Arbitros (IDs)", "IDs"],
   estado: ["Estado"],
 };
 
 const LABELS_ = {
-  experiencia: { "menos-1": "Menos de 1 aÃ±o", "1-2": "1 a 2 aÃ±os", "3-5": "3 a 5 aÃ±os", "mas-5": "MÃ¡s de 5 aÃ±os" },
-  certificacion: { si: "SÃ­", no: "No", formacion: "En formaciÃ³n" },
-  partidos_mes: { "1-4": "1 a 4", "5-8": "5 a 8", "9-15": "9 a 15", "mas-15": "MÃ¡s de 15" },
-  modalidades: { futbol5: "FÃºtbol 5", futbol6: "FÃºtbol 6", futbol7: "FÃºtbol 7", futbol8: "FÃºtbol 8", futbol9: "FÃºtbol 9", futbol11: "FÃºtbol 11", otra: "Otra modalidad" },
+  experiencia: { "menos-1": "Menos de 1 año", "1-2": "1 a 2 años", "3-5": "3 a 5 años", "mas-5": "Más de 5 años" },
+  certificacion: { si: "Sí", no: "No", formacion: "En formación" },
+  partidos_mes: { "1-4": "1 a 4", "5-8": "5 a 8", "9-15": "9 a 15", "mas-15": "Más de 15" },
+  modalidades: { futbol5: "Fútbol 5", futbol6: "Fútbol 6", futbol7: "Fútbol 7", futbol8: "Fútbol 8", futbol9: "Fútbol 9", futbol11: "Fútbol 11", otra: "Otra modalidad" },
   categorias: { "amateur-m": "Amateur masculino", "amateur-f": "Amateur femenino", infantil: "Infantil", juvenil: "Juvenil", mayores: "Mayores", potrero: "Potrero", lgbt: "LGBT+ / diversidad", otras: "Otras" },
   zonas: { caba: "CABA", norte: "Zona Norte", oeste: "Zona Oeste", sur: "Zona Sur", laplata: "La Plata", interior: "Interior", otra: "Otra" },
-  transporte: { auto: "Auto", moto: "Moto", publico: "Transporte pÃºblico", otro: "Otro" },
-  dias: { lunes: "Lunes", martes: "Martes", miercoles: "MiÃ©rcoles", jueves: "Jueves", viernes: "Viernes", sabado: "SÃ¡bado", domingo: "Domingo" },
-  horarios: { manana: "MaÃ±ana", tarde: "Tarde", noche: "Noche" },
-  urgencia: { "mismo-dia": "SÃ­, incluso el mismo dÃ­a", horas: "SÃ­, con algunas horas de anticipaciÃ³n", "dia-anterior": "SÃ­, con al menos un dÃ­a", "no-urgente": "No acepto convocatorias urgentes" },
-  anticipacion: { "1h": "1 hora", "3h": "3 horas", "6h": "6 horas", "12h": "12 horas", "24h": "24 horas", "mas-24h": "MÃ¡s de 24 horas" },
-  indumentaria: { si: "SÃ­", no: "No" },
+  transporte: { auto: "Auto", moto: "Moto", publico: "Transporte público", otro: "Otro" },
+  dias: { lunes: "Lunes", martes: "Martes", miercoles: "Miércoles", jueves: "Jueves", viernes: "Viernes", sabado: "Sábado", domingo: "Domingo" },
+  horarios: { manana: "Mañana", tarde: "Tarde", noche: "Noche" },
+  urgencia: { "mismo-dia": "Sí, incluso el mismo día", horas: "Sí, con algunas horas de anticipación", "dia-anterior": "Sí, con al menos un día", "no-urgente": "No acepto convocatorias urgentes" },
+  anticipacion: { "1h": "1 hora", "3h": "3 horas", "6h": "6 horas", "12h": "12 horas", "24h": "24 horas", "mas-24h": "Más de 24 horas" },
+  indumentaria: { si: "Sí", no: "No" },
   elementos: { silbato: "Silbato", amarilla: "Tarjeta amarilla", roja: "Tarjeta roja", azul: "Tarjeta azul", otro: "Otro" },
-  adicional: { si: "SÃ­", no: "No", depende: "Depende del partido" },
-  urgentes_fechalista: { "si-whatsapp": "SÃ­, por WhatsApp", "si-otro": "SÃ­, por otro medio", no: "No" },
+  adicional: { si: "Sí", no: "No", depende: "Depende del partido" },
+  urgentes_fechalista: { "si-whatsapp": "Sí, por WhatsApp", "si-otro": "Sí, por otro medio", no: "No" },
 };
 
 const FIELD_MAP_ = [
@@ -49,27 +49,27 @@ const FIELD_MAP_ = [
   ["whatsapp", "WhatsApp", "text"],
   ["email", "Email", "text"],
   ["instagram", "Instagram", "text"],
-  ["experiencia", "Â¿Hace cuÃ¡nto arbitrÃ¡s?", "single"],
-  ["certificacion", "Â¿TenÃ©s tÃ­tulo o certificaciÃ³n de Ã¡rbitro?", "single"],
-  ["certificacion_cual", "Â¿CuÃ¡l es tu tÃ­tulo o certificaciÃ³n?", "text"],
-  ["certificacion_formacion", "Â¿DÃ³nde te formaste?", "text"],
-  ["torneos", "Â¿Con quÃ© torneos, ligas o competencias trabajaste?", "text"],
-  ["partidos_mes", "Â¿CuÃ¡ntos partidos arbitrÃ¡s aproximadamente por mes?", "single"],
-  ["modalidades", "Â¿QuÃ© modalidades arbitrÃ¡s?", "multi"],
-  ["categorias", "Â¿QuÃ© categorÃ­as arbitrÃ¡s?", "multi"],
-  ["zonas", "Â¿En quÃ© zonas podÃ©s trabajar?", "zonas"],
-  ["transporte", "Â¿CÃ³mo te movÃ©s normalmente?", "multi"],
-  ["dias", "Â¿QuÃ© dÃ­as solÃ©s tener disponibilidad?", "multi"],
-  ["horarios", "Â¿En quÃ© horarios?", "multi"],
-  ["urgencia", "Â¿AceptÃ¡s convocatorias con poca anticipaciÃ³n?", "single"],
-  ["anticipacion", "AnticipaciÃ³n mÃ­nima habitual", "single"],
-  ["indumentaria", "Â¿ContÃ¡s con indumentaria adecuada para arbitrar?", "single"],
-  ["elementos", "Â¿QuÃ© elementos de arbitraje tenÃ©s?", "multi"],
-  ["honorarios", "Â¿CuÃ¡nto cobrÃ¡s habitualmente por partido?", "text"],
-  ["adicional", "Â¿AceptÃ¡s un adicional por urgencia?", "single"],
-  ["adicional_monto", "Â¿QuÃ© adicional considerÃ¡s razonable?", "text"],
-  ["urgentes_fechalista", "Â¿QuerÃ©s recibir convocatorias urgentes de FechaLista?", "single"],
-  ["descripcion", "Contanos brevemente sobre vos como Ã¡rbitro", "text"],
+  ["experiencia", "¿Hace cuánto arbitrás?", "single"],
+  ["certificacion", "¿Tenés título o certificación de árbitro?", "single"],
+  ["certificacion_cual", "¿Cuál es tu título o certificación?", "text"],
+  ["certificacion_formacion", "¿Dónde te formaste?", "text"],
+  ["torneos", "¿Con qué torneos, ligas o competencias trabajaste?", "text"],
+  ["partidos_mes", "¿Cuántos partidos arbitrás aproximadamente por mes?", "single"],
+  ["modalidades", "¿Qué modalidades arbitrás?", "multi"],
+  ["categorias", "¿Qué categorías arbitrás?", "multi"],
+  ["zonas", "¿En qué zonas podés trabajar?", "zonas"],
+  ["transporte", "¿Cómo te movés normalmente?", "multi"],
+  ["dias", "¿Qué días solés tener disponibilidad?", "multi"],
+  ["horarios", "¿En qué horarios?", "multi"],
+  ["urgencia", "¿Aceptás convocatorias con poca anticipación?", "single"],
+  ["anticipacion", "Anticipación mínima habitual", "single"],
+  ["indumentaria", "¿Contás con indumentaria adecuada para arbitrar?", "single"],
+  ["elementos", "¿Qué elementos de arbitraje tenés?", "multi"],
+  ["honorarios", "¿Cuánto cobrás habitualmente por partido?", "text"],
+  ["adicional", "¿Aceptás un adicional por urgencia?", "single"],
+  ["adicional_monto", "¿Qué adicional considerás razonable?", "text"],
+  ["urgentes_fechalista", "¿Querés recibir convocatorias urgentes de FechaLista?", "single"],
+  ["descripcion", "Contanos brevemente sobre vos como árbitro", "text"],
 ];
 
 const INTERNAL_MAP_ = [
@@ -77,8 +77,8 @@ const INTERNAL_MAP_ = [
   ["Asistencias", 0],
   ["Cancelaciones", 0],
   ["No asistencias", 0],
-  ["CalificaciÃ³n promedio", ""],
-  ["Ãšltimo feedback", ""],
+  ["Calificación promedio", ""],
+  ["Último feedback", ""],
   ["Notas internas", ""],
 ];
 
@@ -88,7 +88,7 @@ function doGet(e) {
     const accion = String(params.accion || "");
 
     if (accion !== ACCION_LISTAR_ARBITROS_ && accion !== ACCION_LEER_PROPUESTA_) {
-      return respond_({ ok: false, message: "UsÃ¡ POST." });
+      return respond_({ ok: false, message: "Usá POST." });
     }
 
     const props = PropertiesService.getScriptProperties();
@@ -97,21 +97,21 @@ function doGet(e) {
       return respond_({ ok: false, message: "Acceso denegado" });
     }
 
-    // Una propuesta guardada se resuelve por su cÃ³digo corto: leemos la fila
-    // y devolvemos el partido + los Ã¡rbitros elegidos en una sola llamada.
+    // Una propuesta guardada se resuelve por su código corto: leemos la fila
+    // y devolvemos el partido + los árbitros elegidos en una sola llamada.
     if (accion === ACCION_LEER_PROPUESTA_) {
       return leerPropuestaCompleta_(params.codigo);
     }
 
     // Si llega una lista de IDs, devolvemos solo esas filas (propuestas).
-    // Sin IDs devolvemos todo (panel admin), asÃ­ el cambio es compatible.
+    // Sin IDs devolvemos todo (panel admin), así el cambio es compatible.
     const ids = parseIds_(params.ids);
     const arbitros = ids ? leerArbitrosPorIds_(ids) : leerArbitros_();
 
     return respond_({ ok: true, headers: leerHeaders_(), arbitros: arbitros });
   } catch (err) {
     console.error("listar-arbitros error: " + (err && err.stack ? err.stack : String(err)));
-    return respond_({ ok: false, message: "No pudimos leer los Ã¡rbitros." });
+    return respond_({ ok: false, message: "No pudimos leer los árbitros." });
   }
 }
 
@@ -199,7 +199,7 @@ function leerArbitrosPorIds_(ids) {
   if (lastRow < 2 || lastCol < 1) return [];
 
   const headers = leerHeaders_();
-  const idCol = headers.indexOf("ID");
+  const idCol = indiceColumna_(headers, ["ID"]);
   if (idCol < 0) return [];
 
   const buscados = {};
@@ -379,7 +379,7 @@ function guardarPropuestaDesdePayload_(payload) {
   const partido = payload && payload.partido;
   const ids = payload && payload.ids;
   if (!partido || typeof partido !== "object" || !Array.isArray(ids)) {
-    return respond_({ ok: false, message: "Propuesta invÃ¡lida." });
+    return respond_({ ok: false, message: "Propuesta inválida." });
   }
 
   const limpios = [];
@@ -388,7 +388,7 @@ function guardarPropuestaDesdePayload_(payload) {
     if (id) limpios.push(id);
   }
   if (!limpios.length) {
-    return respond_({ ok: false, message: "La propuesta no tiene Ã¡rbitros." });
+    return respond_({ ok: false, message: "La propuesta no tiene árbitros." });
   }
 
   try {
@@ -430,14 +430,14 @@ function doPost(e) {
     }
 
     if (!e || !e.postData || !e.postData.contents) {
-      return respond_({ ok: false, message: "Solicitud invÃ¡lida" });
+      return respond_({ ok: false, message: "Solicitud inválida" });
     }
 
     let payload;
     try {
       payload = JSON.parse(e.postData.contents);
     } catch (err) {
-      return respond_({ ok: false, message: "Datos invÃ¡lidos" });
+      return respond_({ ok: false, message: "Datos inválidos" });
     }
 
     // Guardar una propuesta desde el panel /admin.
@@ -447,7 +447,7 @@ function doPost(e) {
 
     if (payload.honeypot && String(payload.honeypot).trim() !== "") {
       console.error("Registro rechazado por honeypot: " + JSON.stringify(payload.honeypot));
-      return respond_({ ok: false, message: "Solicitud invÃ¡lida" });
+      return respond_({ ok: false, message: "Solicitud inválida" });
     }
 
     const data = (payload && payload.data) || {};
@@ -471,17 +471,39 @@ function doPost(e) {
     if (!sheet) {
       throw new Error("SHEET_NOT_FOUND");
     }
-    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn() || 1).getValues()[0];
-    const dniCol = headers.indexOf("DNI");
+    const headers = headersDeHoja_(sheet);
+    const dniCol = indiceColumna_(headers, ["DNI"]);
     const dniValue = String((data.dni || "") + "").trim();
     if (dniCol >= 0 && dniValue) {
       const lastRow = Math.max(sheet.getLastRow() - 1, 1);
       const values = sheet.getRange(2, 1, lastRow, headers.length).getValues();
       for (let r = 0; r < values.length; r++) {
-        if (String(values[r][dniCol] == null ? "" : values[r][dniCol]).trim() === dniValue) {
-          const idCol = headers.indexOf("ID");
-          const existingId = idCol >= 0 && values[r][idCol] ? String(values[r][idCol]) : "";
-          return respond_({ ok: true, id: existingId, warning: "Ya existÃ­a un registro con ese DNI. Se conservÃ³ el anterior." });
+        if (celdaATexto_(values[r][dniCol]) === dniValue) {
+          const filaNum = r + 2;
+          const idCol = indiceColumna_(headers, ["ID"]);
+          const existingId = idCol >= 0 && values[r][idCol] ? celdaATexto_(values[r][idCol]) : "";
+          const completados = completarVacios_(sheet, headers, values[r], filaNum, data);
+          let warning = completados
+            ? "Ya existía un registro con ese DNI. Se completaron los campos que faltaban."
+            : "Ya existía un registro con ese DNI. Se conservó el anterior.";
+
+          const fotoCol = indiceColumna_(headers, ["Foto de perfil"]);
+          if (foto && fotoCol >= 0 && !celdaATexto_(values[r][fotoCol]) && (data.nombre || data.apellido)) {
+            try {
+              const folder = DriveApp.getFolderById(props.getProperty("DRIVE_FOLDER_ID"));
+              const link = uploadPhoto_(
+                folder,
+                existingId || dniValue,
+                [data.apellido, data.nombre].filter(Boolean).join(" "),
+                foto,
+              );
+              sheet.getRange(filaNum, fotoCol + 1).setValue(link);
+            } catch (err) {
+              warning += " La foto no pudo subirse.";
+            }
+          }
+
+          return respond_({ ok: true, id: existingId, warning: warning });
         }
       }
     }
@@ -495,12 +517,12 @@ function doPost(e) {
       try {
         const folder = DriveApp.getFolderById(props.getProperty("DRIVE_FOLDER_ID"));
         const link = uploadPhoto_(folder, id, [data.apellido, data.nombre].filter(Boolean).join(" "), foto);
-        const idx = headers.indexOf("Foto de perfil");
+        const idx = indiceColumna_(headers, ["Foto de perfil"]);
         if (idx >= 0) {
           sheet.getRange(rowNumber, idx + 1).setValue(link);
         }
       } catch (err) {
-        warning = "El perfil se guardÃ³, pero la foto no pudo subirse.";
+        warning = "El perfil se guardó, pero la foto no pudo subirse.";
       }
     }
 
@@ -518,8 +540,8 @@ function nextId_() {
   try {
     const sheet = obtenerHoja_();
     const lastRow = sheet.getLastRow();
-    const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn() || 1).getValues()[0];
-    const idCol = headers.indexOf("ID");
+    const headers = headersDeHoja_(sheet);
+    const idCol = indiceColumna_(headers, ["ID"]);
     let maxNum = 0;
     if (lastRow > 1 && idCol >= 0) {
       const values = sheet.getRange(2, idCol + 1, lastRow - 1, 1).getValues();
@@ -544,9 +566,22 @@ function nextId_() {
 }
 
 
+function indiceNormalizadoDeHeaders_(headers) {
+  const mapa = new Map();
+  for (let i = 0; i < headers.length; i++) {
+    const clave = normalizarHeader_(headers[i]);
+    if (clave && !mapa.has(clave)) mapa.set(clave, i);
+  }
+  return mapa;
+}
+
 function buildRow_(headers, data, id) {
   const row = new Array(headers.length).fill("");
-  const col = (name) => headers.indexOf(name);
+  const porNombre = indiceNormalizadoDeHeaders_(headers);
+  const col = (name) => {
+    const i = porNombre.get(normalizarHeader_(name));
+    return i === undefined ? -1 : i;
+  };
   const set = (name, value) => {
     const i = col(name);
     if (i >= 0) row[i] = value;
@@ -556,17 +591,44 @@ function buildRow_(headers, data, id) {
   set("Estado", "PENDIENTE");
   set("Fecha registro", Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "yyyy-MM-dd HH:mm:ss"));
 
+  const sinColumna = [];
   for (const entry of FIELD_MAP_) {
+    if (col(entry[1]) < 0) sinColumna.push(entry[1]);
     set(entry[1], valueFor_(entry[2], entry[0], data));
   }
 
   for (const entry of INTERNAL_MAP_) {
+    if (col(entry[0]) < 0) sinColumna.push(entry[0]);
     set(entry[0], entry[1]);
+  }
+
+  if (sinColumna.length) {
+    console.error("Registro " + id + ": la planilla no tiene columna para -> " + sinColumna.join(" | "));
   }
 
   let last = row.length - 1;
   while (last >= 0 && (row[last] === "" || row[last] == null)) last--;
   return row.slice(0, last + 1);
+}
+
+// Completa en una fila existente solo las celdas vacías, sin pisar lo ya
+// guardado. Así un reenvío del formulario recupera datos en lugar de perderlos.
+function completarVacios_(sheet, headers, fila, filaNum, data) {
+  const porNombre = indiceNormalizadoDeHeaders_(headers);
+  let completados = 0;
+  for (const entry of FIELD_MAP_) {
+    const i = porNombre.get(normalizarHeader_(entry[1]));
+    if (i === undefined) continue;
+    if (celdaATexto_(fila[i]) !== "") continue;
+    const valor = valueFor_(entry[2], entry[0], data);
+    if (!valor) continue;
+    sheet.getRange(filaNum, i + 1).setValue(valor);
+    completados++;
+  }
+  if (completados) {
+    console.log("Fila " + filaNum + ": se completaron " + completados + " campos que estaban vacíos.");
+  }
+  return completados;
 }
 
 function valueFor_(type, field, data) {
