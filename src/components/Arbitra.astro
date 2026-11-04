@@ -1,0 +1,226 @@
+---
+import { ARBITRA_URL } from "../config";
+
+const modalidades = [
+  {
+    icon: "🏟️",
+    title: "Presencial",
+    text: "Formación en sede, con práctica y acompañamiento.",
+  },
+  {
+    icon: "💻",
+    title: "A distancia",
+    text: "Cursá online desde cualquier lugar.",
+  },
+  {
+    icon: "🔀",
+    title: "Mixto",
+    text: "Combiná instancias virtuales y presenciales.",
+  },
+  {
+    icon: "⚡",
+    title: "Intensivo",
+    text: "Una opción más rápida para arrancar.",
+  },
+];
+---
+
+<section class="arbitra" id="arbitra" aria-labelledby="arbitra-title">
+  <div class="container">
+    <div class="arbitra-panel">
+      <div class="arbitra-media">
+        <img
+          src="/images/arbitra-logo.svg"
+          alt="ARBITRA — Escuela de Árbitros"
+          width="480"
+          height="480"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="arbitra-copy">
+        <p class="eyebrow eyebrow--accent">Escuela de árbitros aliada</p>
+        <h2 class="arbitra-title" id="arbitra-title">
+          ¿Querés formarte como árbitro? Conocé ARBITRA.
+        </h2>
+        <p class="arbitra-text">
+          FechaLista llegó a un acuerdo con <strong>ARBITRA</strong>, la nueva
+          escuela de árbitros, para que puedas capacitarte y dar tus primeros
+          pasos en el arbitraje.
+        </p>
+
+        <div class="modalidades">
+          {
+            modalidades.map((m) => (
+              <div class="modalidad">
+                <span class="modalidad-icon" aria-hidden="true">{m.icon}</span>
+                <div>
+                  <h3 class="modalidad-title">{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+
+        <a
+          class="btn btn--amber arbitra-cta"
+          href={ARBITRA_URL}
+          rel="noopener"
+          target="_blank"
+        >
+          CONOCER ARBITRA
+        </a>
+
+        <p class="arbitra-note">
+          Pedí tu <strong>código de descuento exclusivo de FechaLista</strong> al
+          inscribirte en ARBITRA.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .arbitra {
+    background: var(--bg);
+    padding-block: clamp(56px, 7vw, 96px);
+  }
+
+  .arbitra-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 64px);
+    padding: clamp(28px, 4.5vw, 64px);
+    border-radius: 32px;
+    background: linear-gradient(135deg, #0d2340 0%, #16375f 100%);
+    color: var(--brand-ink);
+    overflow: hidden;
+  }
+
+  /* Resplandor decorativo detrás del logo. */
+  .arbitra-panel::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -10%;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 200, 0, 0.12);
+    filter: blur(70px);
+  }
+
+  .arbitra-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(20px, 3vw, 36px);
+    border-radius: 24px;
+    background: #fff;
+  }
+
+  .arbitra-media img {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .arbitra-copy {
+    position: relative;
+  }
+
+  .arbitra-title {
+    margin-top: 18px;
+    font-size: clamp(1.9rem, 4vw, 3.1rem);
+    color: var(--brand-ink);
+  }
+
+  .arbitra-text {
+    margin-top: 18px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.08rem;
+    max-width: 52ch;
+  }
+
+  .arbitra-text strong {
+    color: var(--accent);
+  }
+
+  .modalidades {
+    margin-top: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 28px;
+  }
+
+  .modalidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .modalidad-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.09);
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .modalidad-title {
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--brand-ink);
+  }
+
+  .modalidad p {
+    margin-top: 2px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .arbitra-cta {
+    margin-top: 34px;
+  }
+
+  .arbitra-note {
+    margin-top: 22px;
+    max-width: 46ch;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 200, 0, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 200, 0, 0.08);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+  }
+
+  .arbitra-note strong {
+    color: var(--accent);
+  }
+
+  @media (max-width: 920px) {
+    .arbitra-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .arbitra-media {
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .modalidades {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
