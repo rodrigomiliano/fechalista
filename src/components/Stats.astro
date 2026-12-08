@@ -1,5 +1,6 @@
 ---
 const arbitros = 150;
+const jornadas = 100;
 const torneos = 25;
 const minutos = 20;
 
@@ -18,6 +19,7 @@ const zonas = [
   aria-labelledby="stats-title"
   data-stats-contador
   data-arbitros={arbitros}
+  data-jornadas={jornadas}
   data-torneos={torneos}
   data-minutos={minutos}
 >
@@ -31,6 +33,14 @@ const zonas = [
             data-counter="arbitros">0</span>
         </p>
         <p class="stat-label">árbitros registrados</p>
+      </div>
+
+      <div class="stat">
+        <p class="stat-value">
+          <span class="stat-plus" aria-hidden="true">+</span><span
+            data-counter="jornadas">0</span>
+        </p>
+        <p class="stat-label">jornadas cubiertas</p>
       </div>
 
       <div class="stat">
@@ -54,8 +64,9 @@ const zonas = [
     </p>
 
     <p class="sr-only">
-      Más de {arbitros} árbitros registrados, {torneos} torneos cubiertos y
-      {minutos} minutos para conseguir un reemplazo.
+      Más de {arbitros} árbitros registrados, {jornadas} jornadas cubiertas,
+      {torneos} torneos cubiertos y {minutos} minutos para conseguir un
+      reemplazo.
     </p>
   </div>
 </section>
@@ -69,7 +80,7 @@ const zonas = [
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(24px, 4vw, 48px);
   }
 
@@ -83,7 +94,7 @@ const zonas = [
     align-items: baseline;
     gap: 0.08em;
     font-family: var(--font-display);
-    font-size: clamp(2.9rem, 8vw, 5.4rem);
+    font-size: clamp(2.5rem, 5.8vw, 4.6rem);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
@@ -136,15 +147,27 @@ const zonas = [
 
   @media (max-width: 780px) {
     .stats-grid {
-      grid-template-columns: 1fr;
-      gap: 26px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(20px, 5vw, 32px);
+      row-gap: 0;
     }
 
     .stat + .stat {
       border-left: 0;
+      border-top: 0;
       padding-left: 0;
-      padding-top: 26px;
+      padding-top: 0;
+    }
+
+    .stat:nth-child(even) {
+      border-left: 1px solid var(--dark-line);
+      padding-left: clamp(20px, 5vw, 32px);
+    }
+
+    .stat:nth-child(n + 3) {
+      margin-top: 26px;
       border-top: 1px solid var(--dark-line);
+      padding-top: 26px;
     }
   }
 </style>
@@ -155,6 +178,7 @@ const zonas = [
   if (section) {
     const targets: Record<string, number> = {
       arbitros: Number(section.dataset.arbitros ?? "0"),
+      jornadas: Number(section.dataset.jornadas ?? "0"),
       torneos: Number(section.dataset.torneos ?? "0"),
       minutos: Number(section.dataset.minutos ?? "0"),
     };

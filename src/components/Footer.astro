@@ -1,5 +1,10 @@
 ---
-import { CONTACTO, WA_ORGANIZADOR } from "../config";
+import {
+  ARBITRA_URL,
+  CONTACTO,
+  WA_ARBITRA_DESCUENTO,
+  WA_ORGANIZADOR,
+} from "../config";
 
 const cols = [
   {
@@ -15,6 +20,13 @@ const cols = [
     links: [
       { label: "Registrate", href: "/registro-arbitro" },
       { label: "Sumate a FechaLista", href: "#para-arbitros" },
+    ],
+  },
+  {
+    title: "ARBITRA",
+    links: [
+      { label: "Pedir código de descuento", href: WA_ARBITRA_DESCUENTO },
+      { label: "Web de ARBITRA", href: ARBITRA_URL },
     ],
   },
   {
@@ -90,7 +102,7 @@ const legales = [
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
     gap: clamp(28px, 4vw, 48px);
   }
 
