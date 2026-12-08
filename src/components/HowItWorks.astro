@@ -27,11 +27,11 @@ const pasos = [
 ];
 ---
 
-<section class="section section--surface" id="como-funciona">
+<section class="section how" id="como-funciona">
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Del pedido a la confirmación en 4 pasos.</p>
-      <h2 class="section-title">Conseguir un árbitro puede ser así de simple.</h2>
+      <h2 class="section-title">Así funciona FechaLista.</h2>
     </div>
 
     <div class="steps">
@@ -52,6 +52,23 @@ const pasos = [
 </section>
 
 <style>
+  .how {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+
+  .how .section-title {
+    color: var(--brand-ink);
+  }
+
+  .how .eyebrow {
+    color: rgba(255, 255, 255, 0.66);
+  }
+
+  .how .step-card:not(:first-child)::before {
+    color: var(--accent);
+  }
+
   .steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

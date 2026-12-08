@@ -15,11 +15,6 @@ const dolores = [
     title: "El tiempo corre",
     text: "Faltan horas para el partido y necesitás una solución.",
   },
-  {
-    icon: "⚽",
-    title: "La fecha tiene que seguir",
-    text: "FechaLista busca un árbitro disponible que se adapte al partido.",
-  },
 ];
 ---
 
@@ -28,11 +23,11 @@ const dolores = [
     <div class="section-head">
       <h2 class="section-title">Un árbitro que cancela puede complicar toda una fecha.</h2>
       <p class="section-lead">
-        No se trata solamente de conseguir un árbitro. Se trata de que la fecha pueda continuar.
+        Cuando el árbitro falla, la fecha entera queda en riesgo.
       </p>
     </div>
 
-    <div class="grid grid--4">
+    <div class="grid grid--3">
       {
         dolores.map((d) => (
           <article class="card pain-card">

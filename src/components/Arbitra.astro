@@ -1,27 +1,11 @@
 ---
-import { ARBITRA_URL } from "../config";
+import { ARBITRA_URL, WA_ARBITRA_DESCUENTO } from "../config";
 
 const modalidades = [
-  {
-    icon: "🏟️",
-    title: "Presencial",
-    text: "Formación en sede, con práctica y acompañamiento.",
-  },
-  {
-    icon: "💻",
-    title: "A distancia",
-    text: "Cursá online desde cualquier lugar.",
-  },
-  {
-    icon: "🔀",
-    title: "Mixto",
-    text: "Combiná instancias virtuales y presenciales.",
-  },
-  {
-    icon: "⚡",
-    title: "Intensivo",
-    text: "Una opción más rápida para arrancar.",
-  },
+  { icon: "🏟️", title: "Presencial" },
+  { icon: "💻", title: "Distancia + Presencial" },
+  { icon: "⚡", title: "Distancia + Intensiva" },
+  { icon: "🌐", title: "100% Online" },
 ];
 ---
 
@@ -30,38 +14,37 @@ const modalidades = [
     <div class="arbitra-panel">
       <div class="arbitra-media">
         <img
-          src="/images/arbitra-logo.svg"
-          alt="ARBITRA — Escuela de Árbitros"
-          width="480"
-          height="480"
+          src="/images/arbitra-logo.png"
+          alt="ARBITRA — Centro de Formación Profesional"
+          width="484"
+          height="651"
           loading="lazy"
         />
       </div>
 
       <div class="arbitra-copy">
-        <p class="eyebrow eyebrow--accent">Escuela de árbitros aliada</p>
+        <p class="eyebrow eyebrow--accent">Partner oficial</p>
         <h2 class="arbitra-title" id="arbitra-title">
-          ¿Querés formarte como árbitro? Conocé ARBITRA.
+          Formate como árbitro con ARBITRA.
         </h2>
         <p class="arbitra-text">
-          FechaLista llegó a un acuerdo con <strong>ARBITRA</strong>, la nueva
-          escuela de árbitros, para que puedas capacitarte y dar tus primeros
-          pasos en el arbitraje.
+          FechaLista es partner de <strong>ARBITRA</strong>, el Centro de
+          Formación Profesional multideportivo. Formaciones en Fútbol 11,
+          Futsal y Fútbol playa.
         </p>
 
-        <div class="modalidades">
+        <ul class="modalidades">
           {
-            modalidades.map((m) => (
-              <div class="modalidad">
-                <span class="modalidad-icon" aria-hidden="true">{m.icon}</span>
-                <div>
-                  <h3 class="modalidad-title">{m.title}</h3>
-                  <p>{m.text}</p>
-                </div>
-              </div>
+            modalidades.map((modalidad) => (
+              <li class="modalidad">
+                <span class="modalidad-icon" aria-hidden="true">
+                  {modalidad.icon}
+                </span>
+                {modalidad.title}
+              </li>
             ))
           }
-        </div>
+        </ul>
 
         <a
           class="btn btn--amber arbitra-cta"
@@ -73,8 +56,11 @@ const modalidades = [
         </a>
 
         <p class="arbitra-note">
-          Pedí tu <strong>código de descuento exclusivo de FechaLista</strong> al
-          inscribirte en ARBITRA.
+          Pedí tu
+          <a href={WA_ARBITRA_DESCUENTO} rel="noopener" target="_blank">
+            código de descuento exclusivo
+          </a>
+          antes de inscribirte.
         </p>
       </div>
     </div>
@@ -117,15 +103,21 @@ const modalidades = [
     position: relative;
     display: grid;
     place-items: center;
-    padding: clamp(20px, 3vw, 36px);
+    padding: clamp(18px, 3vw, 32px);
     border-radius: 24px;
-    background: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: radial-gradient(
+      circle at 50% 35%,
+      rgba(255, 200, 0, 0.14),
+      rgba(255, 255, 255, 0.03) 62%
+    );
   }
 
   .arbitra-media img {
     width: 100%;
-    max-width: 320px;
+    max-width: 270px;
     height: auto;
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
   }
 
   .arbitra-copy {
@@ -134,6 +126,7 @@ const modalidades = [
 
   .arbitra-title {
     margin-top: 18px;
+    max-width: 20ch;
     font-size: clamp(1.9rem, 4vw, 3.1rem);
     color: var(--brand-ink);
   }
@@ -150,60 +143,58 @@ const modalidades = [
   }
 
   .modalidades {
-    margin-top: 32px;
+    margin-top: 26px;
+    padding: 0;
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 28px;
+    gap: 10px;
+    max-width: 520px;
   }
 
   .modalidad {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.9rem;
+    font-weight: 500;
   }
 
   .modalidad-icon {
-    flex: 0 0 auto;
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.09);
-    font-size: 1.25rem;
+    font-size: 1.05rem;
     line-height: 1;
   }
 
-  .modalidad-title {
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: var(--brand-ink);
-  }
-
-  .modalidad p {
-    margin-top: 2px;
-    color: rgba(255, 255, 255, 0.62);
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
   .arbitra-cta {
-    margin-top: 34px;
+    margin-top: 32px;
   }
 
   .arbitra-note {
-    margin-top: 22px;
-    max-width: 46ch;
+    margin-top: 24px;
+    max-width: 52ch;
     padding: 14px 18px;
     border: 1px solid rgba(255, 200, 0, 0.35);
     border-radius: 12px;
     background: rgba(255, 200, 0, 0.08);
     color: rgba(255, 255, 255, 0.85);
     font-size: 0.92rem;
+    line-height: 1.45;
   }
 
-  .arbitra-note strong {
+  .arbitra-note a {
     color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .arbitra-note a:hover {
+    color: var(--brand-ink);
   }
 
   @media (max-width: 920px) {
@@ -213,14 +204,19 @@ const modalidades = [
 
     .arbitra-media {
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       margin-inline: auto;
+    }
+
+    .arbitra-media img {
+      max-width: 220px;
     }
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 520px) {
     .modalidades {
       grid-template-columns: 1fr;
+      max-width: none;
     }
   }
 </style>

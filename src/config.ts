@@ -16,10 +16,10 @@ export const WA_ARBITRO = wa(
 );
 
 // Escuela de árbitros ARBITRA.
-// TODO: cuando ARBITRA publique su sitio web, reemplazar este valor por la URL oficial.
-// Mientras tanto, el botón abre un WhatsApp de FechaLista con la consulta.
-export const ARBITRA_URL = wa(
-  "Hola, FechaLista. Quiero información sobre ARBITRA, la escuela de árbitros, y el código de descuento.",
+export const ARBITRA_URL = "https://arbitra.ar/";
+
+export const WA_ARBITRA_DESCUENTO = wa(
+  "Hola, FechaLista. Quiero inscribirme en ARBITRA y pedir el código de descuento exclusivo.",
 );
 
 export const CONTACTO = {
