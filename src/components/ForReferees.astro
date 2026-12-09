@@ -1,22 +1,31 @@
 ---
-const beneficios = [
+import Icon from "./Icon.astro";
+import type { IconName } from "../lib/icons";
+
+type Beneficio = {
+  icon: IconName;
+  title: string;
+  text: string;
+};
+
+const beneficios: Beneficio[] = [
   {
-    icon: "💰",
+    icon: "banknote",
     title: "Generá ingresos",
     text: "Cobrá por los partidos que aceptes.",
   },
   {
-    icon: "📍",
+    icon: "map-pin",
     title: "Elegí dónde trabajar",
     text: "Indicá las zonas y distancia que estás dispuesto a recorrer.",
   },
   {
-    icon: "🗓️",
+    icon: "calendar",
     title: "Elegí cuándo",
     text: "Vos decidís qué convocatorias aceptar.",
   },
   {
-    icon: "⭐",
+    icon: "star",
     title: "Construí tu reputación",
     text: "Cada partido ayuda a construir tu historial dentro de la red.",
   },
@@ -48,7 +57,9 @@ const beneficios = [
           {
             beneficios.map((b) => (
               <div class="beneficio">
-                <span class="icon icon--lg" aria-hidden="true">{b.icon}</span>
+                <span class="icon" aria-hidden="true">
+                  <Icon name={b.icon} size={30} />
+                </span>
                 <div>
                   <h3 class="beneficio-title">{b.title}</h3>
                   <p>{b.text}</p>

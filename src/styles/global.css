@@ -302,15 +302,14 @@ h3.card-title {
   background: var(--accent);
 }
 
-/* ---------- Íconos emoji ---------- */
+/* ---------- Íconos ---------- */
 
 .icon {
-  font-size: 1.7rem;
-  line-height: 1;
-}
-
-.icon--lg {
-  font-size: 2.3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  flex: 0 0 auto;
 }
 
 /* ---------- Lista de checks ---------- */

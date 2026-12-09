@@ -1,11 +1,18 @@
 ---
+import Icon from "./Icon.astro";
 import { ARBITRA_URL, WA_ARBITRA_DESCUENTO } from "../config";
+import type { IconName } from "../lib/icons";
 
-const modalidades = [
-  { icon: "🏟️", title: "Presencial" },
-  { icon: "💻", title: "Distancia + Presencial" },
-  { icon: "⚡", title: "Distancia + Intensiva" },
-  { icon: "🌐", title: "100% Online" },
+type Modalidad = {
+  icon: IconName;
+  title: string;
+};
+
+const modalidades: Modalidad[] = [
+  { icon: "building-2", title: "Presencial" },
+  { icon: "laptop", title: "Distancia + Presencial" },
+  { icon: "zap", title: "Distancia + Intensiva" },
+  { icon: "globe", title: "100% Online" },
 ];
 ---
 
@@ -38,7 +45,7 @@ const modalidades = [
             modalidades.map((modalidad) => (
               <li class="modalidad">
                 <span class="modalidad-icon" aria-hidden="true">
-                  {modalidad.icon}
+                  <Icon name={modalidad.icon} size={16} />
                 </span>
                 {modalidad.title}
               </li>
@@ -166,7 +173,9 @@ const modalidades = [
   }
 
   .modalidad-icon {
-    font-size: 1.05rem;
+    display: inline-flex;
+    flex: 0 0 auto;
+    color: var(--accent);
     line-height: 1;
   }
 

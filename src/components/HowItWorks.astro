@@ -1,26 +1,36 @@
 ---
-const pasos = [
+import Icon from "./Icon.astro";
+import type { IconName } from "../lib/icons";
+
+type Paso = {
+  num: string;
+  icon: IconName;
+  title: string;
+  text: string;
+};
+
+const pasos: Paso[] = [
   {
-    num: "01",
-    icon: "📋",
+    num: "1",
+    icon: "clipboard-list",
     title: "Contanos qué necesitás",
     text: "Fecha, horario, cancha, modalidad y categoría.",
   },
   {
-    num: "02",
-    icon: "🔎",
+    num: "2",
+    icon: "search",
     title: "Buscamos el árbitro",
     text: "Revisamos nuestra red según zona, disponibilidad, experiencia y características del partido.",
   },
   {
-    num: "03",
-    icon: "👤",
+    num: "3",
+    icon: "user-check",
     title: "Te presentamos una opción",
     text: "Te informamos quién es, su experiencia y las condiciones del servicio.",
   },
   {
-    num: "04",
-    icon: "⚽",
+    num: "4",
+    icon: "calendar-check",
     title: "Confirmás y listo",
     text: "El árbitro recibe la convocatoria y queda confirmada la fecha.",
   },
@@ -38,11 +48,13 @@ const pasos = [
       {
         pasos.map((paso) => (
           <article class="card step-card">
-            <div class="step-top">
+            <div class="step-head">
               <span class="step-num">{paso.num}</span>
-              <span class="icon icon--lg" aria-hidden="true">{paso.icon}</span>
+              <span class="icon" aria-hidden="true">
+                <Icon name={paso.icon} size={24} />
+              </span>
+              <h3 class="card-title">{paso.title}</h3>
             </div>
-            <h3 class="card-title">{paso.title}</h3>
             <p>{paso.text}</p>
           </article>
         ))
@@ -65,10 +77,6 @@ const pasos = [
     color: rgba(255, 255, 255, 0.66);
   }
 
-  .how .step-card:not(:first-child)::before {
-    color: var(--accent);
-  }
-
   .steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -80,13 +88,29 @@ const pasos = [
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
-  .step-top {
+  .step-card .icon {
+    color: var(--brand);
+  }
+
+  .step-card .step-num {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .step-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .step-head .card-title {
+    min-width: 0;
+    font-size: 1.08rem;
+    line-height: 1.2;
   }
 
   .step-card p {
@@ -102,7 +126,7 @@ const pasos = [
     transform: translateY(-50%);
     font-family: var(--font-display);
     font-size: 1.3rem;
-    color: var(--muted);
+    color: var(--accent);
     z-index: 1;
   }
 

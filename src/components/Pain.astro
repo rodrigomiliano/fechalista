@@ -1,17 +1,26 @@
 ---
-const dolores = [
+import Icon from "./Icon.astro";
+import type { IconName } from "../lib/icons";
+
+type Dolor = {
+  icon: IconName;
+  title: string;
+  text: string;
+};
+
+const dolores: Dolor[] = [
   {
-    icon: "❌",
+    icon: "calendar-x",
     title: "Canceló a último momento",
     text: "Tenés el partido organizado y te quedaste sin árbitro.",
   },
   {
-    icon: "📱",
+    icon: "phone-off",
     title: "No sabés a quién llamar",
     text: "Empezás a escribirle a contactos, grupos y conocidos.",
   },
   {
-    icon: "⏰",
+    icon: "clock",
     title: "El tiempo corre",
     text: "Faltan horas para el partido y necesitás una solución.",
   },
@@ -31,8 +40,12 @@ const dolores = [
       {
         dolores.map((d) => (
           <article class="card pain-card">
-            <span class="icon icon--lg" aria-hidden="true">{d.icon}</span>
-            <h3 class="card-title">{d.title}</h3>
+            <div class="pain-card-head">
+              <span class="icon" aria-hidden="true">
+                <Icon name={d.icon} size={28} />
+              </span>
+              <h3 class="card-title">{d.title}</h3>
+            </div>
             <p>{d.text}</p>
           </article>
         ))
@@ -45,7 +58,18 @@ const dolores = [
   .pain-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+  }
+
+  .pain-card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pain-card .icon {
+    color: var(--danger);
+    flex: 0 0 auto;
   }
 
   .pain-card p {
